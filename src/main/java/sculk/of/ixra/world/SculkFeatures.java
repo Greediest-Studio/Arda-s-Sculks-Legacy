@@ -1,4 +1,6 @@
 package sculk.of.ixra.world;
+import sculk.core.world.SculkPopulation;
+import sculk.core.world.SculkHeight;
 
 import com.google.gson.*;
 import java.util.*;
@@ -16,6 +18,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import java.util.function.Predicate;
+import java.util.function.Function;
 import net.minecraft.util.math.MathHelper;
 import sculk.of.ixra.content.LegacyBlocks;
 import sculk.of.ixra.compat.FfdCompatibility;
@@ -23,6 +26,8 @@ import sculk.of.ixra.compat.FfdCompatibility;
 /** Interprets the source placed/configured features, including their biome modifiers. */
 final class SculkFeatures {
     private static final Map<JsonObject, Predicate<IBlockState>> ORE_TARGETS = new IdentityHashMap<>();
+    private static final Map<JsonObject, Function<IBlockState, IBlockState>> ORE_REPLACEMENTS = new IdentityHashMap<>();
+    private static final Function<IBlockState, IBlockState> NO_ORE_REPLACEMENT = state -> null;
     private static final Set<String> MODERN_DIRT = new HashSet<>(Arrays.asList(
             "rooted_dirt", "moss_block", "mud", "muddy_mangrove_roots"));
     private static final List<String> STEPS = Arrays.asList("raw_generation", "lakes", "local_modifications", "underground_structures",
@@ -78,14 +83,15 @@ final class SculkFeatures {
                 y = min + random.nextInt(Math.max(1, max - min + 1));
             }
             BlockPos position = new BlockPos(x, y, z);
-            Biome biome = world.getBiome(position);
+            Biome biome = sculk.core.world.SculkVerticalBiomes.biomeAt(world,position);
             if (!allowsFeature(world, position, biome, id)) continue;
             if (waterDepth < Integer.MAX_VALUE) {
                 int depth = SculkPopulation.height(world, x, z, "WORLD_SURFACE_WG")
                         - SculkPopulation.height(world, x, z, "OCEAN_FLOOR_WG");
                 if (depth > waterDepth) continue;
             }
-            if (filter == null || predicate(world, position, filter.getAsJsonObject())) configured(world, random, position, feature);
+            if (filter == null || predicate(world, position, filter.getAsJsonObject()))
+                configured(world, random, position, feature, waterDepth == Integer.MAX_VALUE ? 0 : Math.max(0, waterDepth));
         }
     }
     private static boolean enabledFeature(String id) {
@@ -93,6 +99,12 @@ final class SculkFeatures {
                 && !("sculks_of_arda:deep_granulite_ancient_debris_ore".equals(id) && FfdCompatibility.isDisabled("netheriteMode"));
     }
     private static boolean allowsFeature(World world, BlockPos position, Biome biome, String id) {
+        if (sculk.core.world.SculkVerticalBiomes.owns(world) && !(biome instanceof SculkBiome)) return false;
+        if (biome == SculkCaverns.BIOME) {
+            JsonObject placed = WorldData.group("placed_feature").getAsJsonObject(id);
+            JsonObject configured = placed == null ? null : WorldData.group("configured_feature").getAsJsonObject(placed.get("feature").getAsString());
+            return configured != null && WorldData.text(configured,"type","").endsWith(":ore");
+        }
         if (biome instanceof SculkBiome) for (JsonElement step : ((SculkBiome) biome).definition.getAsJsonArray("features"))
             for (JsonElement feature : step.getAsJsonArray()) if (id.equals(feature.getAsString())) return true;
         for (JsonElement element : WorldData.DATA.getAsJsonArray("biome_modifier")) {
@@ -103,18 +115,17 @@ final class SculkFeatures {
         return false;
     }
     private static void configured(World world, Random random, BlockPos position, JsonObject definition) {
+        configured(world, random, position, definition, 0);
+    }
+    private static void configured(World world, Random random, BlockPos position, JsonObject definition, int maxTreeWaterDepth) {
         String type = definition.get("type").getAsString();
         JsonObject config = definition.getAsJsonObject("config");
         if (type.endsWith(":ore")) {
-            for (JsonElement targetElement : config.getAsJsonArray("targets")) {
-                JsonObject target = targetElement.getAsJsonObject();
-                JsonObject match = target.getAsJsonObject("target");
-                if (!enabledFeature(WorldData.text(target.getAsJsonObject("state"), "Name", ""))) continue;
-                if (FfdCompatibility.isDisabled("copperMode") && match.has("block_state")
-                        && WorldData.text(match.getAsJsonObject("block_state"), "Name", "").endsWith(":deepslate_copper_ore")) continue;
-                IBlockState replacement = WorldData.state(target.getAsJsonObject("state"));
-                ore(world, random, position, replacement, WorldData.integer(config, "size", 8), oreTarget(match));
-            }
+            // A modern ore feature samples ONE vein, then tries its ordered
+            // target rules at each voxel. Sampling a separate vein per rule
+            // multiplied size-64 stone veins fourteenfold and advanced the RNG.
+            Function<IBlockState, IBlockState> replacements = oreReplacements(config);
+            if (replacements != NO_ORE_REPLACEMENT) ore(world, random, position, WorldData.integer(config, "size", 8), replacements);
         } else if (type.endsWith(":random_patch")) {
             JsonObject placed = config.getAsJsonObject("feature");
             int xz = WorldData.integer(config, "xz_spread", 7), vertical = WorldData.integer(config, "y_spread", 3);
@@ -138,7 +149,7 @@ final class SculkFeatures {
                     SculkPopulation.set(world, position.up(), state.withProperty(BlockDoublePlant.HALF, BlockDoublePlant.EnumBlockHalf.UPPER));
                 } else SculkPopulation.set(world, position, state);
             }
-        } else if (type.endsWith(":tree")) tree(world, random, position, config);
+        } else if (type.endsWith(":tree")) tree(world, random, position, config, maxTreeWaterDepth);
         else if (type.endsWith(":geode")) geode(world, random, position, config);
         else throw new IllegalArgumentException("Unsupported configured feature type: " + type);
     }
@@ -159,8 +170,41 @@ final class SculkFeatures {
         ORE_TARGETS.put(target, result);
         return result;
     }
+
+    private static Function<IBlockState, IBlockState> oreReplacements(JsonObject config) {
+        Function<IBlockState, IBlockState> cached = ORE_REPLACEMENTS.get(config);
+        if (cached != null) return cached;
+        List<Predicate<IBlockState>> matches = new ArrayList<>();
+        List<IBlockState> replacements = new ArrayList<>();
+        Map<IBlockState, IBlockState> exactStates = new HashMap<>();
+        boolean allExact = true;
+        for (JsonElement element : config.getAsJsonArray("targets")) {
+            JsonObject target = element.getAsJsonObject(), match = target.getAsJsonObject("target");
+            if (!enabledFeature(WorldData.text(target.getAsJsonObject("state"), "Name", ""))) continue;
+            if (FfdCompatibility.isDisabled("copperMode") && match.has("block_state")
+                    && WorldData.text(match.getAsJsonObject("block_state"), "Name", "").endsWith(":deepslate_copper_ore")) continue;
+            IBlockState replacement = WorldData.state(target.getAsJsonObject("state"));
+            matches.add(oreTarget(match)); replacements.add(replacement);
+            if (match.has("block_state")) exactStates.putIfAbsent(WorldData.state(match.getAsJsonObject("block_state")), replacement);
+            else allExact = false;
+        }
+        // Source size-64 stone features list up to fourteen exact states.
+        // A lookup preserves first-match precedence without fourteen failed
+        // predicate calls for every air/stone voxel in the sphere union.
+        Function<IBlockState, IBlockState> result = matches.isEmpty() ? NO_ORE_REPLACEMENT : allExact ? exactStates::get : state -> {
+            for (int index = 0; index < matches.size(); index++)
+                if (matches.get(index).test(state)) return replacements.get(index);
+            return null;
+        };
+        ORE_REPLACEMENTS.put(config, result);
+        return result;
+    }
     /** Classic ellipsoid veins, centred at the placed anchor instead of adding +8 twice. */
     static void ore(World world, Random random, BlockPos center, IBlockState replacement, int size, Predicate<IBlockState> target) {
+        ore(world, random, center, size, state -> target.test(state) ? replacement : null);
+    }
+
+    private static void ore(World world, Random random, BlockPos center, int size, Function<IBlockState, IBlockState> replacements) {
         SculkPopulation.Access access = SculkPopulation.access(world);
         // Ellipsoids overlap heavily. Each coordinate has the same pure target
         // test throughout one vein, and generating geometry consumes no per-
@@ -230,8 +274,13 @@ final class SculkFeatures {
                         int index = ((py - minimumY) * width + px - minimumX) * width + pz - minimumZ;
                         if (visited.get(index)) continue;
                         visited.set(index);
-                        position.setPos(px, py, pz);
-                        if (target.test(access.state(position))) access.set(position, replacement);
+                        IBlockState old = access.state(px, py, pz);
+                        IBlockState replacement = replacements.apply(old);
+                        if (replacement != null && replacement != old) {
+                            position.setPos(px, py, pz);
+                            if (!ownsPosition(world,position)) continue;
+                            access.set(position, replacement);
+                        }
                     }
                 }
             }
@@ -299,6 +348,9 @@ final class SculkFeatures {
             SculkPopulation.set(world, position, WorldData.provider(config.getAsJsonObject("dirt_provider"), random));
     }
     private static void tree(World world, Random random, BlockPos position, JsonObject config) {
+        tree(world, random, position, config, 0);
+    }
+    private static void tree(World world, Random random, BlockPos position, JsonObject config, int maxWaterDepth) {
         JsonObject trunk = config.getAsJsonObject("trunk_placer");
         JsonObject foliage = config.getAsJsonObject("foliage_placer");
         int height = WorldData.integer(trunk, "base_height", 5) + random.nextInt(WorldData.integer(trunk, "height_rand_a", 0) + 1)
@@ -309,10 +361,16 @@ final class SculkFeatures {
         if (!SculkPopulation.validHeight(world, position.getY()) || !SculkPopulation.validHeight(world, position.getY() + height + 3)) return;
         // Validate every root before changing any soil or trunk blocks. This
         // also protects callers of the configured tree without placed filters.
-        for (int x = 0; x < width; x++) for (int z = 0; z < width; z++)
-            if (!saplingSoil(SculkPopulation.state(world, position.add(x, -1, z)))) return;
+        int[][] rootWaterDepths = new int[width][width];
+        for (int x = 0; x < width; x++) for (int z = 0; z < width; z++) {
+            BlockPos root = position.add(x, 0, z);
+            if (!saplingSoil(SculkPopulation.state(world, root.down()))) return;
+            int depth = treeRootWaterDepth(world, root, maxWaterDepth);
+            if (depth < 0) return;
+            rootWaterDepths[x][z] = depth;
+        }
         for (int y = 0; y <= height; y++) for (int x = 0; x < width; x++) for (int z = 0; z < width; z++)
-            if (!canTreeReplace(world, position.add(x, y, z))) return;
+            if (!canTreeReplace(world, position.add(x, y, z), y < rootWaterDepths[x][z])) return;
         for (int x = 0; x < width; x++) for (int z = 0; z < width; z++)
             treeSoil(world, random, position.add(x, -1, z), config);
         IBlockState log = WorldData.provider(config.getAsJsonObject("trunk_provider"), random);
@@ -370,8 +428,25 @@ final class SculkFeatures {
                 SculkPopulation.set(world, point.offset(face), log);
     }
     private static boolean canTreeReplace(World world, BlockPos position) {
+        return canTreeReplace(world, position, false);
+    }
+    private static boolean canTreeReplace(World world, BlockPos position, boolean allowWater) {
         IBlockState state = SculkPopulation.state(world, position);
+        // MaterialLiquid is replaceable in 1.12. Water is also deliberately in
+        // modern REPLACEABLE_BY_TREES, but AS's eight placed trees all require
+        // max_water_depth=0. Only an explicit shallow-water placement may put
+        // its root logs in water; ordinary branches/leaves never consume fluid.
+        if (SculkPopulation.fluid(world, position) && (!allowWater || !SculkPopulation.water(world, position))) return false;
         return state.getMaterial().isReplaceable() || state.getBlock().isLeaves(state, world, position) || state.getMaterial() == Material.AIR;
+    }
+    private static int treeRootWaterDepth(World world, BlockPos root, int maximum) {
+        int depth = 0;
+        BlockPos point = root;
+        while (SculkPopulation.fluid(world, point)) {
+            if (!SculkPopulation.water(world, point) || ++depth > maximum) return -1;
+            point = point.up();
+        }
+        return depth;
     }
     private static void leafLayer(World world, BlockPos center, int radius, int width, IBlockState leaves, List<BlockPos> positions) {
         if (leaves.getBlock() == Blocks.AIR) return;
@@ -391,7 +466,7 @@ final class SculkFeatures {
             double distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
             if (distance > radius + 1.5) continue;
             IBlockState old = SculkPopulation.state(world, position);
-            if (old.getBlock() == Blocks.BEDROCK) continue;
+            if (old.getBlock() == Blocks.BEDROCK || !ownsPosition(world,position)) continue;
             String provider = distance < radius - 1.5 ? "filling_provider" : distance < radius - 0.5 ? (random.nextFloat() < alternate ? "alternate_inner_layer_provider" : "inner_layer_provider")
                     : distance < radius + 0.5 ? "middle_layer_provider" : "outer_layer_provider";
             // This is the source diamond geode, not an amethyst geode. Retain
@@ -399,5 +474,10 @@ final class SculkFeatures {
             if ("middle_layer_provider".equals(provider) && FfdCompatibility.isDisabled("amethystMode")) continue;
             SculkPopulation.set(world, position, WorldData.provider(blocks.getAsJsonObject(provider), random));
         }
+    }
+    private static boolean ownsPosition(World world,BlockPos position) {
+        if (!sculk.core.world.SculkVerticalBiomes.owns(world)) return true;
+        sculk.core.world.SculkBiomeProvider provider=(sculk.core.world.SculkBiomeProvider)world.getBiomeProvider();
+        return provider.biomeAtSource(position.getX(),SculkHeight.toSourceY(position.getY()),position.getZ()) instanceof SculkBiome;
     }
 }

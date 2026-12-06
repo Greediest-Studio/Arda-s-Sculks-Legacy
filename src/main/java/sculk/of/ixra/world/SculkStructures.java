@@ -1,4 +1,6 @@
 package sculk.of.ixra.world;
+import sculk.core.world.SculkChunkGenerator;
+import sculk.core.world.SculkHeight;
 
 import com.google.gson.*;
 import java.lang.reflect.*;
@@ -17,6 +19,32 @@ final class SculkStructures extends MapGenStructure {
     private final SculkChunkGenerator terrain;
     SculkStructures(SculkChunkGenerator terrain) { this.terrain = terrain; }
     @Override public String getStructureName() { return "ArdasSculks"; }
+    boolean isInsideNamedStructure(World world, String name, BlockPos position) {
+        if (getStructureName().equals(name)) {
+            this.world = world;
+            return isInsideStructure(position);
+        }
+        String id = name != null && name.indexOf(':') < 0 ? "sculks_of_arda:" + name : name;
+        // Reject foreign names before touching saved structure data or chunks.
+        // In particular an AS outpost/temple is never TA's EldritchSpire.
+        if (id == null || !WorldData.group("structure").has(id)) return false;
+        this.world = world;
+        initializeStructureData(world);
+        for (StructureStart structure : structureMap.values())
+            if (structure instanceof Start && structure.isSizeableStructure()
+                    && structure.getBoundingBox().isVecInside(position) && ((Start) structure).isStructureAt(id, position)) return true;
+        return false;
+    }
+    boolean isOutpostAt(World world, BlockPos position) {
+        // Saved starts are sufficient; never ask the provider to generate a
+        // missing neighbour just to answer a natural-spawn query.
+        this.world = world;
+        initializeStructureData(world);
+        for (StructureStart structure : structureMap.values())
+            if (structure instanceof Start && structure.isSizeableStructure()
+                    && structure.getBoundingBox().isVecInside(position) && ((Start) structure).isOutpostAt(position)) return true;
+        return false;
+    }
     TerrainAdjustment terrainAdjustment(int chunkX, int chunkZ) {
         try {
             Class<?> beard = Class.forName("xy177.farmersfuturedelight.common.worldgen.FFDStructureBeard");
@@ -78,13 +106,38 @@ final class SculkStructures extends MapGenStructure {
         for (int radius = 0; radius <= 128; radius++) for (int dx = -radius; dx <= radius; dx++) for (int dz = -radius; dz <= radius; dz++) {
             if (Math.abs(dx) != radius && Math.abs(dz) != radius) continue;
             int cx = x + dx, cz = z + dz;
-            if (structureAt(cx, cz, all ? null : name) != null && (!unexplored || !world.isChunkGeneratedAt(cx, cz)))
+            String id = structureAt(cx, cz, all ? null : name);
+            if (id != null && (!unexplored || !world.isChunkGeneratedAt(cx, cz))
+                    && new Start((WorldServer) world, cx, cz, Collections.singletonList(id), terrain).isSizeableStructure())
                 return new BlockPos(cx * 16 + 8, terrain.height(cx * 16 + 8, cz * 16 + 8), cz * 16 + 8);
         }
         return null;
     }
+    /** The source's surface jigsaws are land buildings, not ocean-floor structures. */
+    static boolean requiresDrySurface(JsonObject definition) {
+        String heightmap = WorldData.text(definition, "project_start_to_heightmap", "");
+        return (heightmap.equals("WORLD_SURFACE_WG") || heightmap.equals("WORLD_SURFACE"))
+                && WorldData.text(definition, "step", "surface_structures").equals("surface_structures")
+                && !WorldData.text(definition, "terrain_adaptation", "none").equals("bury");
+    }
+    @FunctionalInterface interface DrySurface { boolean test(int x, int z); }
+    static boolean hasDryFootprint(List<? extends StructureComponent> pieces, DrySurface dry) {
+        Set<Long> checked = new HashSet<>();
+        for (StructureComponent piece : pieces) {
+            StructureBoundingBox bounds = piece.getBoundingBox();
+            // Sampling only the root's center misses shores and lakes inside
+            // a large temple/outpost. Check the complete rotated footprint,
+            // including its interior, without ever consulting world chunks.
+            for (int x = bounds.minX; x <= bounds.maxX; x++) for (int z = bounds.minZ; z <= bounds.maxZ; z++) {
+                long key = ((long) x << 32) ^ (z & 0xffffffffL);
+                if (checked.add(key) && !dry.test(x, z)) return false;
+            }
+        }
+        return true;
+    }
     public static final class Start extends StructureStart {
         private final Map<Integer, String> adaptations = new HashMap<>();
+        private final Map<Integer, String> structureIds = new HashMap<>();
         public Start() { }
         @Override public boolean isSizeableStructure() { return !components.isEmpty(); }
         Start(WorldServer world, int x, int z, List<String> ids, SculkChunkGenerator terrain) {
@@ -110,8 +163,16 @@ final class SculkStructures extends MapGenStructure {
                         null, WorldData.integer(definition, "max_distance_from_center", 64),
                         definition.has("use_expansion_hack") && definition.get("use_expansion_hack").getAsBoolean());
                 @SuppressWarnings("unchecked") List<StructureComponent> pieces = (List<StructureComponent>) generated.getClass().getMethod("components", Random.class).invoke(generated, random);
+                // terrain.height is the solid density surface, which is the
+                // ocean floor below sea level. Projecting a land structure to
+                // it must not silently turn that building into a sunken one.
+                // The generator's probe also accounts for local aquifer water.
+                if (requiresDrySurface(definition) && !hasDryFootprint(pieces, terrain::isDrySurface)) return;
                 String adjustment = WorldData.text(definition, "terrain_adaptation", "none");
-                for (int index = 0; index < pieces.size(); index++) adaptations.put(components.size() + index, adjustment);
+                for (int index = 0; index < pieces.size(); index++) {
+                    adaptations.put(components.size() + index, adjustment);
+                    structureIds.put(components.size() + index, id);
+                }
                 components.addAll(pieces);
             } catch (ReflectiveOperationException exception) {
                 Throwable reason = exception instanceof InvocationTargetException ? ((InvocationTargetException) exception).getCause() : exception;
@@ -146,15 +207,39 @@ final class SculkStructures extends MapGenStructure {
                 addTerrain.setAccessible(true); addTerrain.invoke(piece, builder, adjustment);
             }
         }
+        boolean isOutpostAt(BlockPos position) {
+            return isStructureAt("sculks_of_arda:sculk_outpost", position);
+        }
+        boolean isStructureAt(String id, BlockPos position) {
+            for (int index = 0; index < components.size(); index++)
+                if (id.equals(structureIds.get(index))
+                        && components.get(index).getBoundingBox().isVecInside(position)) return true;
+            return false;
+        }
         @Override public void writeToNBT(NBTTagCompound data) {
             NBTTagList values = new NBTTagList();
             for (int index = 0; index < components.size(); index++) values.appendTag(new NBTTagString(adaptations.getOrDefault(index, "beard_thin")));
             data.setTag("ArdasTerrainAdaptation", values);
+            NBTTagList ids = new NBTTagList();
+            for (int index = 0; index < components.size(); index++) ids.appendTag(new NBTTagString(structureIds.getOrDefault(index, "")));
+            data.setTag("ArdasStructureIds", ids);
         }
         @Override public void readFromNBT(NBTTagCompound data) {
-            adaptations.clear();
+            adaptations.clear(); structureIds.clear();
             NBTTagList values = data.getTagList("ArdasTerrainAdaptation", 8);
             for (int index = 0; index < values.tagCount(); index++) adaptations.put(index, values.getStringTagAt(index));
+            NBTTagList ids = data.getTagList("ArdasStructureIds", 8);
+            NBTTagList children = data.getTagList("Children", 10);
+            for (int index = 0; index < components.size(); index++) {
+                String id = index < ids.tagCount() ? ids.getStringTagAt(index) : "";
+                // Older AS starts saved FFD's Element JSON but no structure
+                // IDs. Recover outposts from that exact template resource,
+                // including layered/sharded pools, without regenerating them.
+                if (id.isEmpty() && index < children.tagCount()
+                        && SculkOutpostSpawns.isOutpostElement(children.getCompoundTagAt(index).getString("Element")))
+                    id = "sculks_of_arda:sculk_outpost";
+                if (!id.isEmpty()) structureIds.put(index, id);
+            }
         }
     }
 }

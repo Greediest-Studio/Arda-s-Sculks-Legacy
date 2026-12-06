@@ -78,7 +78,7 @@ public final class SculkAtmosphere {
         if (y < minY || y >= maxY || client.world.getChunkProvider().getLoadedChunk(x >> 4, z >> 4) == null) return;
         position.setPos(x, y, z);
         if (client.world.getBlockState(position).isFullCube()) return;
-        Biome biome = client.world.getBiome(position);
+        Biome biome = sculk.core.world.SculkVerticalBiomes.biomeAt(client.world,position);
         if (!(biome instanceof SculkBiome)) return;
         SculkBiome sculk = (SculkBiome) biome;
         boolean fallingSpore=sculk.ambientParticle.equals("minecraft:falling_spore_blossom");

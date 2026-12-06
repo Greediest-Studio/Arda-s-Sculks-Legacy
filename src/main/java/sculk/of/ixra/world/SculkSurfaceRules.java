@@ -1,4 +1,6 @@
 package sculk.of.ixra.world;
+import sculk.core.world.SculkTerrainBuffer;
+import sculk.core.world.SculkModernNoise;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -29,6 +31,9 @@ final class SculkSurfaceRules {
     }
 
     static void apply(SculkTerrainBuffer access, Biome[] biomes, SculkModernNoise noise) {
+        apply(access,biomes,noise,null);
+    }
+    static void apply(SculkTerrainBuffer access, Biome[] biomes, SculkModernNoise noise, sculk.core.world.SculkChunkGenerator generator) {
         if (biomes.length < 256) throw new IllegalArgumentException("A surface pass needs all 256 column biomes");
         Context context = new Context(noise);
         int startX = access.chunkX << 4, startZ = access.chunkZ << 4;
@@ -40,11 +45,16 @@ final class SculkSurfaceRules {
             context.x = startX + localX;
             context.z = startZ + localZ;
             context.biome = biomes[localX + localZ * 16];
+            if (!(context.biome instanceof SculkBiome)) continue;
             context.surfaceDepth = noise.surfaceDepth(context.x, context.z);
+            int undergroundCeiling = sculk.core.world.SculkHeight.SOURCE_SEA_LEVEL;
             double fractionX = localX / 16.0F, fractionZ = localZ / 16.0F;
             double north = lerp(fractionX, northWest, northEast);
             double south = lerp(fractionX, southWest, southEast);
             context.minimumSurface = (long) Math.floor(lerp(fractionZ, north, south)) + context.surfaceDepth - 8L;
+            if(generator!=null && generator.terrainCeiling(context.x,context.z)<320D)
+                context.minimumSurface=Math.min(context.minimumSurface,
+                        sculk.core.world.SculkHeight.toSourceY(generator.height(context.x,context.z))+context.surfaceDepth-8L);
             context.stoneDepthAbove = 0;
             context.waterHeight = Integer.MIN_VALUE;
             for (int y = MIN_Y + HEIGHT - 1; y >= MIN_Y; y--) {
@@ -60,6 +70,7 @@ final class SculkSurfaceRules {
                     // SurfaceSystem replaces the configured base state only. Structures,
                     // fluids and other materials do not become grass or filler.
                     if (old != DEFAULT_BLOCK) continue;
+                    if (y < undergroundCeiling && y > MIN_Y+5) continue;
                     IBlockState replacement = ROOT.apply(context);
                     if (replacement != null && replacement != old) access.set(localX, y, localZ, replacement);
                 }

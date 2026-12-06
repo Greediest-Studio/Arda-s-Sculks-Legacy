@@ -17,7 +17,9 @@ import net.minecraft.world.storage.loot.LootTableList;
 import sculk.of.ixra.content.LegacyContent;
 
 /** Port of upstream RadioactiveWardenEntity; attributes and immunities retain upstream values. */
-public class RadioactiveWardenEntity extends EntityZombie implements SculkAnimated {
+public class RadioactiveWardenEntity extends EntityZombie implements SculkGeoAnimated {
+    private final SculkGeoAnimation<RadioactiveWardenEntity> animations = new SculkGeoAnimation<>(this, SculkGeoAnimation.Profile.WARDEN);
+    @Override public SculkGeoAnimation<?> getSculkAnimations() { return animations; }
     private static final DataParameter<String> TEXTURE = EntityDataManager.createKey(RadioactiveWardenEntity.class, DataSerializers.STRING);
     private static final DataParameter<String> ANIMATION = EntityDataManager.createKey(RadioactiveWardenEntity.class, DataSerializers.STRING);
     private static final DataParameter<Integer> ANIMATION_TICK = EntityDataManager.createKey(RadioactiveWardenEntity.class, DataSerializers.VARINT);

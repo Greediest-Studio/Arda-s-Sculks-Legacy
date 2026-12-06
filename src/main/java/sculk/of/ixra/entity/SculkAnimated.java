@@ -1,6 +1,6 @@
 package sculk.of.ixra.entity;
 
-/** Server-synchronised texture and procedure animation, shared by the legacy renderers. */
+/** Server-synchronised texture and procedure animation. */
 public interface SculkAnimated {
     String getTexture();
     void setTexture(String texture);

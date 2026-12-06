@@ -1,0 +1,790 @@
+{
+  "format": 1,
+  "source_version": "Arda's Sculks 1.4.3.5 / Minecraft 1.21.1",
+  "category_note": "modern_tags names the semantic equivalent; c: entries are category mappings, not a claim that upstream declared those tags",
+  "metadata_note": "32767 matches all log/leaf variants; all other metadata values are explicit",
+  "unmapped_gameplay_tags": [
+    "minecraft:axes",
+    "minecraft:pickaxes",
+    "minecraft:shovels",
+    "minecraft:hoes",
+    "minecraft:swords",
+    "minecraft:head_armor",
+    "minecraft:chest_armor",
+    "minecraft:leg_armor",
+    "minecraft:foot_armor",
+    "minecraft:enchantable/*",
+    "minecraft:bee_food",
+    "minecraft:brewing_fuel",
+    "minecraft:mineable/*",
+    "minecraft:needs_*_tool"
+  ],
+  "unmapped_note": "Gameplay/tool/enchantment/bee/brewing tags have no equivalent Forge/FFD ore ingredient category; do not equate brewing fuel with blaze rods or powder",
+  "entries": [
+    {
+      "ore": "blockAgileSlime",
+      "modern_tags": [
+        "c:storage_blocks/agile_slime"
+      ],
+      "basis": "Distinct 9-ball/4-block compression cycle, not blockSlime",
+      "items": [
+        {
+          "item": "sculks_of_arda:agile_slime_block",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "blockGlass",
+      "modern_tags": [
+        "c:glass_blocks"
+      ],
+      "basis": "Material and item form are explicit in upstream names/recipes",
+      "items": [
+        {
+          "item": "sculks_of_arda:sculk_bone_glass",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:sculk_crystal_glass",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "blockSacredObsidian",
+      "modern_tags": [
+        "c:storage_blocks/sacred_obsidian"
+      ],
+      "basis": "Material and item form are explicit in upstream names/recipes",
+      "items": [
+        {
+          "item": "sculks_of_arda:sacred_obsidian_stone",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "blockSculkCrystal",
+      "modern_tags": [
+        "c:storage_blocks/sculk_crystal"
+      ],
+      "basis": "Material and item form are explicit in upstream names/recipes",
+      "items": [
+        {
+          "item": "sculks_of_arda:sculked_crystal_block",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "blockSculkedEmerald",
+      "modern_tags": [
+        "c:storage_blocks/sculked_emerald"
+      ],
+      "basis": "Material and item form are explicit in upstream names/recipes",
+      "items": [
+        {
+          "item": "sculks_of_arda:sculked_emerald_block",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "blockSculkerite",
+      "modern_tags": [
+        "c:storage_blocks/sculkerite"
+      ],
+      "basis": "Material and item form are explicit in upstream names/recipes",
+      "items": [
+        {
+          "item": "sculks_of_arda:sculk_ingot_block",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "bookshelf",
+      "modern_tags": [
+        "c:bookshelves"
+      ],
+      "basis": "Bookshelf with source enchanting power; common 1.12 bookshelf convention",
+      "items": [
+        {
+          "item": "sculks_of_arda:deepslate_bookshelf",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "buttonWood",
+      "modern_tags": [
+        "minecraft:wooden_buttons"
+      ],
+      "basis": "Material and item form are explicit in upstream names/recipes",
+      "items": [
+        {
+          "item": "sculks_of_arda:black_birch_button",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:radioactive_balsa_button",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:sculk_log_button",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:wisterya_button",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "chest",
+      "modern_tags": [
+        "c:chests"
+      ],
+      "basis": "Functional chest; not chestWood because its source material is sculk",
+      "items": [
+        {
+          "item": "sculks_of_arda:sculk_chest",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "cobblestone",
+      "modern_tags": [
+        "minecraft:stone_tool_materials"
+      ],
+      "basis": "Only the three original stone-tool ingredients; not all stone or pickaxe-mineable blocks",
+      "items": [
+        {
+          "item": "sculks_of_arda:ancient_stone",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:deep_granulite_stone",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:wisterya_rock",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "doorWood",
+      "modern_tags": [
+        "minecraft:wooden_doors"
+      ],
+      "basis": "Material and item form are explicit in upstream names/recipes",
+      "items": [
+        {
+          "item": "sculks_of_arda:black_birch_wooden_door",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:radioactive_balsa_wooden_door",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:sculk_wooden_door",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:wisterya_wooden_door",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "fenceGateWood",
+      "modern_tags": [
+        "minecraft:fence_gates"
+      ],
+      "basis": "Material and item form are explicit in upstream names/recipes",
+      "items": [
+        {
+          "item": "sculks_of_arda:black_birch_fence_gate",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:radioactive_balsa_fence_gate",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:sculk_log_fence_gate",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:wisterya_fence_gate",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "fenceWood",
+      "modern_tags": [
+        "minecraft:wooden_fences"
+      ],
+      "basis": "Material and item form are explicit in upstream names/recipes",
+      "items": [
+        {
+          "item": "sculks_of_arda:black_birch_fence",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:radioactive_balsa_fence",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:sculk_log_fence",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:wisterya_fence",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "gemSculkCrystal",
+      "modern_tags": [
+        "c:gems/sculk_crystal"
+      ],
+      "basis": "Material and item form are explicit in upstream names/recipes",
+      "items": [
+        {
+          "item": "sculks_of_arda:sculk_crystal",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "gemSculkedEmerald",
+      "modern_tags": [
+        "c:gems/sculked_emerald"
+      ],
+      "basis": "Material and item form are explicit in upstream names/recipes",
+      "items": [
+        {
+          "item": "sculks_of_arda:sculked_emerald",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "ingotSculkerite",
+      "modern_tags": [
+        "c:ingots/sculkerite"
+      ],
+      "basis": "Material and item form are explicit in upstream names/recipes",
+      "items": [
+        {
+          "item": "sculks_of_arda:sculk_ingot",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "logWood",
+      "modern_tags": [
+        "minecraft:logs"
+      ],
+      "basis": "Source logs plus all four families' bark, stripped, mossy and resin logs",
+      "items": [
+        {
+          "item": "sculks_of_arda:black_birch_log",
+          "data": 32767
+        },
+        {
+          "item": "sculks_of_arda:black_birch_wood",
+          "data": 32767
+        },
+        {
+          "item": "sculks_of_arda:mossy_wistery_log",
+          "data": 32767
+        },
+        {
+          "item": "sculks_of_arda:radioactive_balsa_log",
+          "data": 32767
+        },
+        {
+          "item": "sculks_of_arda:radioactive_balsa_wood",
+          "data": 32767
+        },
+        {
+          "item": "sculks_of_arda:sculk_log_log",
+          "data": 32767
+        },
+        {
+          "item": "sculks_of_arda:sculk_log_wood",
+          "data": 32767
+        },
+        {
+          "item": "sculks_of_arda:sculk_resin_black_birch_log",
+          "data": 32767
+        },
+        {
+          "item": "sculks_of_arda:stripped_black_birch_log",
+          "data": 32767
+        },
+        {
+          "item": "sculks_of_arda:stripped_black_birch_wood",
+          "data": 32767
+        },
+        {
+          "item": "sculks_of_arda:stripped_radioactive_balsa_log",
+          "data": 32767
+        },
+        {
+          "item": "sculks_of_arda:stripped_radioactive_balsa_wood",
+          "data": 32767
+        },
+        {
+          "item": "sculks_of_arda:stripped_sculk_log",
+          "data": 32767
+        },
+        {
+          "item": "sculks_of_arda:stripped_sculk_log_wood",
+          "data": 32767
+        },
+        {
+          "item": "sculks_of_arda:stripped_wisterya_log",
+          "data": 32767
+        },
+        {
+          "item": "sculks_of_arda:stripped_wisterya_wood",
+          "data": 32767
+        },
+        {
+          "item": "sculks_of_arda:wisterya_log",
+          "data": 32767
+        },
+        {
+          "item": "sculks_of_arda:wisterya_wood",
+          "data": 32767
+        }
+      ]
+    },
+    {
+      "ore": "nuggetSculkerite",
+      "modern_tags": [
+        "c:nuggets/sculkerite"
+      ],
+      "basis": "Material and item form are explicit in upstream names/recipes",
+      "items": [
+        {
+          "item": "sculks_of_arda:sculkerite_nugget",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "oreAmethyst",
+      "modern_tags": [
+        "c:ores/amethyst"
+      ],
+      "basis": "Ore material confirmed by original block loot, not host-rock or mining-tool tags",
+      "items": [
+        {
+          "item": "sculks_of_arda:deep_granulite_amethys_ore",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "oreAncientDebris",
+      "modern_tags": [
+        "c:ores/netherite_scrap"
+      ],
+      "basis": "Ore material confirmed by original block loot, not host-rock or mining-tool tags",
+      "items": [
+        {
+          "item": "sculks_of_arda:deep_granulite_ancient_debris_ore",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "oreDiamond",
+      "modern_tags": [
+        "c:ores/diamond"
+      ],
+      "basis": "Ore material confirmed by original block loot, not host-rock or mining-tool tags",
+      "items": [
+        {
+          "item": "sculks_of_arda:deep_granulite_diamond_ore",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:diamond_sculk_ore",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "oreEmerald",
+      "modern_tags": [
+        "c:ores/emerald"
+      ],
+      "basis": "Ore material confirmed by original block loot, not host-rock or mining-tool tags",
+      "items": [
+        {
+          "item": "sculks_of_arda:deep_granulite_emerald_ore",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:emerald_sculk_ore",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "oreGold",
+      "modern_tags": [
+        "c:ores/gold"
+      ],
+      "basis": "Ore material confirmed by original block loot, not host-rock or mining-tool tags",
+      "items": [
+        {
+          "item": "sculks_of_arda:deep_granulite_gold_ore",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:gold_sculk_ore",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "oreQuartz",
+      "modern_tags": [
+        "c:ores/quartz"
+      ],
+      "basis": "Ore material confirmed by original block loot, not host-rock or mining-tool tags",
+      "items": [
+        {
+          "item": "sculks_of_arda:quartz_sculk_ore",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "oreSacredObsidian",
+      "modern_tags": [
+        "c:ores/sacred_obsidian"
+      ],
+      "basis": "Ore material confirmed by original block loot, not host-rock or mining-tool tags",
+      "items": [
+        {
+          "item": "sculks_of_arda:sacred_obsidian_ore",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "oreSculkerite",
+      "modern_tags": [
+        "c:ores/sculkerite"
+      ],
+      "basis": "Ore material confirmed by original block loot, not host-rock or mining-tool tags",
+      "items": [
+        {
+          "item": "sculks_of_arda:deep_granulite_sculkerite_ore",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "plankWood",
+      "modern_tags": [
+        "minecraft:planks"
+      ],
+      "basis": "Material and item form are explicit in upstream names/recipes",
+      "items": [
+        {
+          "item": "sculks_of_arda:black_birch_planks",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:radioactive_balsa_planks",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:sculk_log_planks",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:wisterya_planks",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "pressurePlateWood",
+      "modern_tags": [
+        "minecraft:wooden_pressure_plates"
+      ],
+      "basis": "Material and item form are explicit in upstream names/recipes",
+      "items": [
+        {
+          "item": "sculks_of_arda:black_birch_pressure_plate",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:radioactive_balsa_pressure_plate",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:sculk_log_pressure_plate",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:wisterya_pressure_plate",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "sand",
+      "modern_tags": [
+        "minecraft:sand"
+      ],
+      "basis": "Material and item form are explicit in upstream names/recipes",
+      "items": [
+        {
+          "item": "sculks_of_arda:ancient_sand",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "shardSacredObsidian",
+      "modern_tags": [
+        "c:shards/sacred_obsidian"
+      ],
+      "basis": "Material and item form are explicit in upstream names/recipes",
+      "items": [
+        {
+          "item": "sculks_of_arda:sacred_obsidian_shard",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "slabWood",
+      "modern_tags": [
+        "minecraft:wooden_slabs"
+      ],
+      "basis": "Single bottom/top slabs, dry or waterlogged; double slabs excluded",
+      "items": [
+        {
+          "item": "sculks_of_arda:black_birch_slab",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:black_birch_slab",
+          "data": 1
+        },
+        {
+          "item": "sculks_of_arda:black_birch_slab",
+          "data": 4
+        },
+        {
+          "item": "sculks_of_arda:black_birch_slab",
+          "data": 5
+        },
+        {
+          "item": "sculks_of_arda:radioactive_balsa_slab",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:radioactive_balsa_slab",
+          "data": 1
+        },
+        {
+          "item": "sculks_of_arda:radioactive_balsa_slab",
+          "data": 4
+        },
+        {
+          "item": "sculks_of_arda:radioactive_balsa_slab",
+          "data": 5
+        },
+        {
+          "item": "sculks_of_arda:sculk_log_slab",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:sculk_log_slab",
+          "data": 1
+        },
+        {
+          "item": "sculks_of_arda:sculk_log_slab",
+          "data": 4
+        },
+        {
+          "item": "sculks_of_arda:sculk_log_slab",
+          "data": 5
+        },
+        {
+          "item": "sculks_of_arda:wisterya_slab",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:wisterya_slab",
+          "data": 1
+        },
+        {
+          "item": "sculks_of_arda:wisterya_slab",
+          "data": 4
+        },
+        {
+          "item": "sculks_of_arda:wisterya_slab",
+          "data": 5
+        }
+      ]
+    },
+    {
+      "ore": "slimeballAgile",
+      "modern_tags": [
+        "c:slime_balls/agile"
+      ],
+      "basis": "Distinct material: one agile ball yields two vanilla slime balls",
+      "items": [
+        {
+          "item": "sculks_of_arda:agile_slime_ball",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "stairWood",
+      "modern_tags": [
+        "minecraft:wooden_stairs"
+      ],
+      "basis": "Material and item form are explicit in upstream names/recipes",
+      "items": [
+        {
+          "item": "sculks_of_arda:black_birch_stairs",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:radioactive_balsa_stairs",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:sculk_log_stairs",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:wisterya_stairs",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "stickWood",
+      "modern_tags": [
+        "c:rods/wooden"
+      ],
+      "basis": "Material and item form are explicit in upstream names/recipes",
+      "items": [
+        {
+          "item": "sculks_of_arda:black_birch_stick",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:radioactive_balsa_stick",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:sculk_planks_stick",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:wisterya_stick",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "trapdoorWood",
+      "modern_tags": [
+        "minecraft:wooden_trapdoors"
+      ],
+      "basis": "Material and item form are explicit in upstream names/recipes",
+      "items": [
+        {
+          "item": "sculks_of_arda:black_birch_wooden_trapdoor",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:radioactive_balsa_wooden_trapdoor",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:sculk_wooden_trapdoor",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:wisterya_wooden_trapdoor",
+          "data": 0
+        }
+      ]
+    },
+    {
+      "ore": "treeLeaves",
+      "modern_tags": [
+        "minecraft:leaves"
+      ],
+      "basis": "Material and item form are explicit in upstream names/recipes",
+      "items": [
+        {
+          "item": "sculks_of_arda:black_birch_leaves",
+          "data": 32767
+        },
+        {
+          "item": "sculks_of_arda:radioactive_balsa_leaves",
+          "data": 32767
+        },
+        {
+          "item": "sculks_of_arda:sculk_log_leaves",
+          "data": 32767
+        },
+        {
+          "item": "sculks_of_arda:wisterya_leaves",
+          "data": 32767
+        }
+      ]
+    },
+    {
+      "ore": "workbench",
+      "modern_tags": [
+        "c:player_workstations/crafting_tables"
+      ],
+      "basis": "Material and item form are explicit in upstream names/recipes",
+      "items": [
+        {
+          "item": "sculks_of_arda:black_birch_crafting_table",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:radioactive_balsa_crafting_table",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:sculk_planks_crafting_table",
+          "data": 0
+        },
+        {
+          "item": "sculks_of_arda:wisterya_crafting_table",
+          "data": 0
+        }
+      ]
+    }
+  ]
+}

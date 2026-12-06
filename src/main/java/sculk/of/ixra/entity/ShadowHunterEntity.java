@@ -17,7 +17,9 @@ import net.minecraft.world.storage.loot.LootTableList;
 import sculk.of.ixra.content.LegacyContent;
 
 /** Port of upstream ShadowHunterEntity; attributes and immunities retain upstream values. */
-public class ShadowHunterEntity extends EntityZombie implements SculkAnimated {
+public class ShadowHunterEntity extends EntityZombie implements SculkGeoAnimated {
+    private final SculkGeoAnimation<ShadowHunterEntity> animations = new SculkGeoAnimation<>(this, SculkGeoAnimation.Profile.HUNTER);
+    @Override public SculkGeoAnimation<?> getSculkAnimations() { return animations; }
     private static final DataParameter<String> TEXTURE = EntityDataManager.createKey(ShadowHunterEntity.class, DataSerializers.STRING);
     private static final DataParameter<String> ANIMATION = EntityDataManager.createKey(ShadowHunterEntity.class, DataSerializers.STRING);
     private static final DataParameter<Integer> ANIMATION_TICK = EntityDataManager.createKey(ShadowHunterEntity.class, DataSerializers.VARINT);
@@ -84,6 +86,15 @@ public class ShadowHunterEntity extends EntityZombie implements SculkAnimated {
     @Override public void onLivingUpdate() {
         super.onLivingUpdate();
         EntityBehavior.tick(this);
+        if (!world.isRemote && (getAttackTarget() == null || !getAttackTarget().isEntityAlive()
+                || motionX * motionX + motionZ * motionZ <= 1.0E-6D)) {
+            String animation = getAnimation();
+            // These are continuous chase states, not queued skill events.
+            // Release them when pursuit stops so the next ordinary movement
+            // can choose walk without waiting for an obsolete procedure.
+            if ("animation.ShadowHunter.run".equals(animation) || "animation.ShadowHunter.attack2".equals(animation))
+                setAnimation("empty");
+        }
     }
     @Override protected void onDeathUpdate() {
         if (++deathTime == 60) {

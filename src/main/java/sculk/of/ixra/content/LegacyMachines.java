@@ -8,7 +8,6 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.*;
 import net.minecraft.init.*;
 import net.minecraft.inventory.*;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetworkManager;
@@ -23,7 +22,6 @@ import net.minecraftforge.fml.common.registry.GameRegistry;
 import net.minecraftforge.items.*;
 import net.minecraftforge.items.wrapper.*;
 import sculk.of.ixra.SculksOfArdaMod;
-import sculk.of.ixra.compat.FfdCompatibility;
 
 import javax.annotation.Nullable;
 import java.util.*;
@@ -110,13 +108,16 @@ public final class LegacyMachines {
         @Override public SPacketUpdateTileEntity getUpdatePacket() { return new SPacketUpdateTileEntity(pos, 0, getUpdateTag()); }
         @Override public void onDataPacket(NetworkManager manager, SPacketUpdateTileEntity packet) { handleUpdateTag(packet.getNbtCompound()); }
         protected void synchronize() { IBlockState state = world.getBlockState(pos); world.notifyBlockUpdate(pos, state, state, 2); }
-        protected boolean is(int i, String item) {
-            ItemStack actual = stacks.get(i), expected = FfdCompatibility.resolveItem(LegacyContent.id(item).toString());
-            return !actual.isEmpty() && !expected.isEmpty() && actual.getItem() == expected.getItem()
-                    && (actual.isItemStackDamageable() || actual.getMetadata() == expected.getMetadata());
+        protected boolean room(int i, ItemStack output) {
+            ItemStack current = stacks.get(i);
+            return current.isEmpty() ? output.getCount() <= output.getMaxStackSize()
+                    : ItemStack.areItemsEqual(current, output) && ItemStack.areItemStackTagsEqual(current, output)
+                    && current.getCount() + output.getCount() <= current.getMaxStackSize();
         }
-        protected boolean room(int i, Item item, int count) { ItemStack s = stacks.get(i); return s.isEmpty() ? count <= item.getItemStackLimit(new ItemStack(item)) : s.getItem() == item && s.getCount() + count <= s.getMaxStackSize(); }
-        protected void add(int i, Item item, int count) { ItemStack s = stacks.get(i); if (s.isEmpty()) stacks.set(i, new ItemStack(item, count)); else s.grow(count); }
+        protected void add(int i, ItemStack output) {
+            ItemStack current = stacks.get(i);
+            if (current.isEmpty()) stacks.set(i, output.copy()); else current.grow(output.getCount());
+        }
         protected void active(boolean active) {
             IBlockState state = world.getBlockState(pos);
             for (net.minecraft.block.properties.IProperty<?> p : state.getPropertyKeys()) if (p.getName().equals("blockstate")) {
@@ -128,18 +129,21 @@ public final class LegacyMachines {
         public AlloyTile() { super(6); }
         @Override public String layout() { return "AdvancedFurnaceGui"; }
         @Override public void update() {
-            if (world.isRemote || world.getTotalWorldTime() % 20 != 0) return;
-            boolean liquids = is(0, "molten_sculk_bucket") && is(1, "molten_iron_bucket") || is(1, "molten_sculk_bucket") && is(0, "molten_iron_bucket");
-            Item result = is(3, "minecraft:netherite_ingot") ? LegacyContent.item("sculk_ingot") : is(3, "minecraft:emerald") ? LegacyContent.item("sculked_emerald") : Items.AIR;
-            boolean valid = liquids && result != Items.AIR && room(4, result, 1) && room(5, Items.BUCKET, 2);
+            if (world.isRemote || world.getTotalWorldTime() % LegacyMachineRecipes.UPDATE_INTERVAL_TICKS != 0) return;
+            LegacyMachineRecipes.Recipe recipe = null;
+            for (LegacyMachineRecipes.Recipe candidate : LegacyMachineRecipes.alloy())
+                if (candidate.matchesInventory(this)) { recipe = candidate; break; }
+            List<ItemStack> outputs = recipe == null ? Collections.emptyList() : recipe.getOutputs();
+            boolean valid = recipe != null && room(4, outputs.get(0)) && room(5, outputs.get(1));
             if (burn == 0 && valid) {
-                if (is(2, "minecraft:coal_block")) burn = 65;
-                else if (stacks.get(2).getItem() == Items.COAL) burn = 25;
+                burn = recipe.getFuelTicks(stacks.get(2)) / LegacyMachineRecipes.UPDATE_INTERVAL_TICKS;
                 if (burn > 0) { maxBurn = burn; stacks.get(2).shrink(1); }
             }
             if (burn > 0) burn--;
             if (valid && burn > 0) {
-                if (++progress >= 20) { stacks.get(0).shrink(1); stacks.get(1).shrink(1); stacks.get(3).shrink(1); add(4, result, 1); add(5, Items.BUCKET, 2); progress = 0; }
+                if (++progress >= recipe.getDurationTicks() / LegacyMachineRecipes.UPDATE_INTERVAL_TICKS) {
+                    recipe.consumeInputs(this); add(4, outputs.get(0)); add(5, outputs.get(1)); progress = 0;
+                }
             } else progress = 0;
             active(burn > 0); markDirty(); synchronize();
         }
@@ -148,23 +152,13 @@ public final class LegacyMachines {
         public CrafterTile() { super(11); }
         @Override public String layout() { return "DeepslateDispenserGUI"; }
         @Override public void update() {
-            if (world.isRemote || world.getTotalWorldTime() % 20 != 0) return;
-            if (!is(9, "sculkerite_paxel") || !is(10, "sculkresinbrick")) { active(false); return; }
-            String[] inputs = {"minecraft:deepslate", "deep_granulite_stone", "polished_deep_granulite", "compressed_deep_granulite"};
-            String[] outputs = {"deep_granulite_stone", "polished_deep_granulite", "compressed_deep_granulite", "minecraft:obsidian"};
-            int[] counts = {1, 3, 2, 1};
-            Item result = Items.AIR; int count = 1;
-            for (int recipe = 0; recipe < inputs.length; recipe++) {
-                boolean matches = true; for (int i = 0; i < 9; i++) matches &= is(i, inputs[recipe]);
-                if (matches) { result = LegacyContent.item(outputs[recipe]); count = counts[recipe]; break; }
-            }
-            if (result == Items.AIR) {
-                boolean bow = true; for (int i = 0; i < 9; i++) bow &= is(i, i == 4 ? "minecraft:bow" : "sculkerite_nugget");
-                if (bow) result = LegacyContent.item("sculk_bow");
-            }
-            if (result == Items.AIR) { active(false); return; }
-            for (int i = 0; i < 9; i++) stacks.get(i).shrink(1); stacks.get(10).shrink(1);
-            net.minecraft.entity.item.EntityItem item = new net.minecraft.entity.item.EntityItem(world, pos.getX() + .5, pos.getY() + 2, pos.getZ() + .5, new ItemStack(result, count));
+            if (world.isRemote || world.getTotalWorldTime() % LegacyMachineRecipes.UPDATE_INTERVAL_TICKS != 0) return;
+            LegacyMachineRecipes.Recipe recipe = null;
+            for (LegacyMachineRecipes.Recipe candidate : LegacyMachineRecipes.resin())
+                if (candidate.matchesInventory(this)) { recipe = candidate; break; }
+            if (recipe == null) { active(false); return; }
+            recipe.consumeInputs(this);
+            net.minecraft.entity.item.EntityItem item = new net.minecraft.entity.item.EntityItem(world, pos.getX() + .5, pos.getY() + 2, pos.getZ() + .5, recipe.getOutputs().get(0));
             item.setDefaultPickupDelay(); world.spawnEntity(item); active(true); markDirty();
             world.playSound(null, pos, SoundEvents.BLOCK_ANVIL_USE, SoundCategory.BLOCKS, .5F, 1);
         }

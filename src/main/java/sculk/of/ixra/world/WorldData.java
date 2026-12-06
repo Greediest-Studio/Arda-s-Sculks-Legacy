@@ -1,4 +1,5 @@
 package sculk.of.ixra.world;
+import sculk.core.world.SculkHeight;
 
 import com.google.common.base.Optional;
 import com.google.gson.*;
@@ -72,7 +73,7 @@ final class WorldData {
         return false;
     }
     static boolean matchesAt(JsonElement filter, World world, BlockPos position) {
-        if (matches(filter, world.getBiome(position))) return true;
+        if (matches(filter, sculk.core.world.SculkVerticalBiomes.biomeAt(world,position))) return true;
         if (filter != null && !filter.isJsonObject()) for (String id : strings(filter))
             if ((id.equals("deep_dark") || id.endsWith(":deep_dark")) && isDeepDark(world, position)) return true;
         return false;

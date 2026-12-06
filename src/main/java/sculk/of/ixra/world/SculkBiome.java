@@ -35,7 +35,7 @@ final class SculkBiome extends Biome {
         decorator.grassPerChunk = 0;
     }
     private static BiomeProperties properties(String id, JsonObject definition) {
-        BiomeProperties properties = new BiomeProperties(id.substring(id.indexOf(':') + 1))
+        BiomeProperties properties = new BiomeProperties(sculk.core.compatmap.BiomeNames.readable(id.substring(id.indexOf(':') + 1)))
                 .setTemperature(WorldData.number(definition, "temperature", 0.5F))
                 .setRainfall(WorldData.number(definition, "downfall", 0.5F))
                 .setBaseHeight(0.125F).setHeightVariation(0.1F);

@@ -2,36 +2,39 @@ package sculk.of.ixra.client.entity;
 
 import com.google.gson.*;
 import java.io.InputStreamReader;
+import java.nio.FloatBuffer;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.client.renderer.vertex.VertexFormat;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
-import sculk.of.ixra.entity.SculkAnimated;
+import org.lwjgl.BufferUtils;
 
-/** Baked Bedrock geometry and animation channels matching the source's GeckoLib 4.7 convention. */
+/** Chest-only Bedrock tile renderer. Living entities use GeckoLib 3. */
 public final class LegacyGeoModel extends ModelBase {
+    // Shader renderers need explicit secondary UVs and color in the vertex
+    // stream. POSITION_TEX_NORMAL relies on fixed-function current attributes,
+    // which are not reliable inputs to an external entity shader/VAO.
+    private static final VertexFormat ENTITY_FORMAT = new VertexFormat()
+            .addElement(DefaultVertexFormats.POSITION_3F).addElement(DefaultVertexFormats.COLOR_4UB)
+            .addElement(DefaultVertexFormats.TEX_2F).addElement(DefaultVertexFormats.TEX_2S)
+            .addElement(DefaultVertexFormats.NORMAL_3B).addElement(DefaultVertexFormats.PADDING_1B);
     private final Map<String, Bone> bones = new LinkedHashMap<>();
     private final List<Bone> roots = new ArrayList<>();
     private final Map<String, Animation> animations = new HashMap<>();
-    private final Map<Entity, Playback> playbacks = new WeakHashMap<>();
-    private final String file;
     private final double[] bindPose, tilePose, sample = new double[3];
-    private final int headOffset;
-    private final double transitionTicks;
-    private String rootFilter;
-
-    /** Select a material's root subtree; the renderer restores null after its passes. */
-    public void setRootFilter(String rootName) { rootFilter = rootName; }
+    // LWJGL 2's glGetFloat wrapper requires a 16-float destination even for
+    // the four-component GL_CURRENT_COLOR query.
+    private final FloatBuffer colorBuffer = BufferUtils.createFloatBuffer(16);
+    private float colorR, colorG, colorB, colorA;
+    private int lightU, lightV;
 
     public LegacyGeoModel(String file) {
-        this.file = file;
-        JsonObject geometry = read("geo/" + file + ".geo.json").getAsJsonArray("minecraft:geometry").get(0).getAsJsonObject();
+        JsonObject geometry = read("legacy/geo/" + file + ".geo.json").getAsJsonArray("minecraft:geometry").get(0).getAsJsonObject();
         JsonObject description = geometry.getAsJsonObject("description");
         textureWidth = description.get("texture_width").getAsInt();
         textureHeight = description.get("texture_height").getAsInt();
@@ -50,13 +53,7 @@ public final class LegacyGeoModel extends ModelBase {
         }
         for (Map.Entry<String, JsonElement> entry : read("animations/" + file + ".animation.json").getAsJsonObject("animations").entrySet())
             animations.put(entry.getKey(), new Animation(entry.getValue().getAsJsonObject()));
-        // These six source models overwrite head X/Y after animation sampling.
-        String headName = file.equals("sculkcreeperanimation") || file.equals("sculkskeleton") || file.equals("sculkenderman") ? "Head"
-                : file.equals("sculkcreaking") || file.equals("radioactivewarden") || file.equals("shadowhunter") ? "head" : "";
-        Bone head = bones.get(headName);
-        headOffset = head == null ? -1 : head.offset;
-        transitionTicks = file.equals("shadowhunter") ? 1D
-                : file.equals("sculkenderman") || file.equals("sculkgolembossreloaded") || file.equals("radioactivewarden") ? 3D : 4D;
+
     }
 
     private static JsonObject read(String path) {
@@ -66,32 +63,12 @@ public final class LegacyGeoModel extends ModelBase {
         } catch (Exception error) { throw new IllegalStateException("Cannot read upstream model " + path, error); }
     }
 
-    @Override public void render(Entity entity, float swing, float amount, float age, float yaw, float pitch, float scale) {
-        if (!(entity instanceof EntityLivingBase)) return;
-        Playback playback = playbacks.get(entity);
-        if (playback == null) { playback = new Playback(); playbacks.put(entity, playback); }
-        playback.update((EntityLivingBase) entity, amount, age);
-        if (headOffset >= 0) { playback.pose[headOffset] = pitch; playback.pose[headOffset + 1] = yaw; }
-        boolean culling = GL11.glIsEnabled(GL11.GL_CULL_FACE);
-        GlStateManager.pushMatrix();
-        try {
-            // Cancel RenderLivingBase's Y-down transform. Geometry already uses
-            // Gecko's reflected-X, positive-Y coordinate convention.
-            GlStateManager.translate(0D, 24D * scale, 0D);
-            GlStateManager.scale(-scale, -scale, scale);
-            GlStateManager.disableCull();
-            for (Bone root : roots) if (rootFilter == null || root.name.equals(rootFilter)) root.render(playback.pose);
-        } finally {
-            if (culling) GlStateManager.enableCull(); else GlStateManager.disableCull();
-            GlStateManager.popMatrix();
-        }
-    }
-
     /** Positive-Y model coordinates, shared by the chest tile and its item. */
     public void renderAnimation(String name, double seconds, float scale) {
         System.arraycopy(bindPose, 0, tilePose, 0, bindPose.length);
         Animation animation = animations.get(name);
         if (animation != null) animation.apply(seconds, animation.loop, tilePose);
+        captureVertexAttributes();
         boolean culling = GL11.glIsEnabled(GL11.GL_CULL_FACE);
         GlStateManager.pushMatrix();
         try {
@@ -100,95 +77,27 @@ public final class LegacyGeoModel extends ModelBase {
             for (Bone root : roots) root.render(tilePose);
         } finally {
             if (culling) GlStateManager.enableCull(); else GlStateManager.disableCull();
+            restoreVertexColor();
             GlStateManager.popMatrix();
         }
     }
 
-    private String movement(EntityLivingBase entity, float amount) {
-        String prefix = file.equals("shadowhunter") ? "animation.ShadowHunter." : "";
-        if (entity.deathTime > 0) {
-            if (animations.containsKey(prefix + "death")) return prefix + "death";
-            if (animations.containsKey("olme")) return "olme";
-        }
-        if (Math.abs(amount) > .15F) {
-            if (entity.isSprinting() && animations.containsKey(prefix + "run")) return prefix + "run";
-            return prefix + (animations.containsKey(prefix + "walk") ? "walk" : "yurume");
-        }
-        return prefix + (animations.containsKey(prefix + "ambient") ? "ambient" : "yasam");
+    private void captureVertexAttributes() {
+        colorBuffer.clear();
+        GL11.glGetFloat(GL11.GL_CURRENT_COLOR, colorBuffer);
+        colorR = colorBuffer.get(0); colorG = colorBuffer.get(1);
+        colorB = colorBuffer.get(2); colorA = colorBuffer.get(3);
+        // Snapshot the current material pass, rather than querying the entity:
+        // glow passes deliberately use (240,240), while the base uses world
+        // lighting and inventory/chest callers supply their own lightmap.
+        lightU = Math.round(OpenGlHelper.lastBrightnessX);
+        lightV = Math.round(OpenGlHelper.lastBrightnessY);
     }
 
-    private String attack() {
-        return file.equals("sculkskeleton") ? "yay" : file.equals("sculkgolembossreloaded") ? "sald\u0131r\u0131normal"
-                : file.equals("shadowhunter") ? "animation.ShadowHunter.attack" : "attack";
-    }
-
-    /** Entity-local controller clocks also keep base/glow passes on the same pose. */
-    private final class Playback {
-        final double[] pose = bindPose.clone(), target = bindPose.clone(), from = bindPose.clone();
-        String movement = "", procedure = "";
-        Animation attackAnimation;
-        int procedureTick;
-        double movementStart, attackStart, transitionStart, previousTime = Double.NaN;
-        float previousSwing;
-        int previousSwingTick;
-        boolean initialized, dead;
-
-        void update(EntityLivingBase entity, float amount, double now) {
-            double partial = now - entity.ticksExisted;
-            String nextMovement = movement(entity, amount);
-            String nextProcedure = "";
-            int nextProcedureTick = 0;
-            double procedureSeconds = 0D;
-            Animation procedureAnimation = null;
-            if (entity instanceof SculkAnimated && entity.deathTime <= 0) {
-                SculkAnimated animated = (SculkAnimated) entity;
-                nextProcedure = animated.getAnimation();
-                nextProcedureTick = animated.getAnimationTick();
-                procedureSeconds = Math.max(0D, (entity.world.getTotalWorldTime() - nextProcedureTick + partial) / 20D);
-                procedureAnimation = animations.get(nextProcedure);
-                if (procedureAnimation == null || (!procedureAnimation.loop && procedureSeconds > procedureAnimation.length)) {
-                    nextProcedure = ""; procedureAnimation = null;
-                }
-            }
-            boolean nextDead = entity.deathTime > 0;
-            boolean changed = false;
-            if (!initialized || now < previousTime) {
-                initialized = false; movement = nextMovement; movementStart = now; attackAnimation = null;
-                System.arraycopy(bindPose, 0, pose, 0, pose.length);
-            }
-            if (!movement.equals(nextMovement) || dead != nextDead) {
-                movement = nextMovement; movementStart = now; changed = true;
-            }
-            if (attackAnimation != null && (nextDead || (now - attackStart) / 20D > attackAnimation.length)) {
-                attackAnimation = null; changed = true;
-            }
-            // Attack clips outlive vanilla's six-tick arm swing and do not
-            // restart when a renderer performs another texture pass.
-            boolean swingStarted = entity.swingProgress > 0F && (previousSwing <= 0F || entity.swingProgressInt < previousSwingTick);
-            if (!nextDead && attackAnimation == null && swingStarted) {
-                attackAnimation = animations.get(attack());
-                if (attackAnimation != null) { attackStart = now - Math.max(0D, entity.swingProgressInt + partial); changed = true; }
-            }
-            if (!procedure.equals(nextProcedure) || procedureTick != nextProcedureTick) changed = true;
-            if (changed || !initialized) {
-                System.arraycopy(pose, 0, from, 0, pose.length);
-                transitionStart = now;
-                if (procedureAnimation != null) transitionStart -= Math.min(transitionTicks, procedureSeconds * 20D);
-                if (!initialized && procedureAnimation == null) transitionStart -= transitionTicks;
-            }
-            procedure = nextProcedure; procedureTick = nextProcedureTick; dead = nextDead;
-            System.arraycopy(bindPose, 0, target, 0, target.length);
-            Animation movementAnimation = animations.get(movement);
-            if (movementAnimation != null && procedureAnimation == null) {
-                double time = nextDead ? (entity.deathTime + partial) / 20D : (now - movementStart) / 20D;
-                movementAnimation.apply(time, !nextDead, target);
-            }
-            if (attackAnimation != null) attackAnimation.apply((now - attackStart) / 20D, false, target);
-            if (procedureAnimation != null) procedureAnimation.apply(procedureSeconds, procedureAnimation.loop, target);
-            double alpha = Math.max(0D, Math.min(1D, (now - transitionStart) / transitionTicks));
-            for (int i = 0; i < pose.length; i++) pose[i] = from[i] + (target[i] - from[i]) * alpha;
-            previousTime = now; previousSwing = entity.swingProgress; previousSwingTick = entity.swingProgressInt; initialized = true;
-        }
+    private void restoreVertexColor() {
+        // Vanilla's uploader invalidates its color cache after a color array.
+        // Reestablish the caller's tint/alpha for subsequent models and layers.
+        GlStateManager.color(colorR, colorG, colorB, colorA);
     }
 
     private final class Animation {
@@ -265,9 +174,14 @@ public final class LegacyGeoModel extends ModelBase {
                 GlStateManager.scale(pose[offset + 6], pose[offset + 7], pose[offset + 8]);
                 if (!hidden && vertices.length > 0) {
                     Tessellator tessellator = Tessellator.getInstance(); BufferBuilder buffer = tessellator.getBuffer();
-                    buffer.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_TEX_NORMAL);
+                    buffer.begin(GL11.GL_QUADS, ENTITY_FORMAT);
                     for (LegacyGeoGeometry.Vertex vertex : vertices)
-                        buffer.pos(vertex.x - pivot[0], vertex.y - pivot[1], vertex.z - pivot[2]).tex(vertex.u, vertex.v).normal(vertex.nx, vertex.ny, vertex.nz).endVertex();
+                        buffer.pos(vertex.x - pivot[0], vertex.y - pivot[1], vertex.z - pivot[2])
+                                .color(colorR, colorG, colorB, colorA).tex(vertex.u, vertex.v)
+                                // 1.12 stores the second short first. Match
+                                // native particles: arguments are sky, block;
+                                // the GPU receives block (U), sky (V).
+                                .lightmap(lightV, lightU).normal(vertex.nx, vertex.ny, vertex.nz).endVertex();
                     tessellator.draw();
                 }
                 for (Bone child : children) child.render(pose);

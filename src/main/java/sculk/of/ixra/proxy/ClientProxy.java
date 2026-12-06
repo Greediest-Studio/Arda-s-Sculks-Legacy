@@ -30,7 +30,13 @@ import java.util.*;
 @Mod.EventBusSubscriber(modid = SculksOfArdaMod.MODID, value = Side.CLIENT)
 public final class ClientProxy extends CommonProxy {
     @Override public void preInit() { LegacyEntities.registerRenderers(); LegacyCombat.registerClient(); }
-    @Override public void init() { LegacyChestRenderer.register(); }
+    @Override public void init() { LegacyChestRenderer.register();
+        sculk.core.client.CoreSky.register(new net.minecraft.util.ResourceLocation("sculks_of_arda", "sky"), world -> {
+            net.minecraft.client.Minecraft client = net.minecraft.client.Minecraft.getMinecraft();
+            if (client.getRenderViewEntity() == null) return false;
+            net.minecraft.util.ResourceLocation biome = world.getBiome(new BlockPos(client.getRenderViewEntity())).getRegistryName();
+            return biome != null && biome.getNamespace().equals("sculks_of_arda");
+        }, sculk.of.ixra.world.SculkSkyRenderer.INSTANCE); }
     @Override public void configurationError(String message) { throw new sculk.of.ixra.client.CompatibilityLoadingError(message); }
     @Override public Object gui(int id, EntityPlayer p, World w, int x, int y, int z) {
         if (id == 1) return new LegacyBookScreen();

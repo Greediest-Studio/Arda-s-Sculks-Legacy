@@ -25,3 +25,13 @@ eclipse
 run
 /docs
 /tools
+/tool/
+/logs/
+/crash-reports/
+/.vscode/
+__pycache__/
+*.py[cod]
+*.hprof
+*.jfr
+hs_err_pid*.log
+replay_pid*.log

@@ -1,4 +1,6 @@
 package sculk.of.ixra.world;
+import sculk.core.world.SculkChunkGenerator;
+import sculk.core.world.SculkHeight;
 
 import java.io.*;
 import java.lang.reflect.*;
@@ -58,6 +60,7 @@ final class SculkNativeStructures extends MapGenStructure {
         return world.getBiomeProvider().areBiomesViable(chunkX * 16 + 8, chunkZ * 16 + 8, 29, allowed);
     }
     @Override protected boolean canSpawnStructureAtCoords(int chunkX, int chunkZ) {
+        if (kind == Kind.MONUMENT) return false;
         int regionX = Math.floorDiv(chunkX, kind.spacing), regionZ = Math.floorDiv(chunkZ, kind.spacing);
         Random random = new Random(world.getSeed() + regionX * 341873128712L + regionZ * 132897987541L + kind.salt);
         if (kind == Kind.TREASURE) return random.nextFloat() < 0.01F && allowed(chunkX, chunkZ);
@@ -80,6 +83,7 @@ final class SculkNativeStructures extends MapGenStructure {
         return new Start(chunkX, chunkZ, new FossilPiece(1 + random.nextInt(14), new BlockPos(x, terrain.height(x, z) + 1, z), Rotation.values()[random.nextInt(4)]));
     }
     @Override @Nullable public BlockPos getNearestStructurePos(World world, BlockPos position, boolean unexplored) {
+        if (kind == Kind.MONUMENT) return null;
         this.world = world;
         int x = position.getX() >> 4, z = position.getZ() >> 4;
         for (int ring = 0; ring <= 128; ring++) for (int dx = -ring; dx <= ring; dx++) for (int dz = -ring; dz <= ring; dz++) {
@@ -88,6 +92,12 @@ final class SculkNativeStructures extends MapGenStructure {
                 return new BlockPos((x + dx) * 16 + 8, terrain.height((x + dx) * 16 + 8, (z + dz) * 16 + 8), (z + dz) * 16 + 8);
         }
         return null;
+    }
+
+    @Override public boolean generateStructure(World world, Random random, net.minecraft.util.math.ChunkPos pos) {
+        // Keep the old NBT class registration readable, but never resume an old
+        // monument start into newly explored chunks of this dry dimension.
+        return kind != Kind.MONUMENT && super.generateStructure(world, random, pos);
     }
 
     private static StructureComponent ruinedPortal(WorldServer world, int x, int z, Random random, SculkChunkGenerator terrain) {

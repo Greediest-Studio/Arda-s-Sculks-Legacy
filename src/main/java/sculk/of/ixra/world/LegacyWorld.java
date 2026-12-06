@@ -1,4 +1,6 @@
 package sculk.of.ixra.world;
+import sculk.core.world.SculkWorldProvider;
+import sculk.core.world.SculkPopulation;
 
 import com.google.gson.*;
 import java.io.File;
@@ -37,6 +39,8 @@ import sculk.of.ixra.SculksOfArdaMod;
 public final class LegacyWorld {
     public static int DIMENSION_ID = 737;
     public static int FFD_DEEP_CAVES_DIMENSION_ID;
+    public static int MINIMUM_ENTITY_BLOCK_LIGHT = 8;
+    public static float SHADER_ENTITY_EMISSIVE_STRENGTH = .35F;
     private static boolean explicitDeepCavesId;
     static DimensionType TYPE;
     static final Map<String, SculkBiome> BIOMES = new LinkedHashMap<>();
@@ -46,30 +50,39 @@ public final class LegacyWorld {
         LegacyEnvironment.registerTiles();
         Configuration settings = new Configuration(config);
         settings.load();
-        sculk.of.ixra.compatheight.SculkHeightSettings.LEGACY_HEIGHT_MODE = settings.getBoolean(
-                "legacyHeightMode", "world", false,
-                "Use the 1.12.2 height range (0..255) in the Sculk World. Terrain noise is translated upward by 64 blocks, "
-                        + "without vertical scaling; terrain above Y=255 is clipped. Sea level becomes 64. "
-                        + "Set this before generating the dimension and use the same value on client and server; existing chunks are not migrated. "
-                        + "启用后幽匿维度使用0..255高度，噪声整体上移64格、不压缩，超高部分裁剪，海平面为64。生成维度前确定此项，客户端与服务端须一致；不迁移已有区块。");
-        DIMENSION_ID = settings.getInt("sculkDimensionId", "world", 737, -100000, 100000,
-                "Numeric ID for the Sculk World. Set before creating worlds; do not change an existing save.");
+        // required-after:sculk_core guarantees its preInit has already imported
+        // legacy values and saved sculk_core.cfg before we remove these aliases.
+        if (settings.hasKey("world", "legacyHeightMode")) settings.getCategory("world").remove("legacyHeightMode");
+        if (settings.hasKey("world", "sculkDimensionId")) settings.getCategory("world").remove("sculkDimensionId");
+        SHADER_ENTITY_EMISSIVE_STRENGTH = settings.getFloat("shaderEntityEmissiveStrength", "rendering", .35F, 0F, 1F,
+                "Base-texture emission for AS creatures when an Iris/Actinium shader pack is active. "
+                        + "Uses the eyes shader so a skyless dimension cannot turn their entire bodies black. "
+                        + "0 disables the supplementary base pass. Separate entity glow-mask textures are not rendered. "
+                        + "1 is the full base texture. Default: 0.35. Client-only; does not emit world light.");
+        MINIMUM_ENTITY_BLOCK_LIGHT = settings.getInt("minimumEntityBlockLight", "rendering", 8, 0, 15,
+                "Minimum displayed block-light level for AS creatures in the Sculk World (client only). "
+                        + "Prevents black silhouettes in shaders when this skyless dimension supplies zero world light. "
+                        + "Higher existing block light is retained; sky light, spawning and actual world lighting are unchanged. "
+                        + "0 disables the ambient display floor; active player night vision retains its display brightness. "
+                        + "15 is full block light. Default: 8.");
+        // Core imported the previous values on first launch and is now authoritative.
+        DIMENSION_ID = sculk.core.SculkCore.DIMENSION_ID;
+        TYPE = sculk.core.SculkCore.TYPE;
         int deepCavesId = settings.getInt("ffdDeepCavesDimensionId", "world", 0, 0, 32767,
                 "FFD Deep Caves dimension used for AS deep-dark additions. 0 follows FFD's current deepCavesDimensionId. "
                         + "A nonzero override must already be registered with FFD's Deep Caves provider; AS never registers or renumbers it.");
         explicitDeepCavesId = deepCavesId != 0;
         FFD_DEEP_CAVES_DIMENSION_ID = explicitDeepCavesId ? deepCavesId : FFDConfig.deepCavesDimensionId;
         if (settings.hasChanged()) settings.save();
-        if (DIMENSION_ID == 0 || DimensionManager.isDimensionRegistered(DIMENSION_ID))
-            throw new IllegalStateException("Sculk dimension ID " + DIMENSION_ID + " is occupied; change sculkDimensionId in " + config);
-        TYPE = DimensionType.register("sculk_world", "_sculk_world", DIMENSION_ID, SculkWorldProvider.class, false);
-        DimensionManager.registerDimension(DIMENSION_ID, TYPE);
         MapGenStructureIO.registerStructure(SculkStructures.Start.class, "ArdasSculksStart");
         SculkNativeStructures.register();
+        sculk.core.api.SculkWorldgenRegistry.register(new ResourceLocation("sculks_of_arda", "world"), SculkWorldContribution::new);
+        sculk.core.api.SculkWorldgenRegistry.registerExternal(new ResourceLocation("sculks_of_arda", "features"), SculkFeatures::populate);
     }
 
     @SubscribeEvent
     public static void registerBiomes(RegistryEvent.Register<Biome> event) {
+        event.getRegistry().register(SculkCaverns.create());
         for (Map.Entry<String, JsonElement> entry : WorldData.group("biome").entrySet()) {
             SculkBiome biome = new SculkBiome(entry.getKey(), entry.getValue().getAsJsonObject());
             BIOMES.put(entry.getKey(), biome);
@@ -83,6 +96,12 @@ public final class LegacyWorld {
                     + " 未指向已注册的 FFD 深洞维度。设为 0 跟随 FFD worldgen.deepCavesDimensionId，或填写有效的 FFD 深洞编号；AS 不会注册或重编号该维度。"
                     + "若 FFD 深洞已关闭，你需要将此配置改为true或auto（config/farmers_future_delight/deep_caves/enabled.cfg：general.enabled=true）。"));
         for (SculkBiome biome : BIOMES.values()) biome.resolve();
+        SculkCaverns.register();
+        for (JsonElement element : WorldData.group("dimension").getAsJsonObject("generator").getAsJsonObject("biome_source").getAsJsonArray("biomes")) {
+            JsonObject entry = element.getAsJsonObject();
+            sculk.core.api.SculkWorldgenRegistry.registerBiome(new ResourceLocation("sculks_of_arda", "world"),
+                    BIOMES.get(entry.get("biome").getAsString()), entry.getAsJsonObject("parameters"));
+        }
         for (Biome biome : ForgeRegistries.BIOMES) {
             for (JsonElement element : WorldData.DATA.getAsJsonArray("biome_modifier")) {
                 JsonObject modifier = element.getAsJsonObject();
@@ -147,22 +166,12 @@ public final class LegacyWorld {
     }
 
     public static boolean activatePortal(World world, BlockPos position, EntityPlayer player) {
-        return SculkPortalBlock.activate(world, position);
+        return sculk.core.world.SculkPortals.activate(world,position);
     }
     public static void collidePortal(World world, BlockPos position, Entity entity) {
-        if (world.isRemote || entity.isDead || entity.isRiding() || entity.isBeingRidden()) return;
-        if (entity.timeUntilPortal > 0) { entity.timeUntilPortal = 20; return; }
-        transfer(entity, entity.dimension == DIMENSION_ID ? 0 : DIMENSION_ID);
+        sculk.core.world.SculkPortals.collidePortal(world,position,entity);
     }
-    public static void transfer(Entity entity, int target) {
-        if (entity.world.isRemote || entity.getServer() == null) return;
-        WorldServer destination = entity.getServer().getWorld(target);
-        if (destination == null) return;
-        entity.timeUntilPortal = 100;
-        SculkTeleporter teleporter = new SculkTeleporter(destination, entity);
-        if (entity instanceof EntityPlayerMP) entity.getServer().getPlayerList().transferPlayerToDimension((EntityPlayerMP) entity, target, teleporter);
-        else entity.changeDimension(target, teleporter);
-    }
+    public static void transfer(Entity entity, int target) { sculk.core.world.SculkPortals.transfer(entity,target); }
     public static void serverStarting(FMLServerStartingEvent event) {
         event.registerServerCommand(new CommandBase() {
             @Override public String getName() { return "teleportssculks"; }

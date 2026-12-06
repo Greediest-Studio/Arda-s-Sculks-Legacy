@@ -19,6 +19,8 @@ import net.minecraftforge.fml.common.registry.ForgeRegistries;
 
 /** The upstream procedure graphs expressed in 1.12 server ticks. */
 public final class EntityBehavior {
+    /** FFD EntityWarden releases SONIC at animation age 34, after its charge. */
+    public static final int SONIC_WINDUP_TICKS = 34;
     private static final Map<EntityLivingBase, List<Pending>> PENDING = new WeakHashMap<>();
     private EntityBehavior() { }
 
@@ -153,18 +155,32 @@ public final class EntityBehavior {
         }
         if (ai == 360) { shield(boss, 225, 6); if (boss.getHealth() < 225) effect(boss, MobEffects.REGENERATION, 200, 1); advance(boss); }
         if (ai == 420) {
-            advance(boss); later(boss, 20, () -> trigger(boss, "sonic"));
+            advance(boss);
+            // FFD's full sonic clip includes the charge. Start its synced
+            // clock now; delaying it by 20 made damage precede the emission.
+            trigger(boss, "sonic");
+            boss.playSound(sound("entity.warden.sonic_charge"), 3F, 1F);
             Vec3d start = boss.getPositionEyes(1), direction = boss.getLookVec();
+            List<Vec3d> centers = new ArrayList<>();
+            List<EntityLivingBase> targets = new ArrayList<>();
             for (int step = 1; step <= 12; step++) {
                 Vec3d end = start.add(direction.scale(step));
                 RayTraceResult hit = boss.world.rayTraceBlocks(start, end, false, true, false);
                 Vec3d center = hit == null ? end : hit.hitVec;
-                sculk.of.ixra.combat.LegacyParticles.sonic(boss.world,center);
+                centers.add(center);
                 for (EntityLivingBase target : boss.world.getEntitiesWithinAABB(EntityLivingBase.class,
-                        new AxisAlignedBB(center.x, center.y, center.z, center.x, center.y, center.z).grow(6))) if (target != boss) later(boss, 35, () -> {
-                    target.attackEntityFrom(new DamageSource("sonic_boom").setDamageBypassesArmor(), 14); effect(target, MobEffects.POISON, 120, 1);
-                });
+                        new AxisAlignedBB(center.x, center.y, center.z, center.x, center.y, center.z).grow(6)))
+                    if (target != boss) targets.add(target);
             }
+            // Keep AS's twelve beam samples, target selection, range, damage
+            // and poison. Particle emission and damage share FFD's release tick.
+            later(boss, SONIC_WINDUP_TICKS, () -> {
+                boss.playSound(sound("entity.warden.sonic_boom"), 3F, 1F);
+                for (Vec3d center : centers) sculk.of.ixra.combat.LegacyParticles.sonic(boss.world, center);
+                for (EntityLivingBase target : targets) {
+                    target.attackEntityFrom(new DamageSource("sonic_boom").setDamageBypassesArmor(), 14); effect(target, MobEffects.POISON, 120, 1);
+                }
+            });
         }
         if (ai == 500) { shield(boss, 60, 1); if (boss.getHealth() < 60) effect(boss, MobEffects.REGENERATION, 200, 1); advance(boss); }
         if (ai == 580) boss.getEntityData().setInteger("AI", 0);

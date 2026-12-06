@@ -17,7 +17,9 @@ import net.minecraft.world.storage.loot.LootTableList;
 import sculk.of.ixra.content.LegacyContent;
 
 /** Port of upstream SculkCreeperEntity; attributes and immunities retain upstream values. */
-public class SculkCreeperEntity extends EntityCreeper implements SculkAnimated {
+public class SculkCreeperEntity extends EntityCreeper implements SculkGeoAnimated {
+    private final SculkGeoAnimation<SculkCreeperEntity> animations = new SculkGeoAnimation<>(this, SculkGeoAnimation.Profile.CREEPER);
+    @Override public SculkGeoAnimation<?> getSculkAnimations() { return animations; }
     private static final DataParameter<String> TEXTURE = EntityDataManager.createKey(SculkCreeperEntity.class, DataSerializers.STRING);
     private static final DataParameter<String> ANIMATION = EntityDataManager.createKey(SculkCreeperEntity.class, DataSerializers.STRING);
     private static final DataParameter<Integer> ANIMATION_TICK = EntityDataManager.createKey(SculkCreeperEntity.class, DataSerializers.VARINT);

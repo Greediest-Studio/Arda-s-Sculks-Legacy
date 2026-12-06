@@ -16,7 +16,8 @@ import java.io.File;
 
 @Mod(modid = SculksOfArdaMod.MODID, name = "Arda's Sculks Legacy", version = SculksOfArdaMod.VERSION,
         acceptedMinecraftVersions = "[1.12.2]",
-        dependencies = "required-after:forge@[14.23.5.2859,);required-after:farmers_future_delight@[1.6.1,)")
+        // The published 3.0.31 jar still reports 3.0.30 in its @Mod annotation.
+        dependencies = "required-after:forge@[14.23.5.2859,);required-after:sculk_core@[1.0.0,2.0.0);required-after:farmers_future_delight@[1.6.1,);required-after:geckolib3@[3.0.30,4.0.0);after:jei")
 public final class SculksOfArdaMod {
     public static final String MODID = "sculks_of_arda";
     public static final String VERSION = BuildInfo.VERSION;
@@ -27,6 +28,7 @@ public final class SculksOfArdaMod {
 
     @Mod.EventHandler public void preInit(FMLPreInitializationEvent event) {
         LOGGER = event.getModLog();
+        software.bernie.geckolib3.GeckoLib.initialize();
         FfdCompatibility.preInit();
         CompatibilityLoot.init();
         LegacyMachines.register();
@@ -38,6 +40,7 @@ public final class SculksOfArdaMod {
         PROXY.preInit();
     }
     @Mod.EventHandler public void init(FMLInitializationEvent event) {
+        LegacyOreDictionary.init();
         FfdCompatibility.validateHandoffs();
         sculk.of.ixra.compat.FutureMcBlastingBridge.init();
         LegacyWorld.init(); PROXY.init();

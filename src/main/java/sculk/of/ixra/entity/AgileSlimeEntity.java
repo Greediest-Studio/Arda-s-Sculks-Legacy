@@ -17,7 +17,9 @@ import net.minecraft.world.storage.loot.LootTableList;
 import sculk.of.ixra.content.LegacyContent;
 
 /** Port of upstream AgileSlimeEntity; attributes and immunities retain upstream values. */
-public class AgileSlimeEntity extends EntityMob implements SculkAnimated {
+public class AgileSlimeEntity extends EntityMob implements SculkGeoAnimated {
+    private final SculkGeoAnimation<AgileSlimeEntity> animations = new SculkGeoAnimation<>(this, SculkGeoAnimation.Profile.SLIME);
+    @Override public SculkGeoAnimation<?> getSculkAnimations() { return animations; }
     private static final DataParameter<String> TEXTURE = EntityDataManager.createKey(AgileSlimeEntity.class, DataSerializers.STRING);
     private static final DataParameter<String> ANIMATION = EntityDataManager.createKey(AgileSlimeEntity.class, DataSerializers.STRING);
     private static final DataParameter<Integer> ANIMATION_TICK = EntityDataManager.createKey(AgileSlimeEntity.class, DataSerializers.VARINT);

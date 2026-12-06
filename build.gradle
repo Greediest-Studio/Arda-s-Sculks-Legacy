@@ -21,6 +21,8 @@ tasks.named('injectTags').configure { outputClassName.set('sculk.of.ixra.BuildIn
 repositories {
     mavenCentral()
     maven { url = 'https://maven.cleanroommc.com' }
+    maven { url = 'https://www.cursemaven.com'; content { includeGroup 'curse.maven' } }
+    maven { url = 'https://maven.blamejared.com'; content { includeGroup 'mezz.jei' } }
 }
 // FFD is a mandatory runtime prerequisite. No FFD code or Minecraft assets are bundled.
 // Pass -PffdJar=/path/to/farmers-future-delight-1.6.1.jar to compile or run.
@@ -33,13 +35,54 @@ if (providers.gradleProperty('ffdJar').isPresent()) {
     throw new GradleException('FFD 1.6.1 is required to compile this addon. Pass -PffdJar=/path/to/farmers-future-delight-1.6.1.jar; FFD remains a separate mod.')
 }
 dependencies {
+    // GeckoLib is a separate, mandatory mod on both sides; never shade it into AS.
+    def gecko = providers.gradleProperty('geckoLibJar')
+    implementation rfg.deobf(gecko.isPresent() ? files(gecko.get()) : 'curse.maven:geckolib-388172:4020277')
     runtimeOnly 'com.cleanroommc:strip-latest-forge-requirements:1.0'
+    // JEI/HEI integration is optional; no JEI classes are bundled or required
+    // by the common/server code. Enable it only in an explicit client check.
+    compileOnly rfg.deobf('mezz.jei:jei_1.12.2:4.16.1.1013')
+    if (providers.gradleProperty('jeiSmoke').isPresent()) {
+        def jeiRuntime = providers.gradleProperty('jeiRuntimeJar')
+        runtimeOnly rfg.deobf(jeiRuntime.isPresent() ? files(jeiRuntime.get()) : 'mezz.jei:jei_1.12.2:4.16.1.1013')
+    }
 }
+// Sculk Core lives in its own repository. Consume its release jar like any other mod.
+// A sibling checkout is convenient locally; no source dependency or Core build task is added.
+def sculkCoreJar = file(providers.gradleProperty('sculkCoreJar').getOrElse(
+        '../Sculk-Core/build/libs/sculk_core-' + sculk_core_version + '.jar'))
+if (!sculkCoreJar.isFile()) {
+    throw new GradleException('Sculk Core ' + sculk_core_version + ' is required. Build the separate Sculk-Core repository first, or pass -PsculkCoreJar=/path/to/sculk_core-' + sculk_core_version + '.jar')
+}
+dependencies {
+    compileOnly rfg.deobf(files(sculkCoreJar))
+    runtimeOnly rfg.deobf(files(sculkCoreJar))
+}
+
 // Optional integration mod lives outside the distributable source set.
+if (providers.gradleProperty('populationTransformerSmoke').isPresent()) {
+    sourceSets {
+        populationTransformerSmoke {
+            java.srcDir 'tools/population-transformer-integration'
+            compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+            runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+        }
+    }
+    tasks.register('checkPopulationTransformer', JavaExec) {
+        dependsOn tasks.named('populationTransformerSmokeClasses')
+        classpath = sourceSets.populationTransformerSmoke.runtimeClasspath
+        mainClass = 'sculk.of.ixra.integration.population.PopulationTransformerChecks'
+        systemProperty 'arda.populationTransformerOutput', layout.buildDirectory.file('diagnostics/population-transformer-report.json').get().asFile.absolutePath
+        if (providers.gradleProperty('populationProductionJar').isPresent())
+            systemProperty 'arda.populationProductionJar', providers.gradleProperty('populationProductionJar').get()
+        workingDir(project.projectDir)
+    }
+}
 if (providers.gradleProperty('legacyHeightSmoke').isPresent()) {
     sourceSets {
         legacyHeightSmoke {
             java.srcDir 'tools/legacy-height-integration'
+            java.srcDir 'tools/dry-placement-integration'
             compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
             runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
         }
@@ -56,11 +99,12 @@ if (providers.gradleProperty('legacyHeightSmoke').isPresent()) {
         def heightRun = new File(heightRoot, 'run')
         workingDir(heightRun)
         systemProperty 'arda.legacyHeightExpected', legacy.toString()
+        systemProperty 'arda.dryPlacementOnly', providers.gradleProperty('dryPlacementOnly').isPresent().toString()
         systemProperty 'arda.legacyHeightOutput', new File(heightRoot, 'report.json').absolutePath
         doFirst {
             heightRun.mkdirs()
             new File(heightRun, 'config').mkdirs()
-            new File(heightRun, 'config/sculks_of_arda.cfg').text = "world {\n    B:legacyHeightMode=${legacy}\n}\n"
+            new File(heightRun, 'config/sculk_core.cfg').text = "world {\n    B:legacyHeightMode=${legacy}\n}\n"
             new File(heightRun, 'eula.txt').text = 'eula=true\n'
             new File(heightRun, 'server.properties').text = """server-ip=127.0.0.1
 server-port=25581
@@ -88,6 +132,9 @@ if (providers.gradleProperty('portSmoke').isPresent()) {
         smoke {
             java.srcDir 'tools/integration'
             java.srcDir 'tools/entity-integration'
+            java.srcDir 'tools/skeleton-aim-integration'
+            java.srcDir 'tools/ore-dictionary-integration'
+            java.srcDir 'tools/jei-machine-server-integration'
             java.srcDir 'tools/compat-integration'
             java.srcDir 'tools/compatibility-integration'
             compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
@@ -146,11 +193,16 @@ if (providers.gradleProperty('clientSmoke').isPresent()) {
             java.srcDir 'tools/language-integration'
             java.srcDir 'tools/sky-integration'
             java.srcDir 'tools/entity-render-integration'
+            java.srcDir 'tools/native-animation-integration'
+            java.srcDir 'tools/skeleton-aim-integration'
+            java.srcDir 'tools/hunter-chase-integration'
             java.srcDir 'tools/atmosphere-integration'
             java.srcDir 'tools/geo-integration'
             java.srcDir 'tools/world-client-integration'
             java.srcDir 'tools/compat-client-integration'
             java.srcDir 'tools/wall-integration'
+            if (providers.gradleProperty('jeiSmoke').isPresent()) java.srcDir 'tools/jei-machine-integration'
+            if (providers.gradleProperty('shaderEmissiveSmoke').isPresent()) java.srcDir 'tools/shader-emissive-integration'
             compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
             runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
         }
@@ -159,6 +211,7 @@ if (providers.gradleProperty('clientSmoke').isPresent()) {
         dependsOn tasks.named('clientSmokeClasses')
         classpath(sourceSets.clientSmoke.output)
         systemProperty 'arda.clientSmokeOutput', layout.buildDirectory.dir('client-smoke').get().asFile.absolutePath
+        systemProperty 'arda.jeiSmoke', providers.gradleProperty('jeiSmoke').isPresent().toString()
         doFirst { delete layout.buildDirectory.file('client-smoke/report.json') }
         doLast {
             def report = layout.buildDirectory.file('client-smoke/report.json').get().asFile
@@ -171,6 +224,13 @@ if (providers.gradleProperty('compatClientSmoke').isPresent()) {
     tasks.named('runClient').configure {
         workingDir(layout.buildDirectory.dir('compat-matrix/disabled/run').get().asFile)
         systemProperty 'arda.compatClientSmoke', 'true'
+    }
+}
+if (providers.gradleProperty('jeiSmoke').isPresent()) {
+    tasks.named('runClient').configure {
+        def jeiRun = layout.buildDirectory.dir('jei-client/run').get().asFile
+        workingDir(jeiRun)
+        doFirst { jeiRun.mkdirs() }
     }
 }
 if (providers.gradleProperty('dimensionSmoke').isPresent()) {
@@ -236,17 +296,38 @@ if (providers.gradleProperty('dimensionClientSmoke').isPresent()) {
         systemProperty 'arda.dimensionClientOutput', layout.buildDirectory.file('dimension-client-report.json').get().asFile.absolutePath
         systemProperty 'arda.dimensionClientRenderDistance', providers.gradleProperty('dimensionClientDistance').getOrElse('4')
         systemProperty 'arda.dimensionClientWaitForDecoration', providers.gradleProperty('dimensionClientWaitForDecoration').getOrElse('false')
+        systemProperty 'arda.dimensionClientStructures', providers.gradleProperty('dimensionClientStructures').getOrElse('false')
+        systemProperty 'arda.dimensionClientExplore', providers.gradleProperty('dimensionClientExplore').getOrElse('false')
         doFirst {
             delete layout.buildDirectory.file('dimension-client-report.json')
             clientRegressionDir.mkdirs()
             new File(clientRegressionDir, 'config').mkdirs()
-            new File(clientRegressionDir, 'config/sculks_of_arda.cfg').text = "world {\n    B:legacyHeightMode=${legacyClientHeight}\n}\n"
+            new File(clientRegressionDir, 'config/sculk_core.cfg').text = "world {\n    B:legacyHeightMode=${legacyClientHeight}\n}\n"
         }
         doLast {
             def report = layout.buildDirectory.file('dimension-client-report.json').get().asFile
             if (!report.isFile() || !new groovy.json.JsonSlurper().parse(report).success)
                 throw new GradleException('Client dimension entry regression failed; see build/dimension-client-report.json and the client log.')
         }
+    }
+    tasks.register('dimensionPackSmokeJar', Jar) {
+        dependsOn tasks.named('dimensionClientSmokeClasses')
+        from sourceSets.dimensionClientSmoke.output
+        archiveFileName = 'arda-dimension-pack-smoke-dev.jar'
+        destinationDirectory = layout.buildDirectory.dir('dimension-pack')
+    }
+    tasks.register('reobfDimensionPackSmokeJar', com.gtnewhorizons.retrofuturagradle.mcp.ReobfuscatedJar) {
+        setInputJarFromTask(tasks.named('dimensionPackSmokeJar'))
+        def releaseReobf = tasks.named('reobfJar').get()
+        mcVersion.set(releaseReobf.mcVersion)
+        srg.set(releaseReobf.srg)
+        fieldCsv.set(releaseReobf.fieldCsv)
+        methodCsv.set(releaseReobf.methodCsv)
+        exceptorCfg.set(releaseReobf.exceptorCfg)
+        recompMcJar.set(releaseReobf.recompMcJar)
+        referenceClasspath.from(releaseReobf.referenceClasspath, sourceSets.main.output)
+        archiveFileName = 'arda-dimension-pack-smoke.jar'
+        destinationDirectory = layout.buildDirectory.dir('dimension-pack')
     }
 }
 if (providers.gradleProperty('entityClientSmoke').isPresent()) {
@@ -285,4 +366,117 @@ jar {
             'FMLCorePluginContainsFMLMod': 'true', 'ForceLoadAsMod': 'true' }
     from('LICENSE') { into 'META-INF' }
     from('licenses') { into 'META-INF/licenses' }
+}
+
+if (providers.gradleProperty('jeiPackSmoke').isPresent()) {
+    sourceSets {
+        jeiPackSmoke {
+            java.srcDirs 'tools/jei-pack-integration', 'tools/jei-machine-integration'
+            compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+            runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+        }
+    }
+    tasks.register('jeiPackSmokeJar', Jar) {
+        dependsOn tasks.named('jeiPackSmokeClasses')
+        from sourceSets.jeiPackSmoke.output
+        archiveFileName.set('arda-jei-pack-smoke-dev.jar')
+        destinationDirectory.set(layout.buildDirectory.dir('jei-pack'))
+    }
+    tasks.register('reobfJeiPackSmokeJar', com.gtnewhorizons.retrofuturagradle.mcp.ReobfuscatedJar) {
+        setInputJarFromTask(tasks.named('jeiPackSmokeJar'))
+        def releaseReobf = tasks.named('reobfJar').get()
+        mcVersion.set(releaseReobf.mcVersion)
+        srg.set(releaseReobf.srg)
+        fieldCsv.set(releaseReobf.fieldCsv)
+        methodCsv.set(releaseReobf.methodCsv)
+        exceptorCfg.set(releaseReobf.exceptorCfg)
+        recompMcJar.set(releaseReobf.recompMcJar)
+        referenceClasspath.from(releaseReobf.referenceClasspath, sourceSets.main.output)
+        archiveFileName.set('arda-jei-pack-smoke.jar')
+        destinationDirectory.set(layout.buildDirectory.dir('jei-pack'))
+    }
+}
+
+if (providers.gradleProperty('nativeHurtClientSmoke').isPresent()) {
+    sourceSets {
+        nativeHurtClientSmoke {
+            java.srcDir 'tools/native-hurt-client-integration'
+            compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+            runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+        }
+    }
+    tasks.register('nativeHurtSmokeJar', Jar) {
+        dependsOn tasks.named('nativeHurtClientSmokeClasses')
+        from sourceSets.nativeHurtClientSmoke.output
+        archiveFileName.set('arda-native-hurt-client-smoke-dev.jar')
+        destinationDirectory.set(layout.buildDirectory.dir('native-hurt-client'))
+    }
+    tasks.register('reobfNativeHurtSmokeJar', com.gtnewhorizons.retrofuturagradle.mcp.ReobfuscatedJar) {
+        setInputJarFromTask(tasks.named('nativeHurtSmokeJar'))
+        def releaseReobf = tasks.named('reobfJar').get()
+        mcVersion.set(releaseReobf.mcVersion)
+        srg.set(releaseReobf.srg)
+        fieldCsv.set(releaseReobf.fieldCsv)
+        methodCsv.set(releaseReobf.methodCsv)
+        exceptorCfg.set(releaseReobf.exceptorCfg)
+        recompMcJar.set(releaseReobf.recompMcJar)
+        referenceClasspath.from(releaseReobf.referenceClasspath, sourceSets.main.output)
+        archiveFileName.set('arda-native-hurt-client-smoke.jar')
+        destinationDirectory.set(layout.buildDirectory.dir('native-hurt-client'))
+    }
+    tasks.named('runClient').configure {
+        dependsOn tasks.named('nativeHurtClientSmokeClasses')
+        classpath(sourceSets.nativeHurtClientSmoke.output)
+        def hurtRun = layout.buildDirectory.dir('native-hurt-client/run').get().asFile
+        def hurtReport = layout.buildDirectory.file('native-hurt-client/report.json').get().asFile
+        workingDir(hurtRun)
+        systemProperty 'arda.nativeHurtClientOutput', hurtReport.absolutePath
+        doFirst { hurtRun.mkdirs(); delete hurtReport }
+        doLast {
+            if (!hurtReport.isFile() || !new groovy.json.JsonSlurper().parse(hurtReport).success)
+                throw new GradleException('Native damage packet regression failed; see ' + hurtReport)
+        }
+    }
+}
+
+if (providers.gradleProperty('movementClientSmoke').isPresent()) {
+    sourceSets {
+        movementClientSmoke {
+            java.srcDir 'tools/movement-client-integration'
+            compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+            runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+        }
+    }
+    tasks.register('movementSmokeJar', Jar) {
+        dependsOn tasks.named('movementClientSmokeClasses')
+        from sourceSets.movementClientSmoke.output
+        archiveFileName.set('arda-movement-client-smoke-dev.jar')
+        destinationDirectory.set(layout.buildDirectory.dir('movement-pack'))
+    }
+    tasks.register('reobfMovementSmokeJar', com.gtnewhorizons.retrofuturagradle.mcp.ReobfuscatedJar) {
+        setInputJarFromTask(tasks.named('movementSmokeJar'))
+        def releaseReobf = tasks.named('reobfJar').get()
+        mcVersion.set(releaseReobf.mcVersion)
+        srg.set(releaseReobf.srg)
+        fieldCsv.set(releaseReobf.fieldCsv)
+        methodCsv.set(releaseReobf.methodCsv)
+        exceptorCfg.set(releaseReobf.exceptorCfg)
+        recompMcJar.set(releaseReobf.recompMcJar)
+        referenceClasspath.from(releaseReobf.referenceClasspath, sourceSets.main.output)
+        archiveFileName.set('arda-movement-client-smoke.jar')
+        destinationDirectory.set(layout.buildDirectory.dir('movement-pack'))
+    }
+    tasks.named('runClient').configure {
+        dependsOn tasks.named('movementClientSmokeClasses')
+        classpath(sourceSets.movementClientSmoke.output)
+        def movementRun = layout.buildDirectory.dir('movement-client/run').get().asFile
+        def movementReport = layout.buildDirectory.file('movement-client/report.json').get().asFile
+        workingDir(movementRun)
+        systemProperty 'arda.movementClientOutput', movementReport.absolutePath
+        doFirst { movementRun.mkdirs(); delete movementReport }
+        doLast {
+            if (!movementReport.isFile() || !new groovy.json.JsonSlurper().parse(movementReport).success)
+                throw new GradleException('Real movement regression failed; see ' + movementReport)
+        }
+    }
 }
