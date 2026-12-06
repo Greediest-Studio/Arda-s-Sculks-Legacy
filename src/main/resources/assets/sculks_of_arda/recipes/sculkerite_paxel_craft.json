@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "sculks_of_arda:sculkerite_sword",
+      "data": 32767
+    },
+    {
+      "item": "sculks_of_arda:sculkerite_pickaxe",
+      "data": 32767
+    },
+    {
+      "item": "sculks_of_arda:deep_dark_upgrade_template"
+    },
+    {
+      "item": "sculks_of_arda:sculkerite_axe",
+      "data": 32767
+    },
+    {
+      "item": "sculks_of_arda:sculkerite_shovel",
+      "data": 32767
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "sculks_of_arda:sculkerite_paxel"
+  }
+}

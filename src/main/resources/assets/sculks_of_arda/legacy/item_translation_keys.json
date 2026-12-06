@@ -1,0 +1,2023 @@
+{
+  "format": 1,
+  "source": "Forge runtime Item.getTranslationKey(new ItemStack(item))",
+  "count": 336,
+  "items": [
+    {
+      "id": "sculks_of_arda:advanced_furnace",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.advanced_furnace",
+      "displayKey": "tile.sculks_of_arda.advanced_furnace.name"
+    },
+    {
+      "id": "sculks_of_arda:advanced_furnace_on",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.advanced_furnace_on",
+      "displayKey": "tile.sculks_of_arda.advanced_furnace_on.name"
+    },
+    {
+      "id": "sculks_of_arda:agile_slime_ball",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.agile_slime_ball",
+      "displayKey": "item.sculks_of_arda.agile_slime_ball.name"
+    },
+    {
+      "id": "sculks_of_arda:agile_slime_block",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.agile_slime_block",
+      "displayKey": "tile.sculks_of_arda.agile_slime_block.name"
+    },
+    {
+      "id": "sculks_of_arda:agile_slime_spawn_egg",
+      "class": "sculk.of.ixra.entity.LegacyEntities$SpawnItem",
+      "translationKey": "item.sculks_of_arda.agile_slime_spawn_egg",
+      "displayKey": "item.sculks_of_arda.agile_slime_spawn_egg.name"
+    },
+    {
+      "id": "sculks_of_arda:ancient_creaking_flower",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.ancient_creaking_flower",
+      "displayKey": "tile.sculks_of_arda.ancient_creaking_flower.name"
+    },
+    {
+      "id": "sculks_of_arda:ancient_creaking_grass",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.ancient_creaking_grass",
+      "displayKey": "tile.sculks_of_arda.ancient_creaking_grass.name"
+    },
+    {
+      "id": "sculks_of_arda:ancient_flower",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.ancient_flower",
+      "displayKey": "tile.sculks_of_arda.ancient_flower.name"
+    },
+    {
+      "id": "sculks_of_arda:ancient_granite",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.ancient_granite",
+      "displayKey": "tile.sculks_of_arda.ancient_granite.name"
+    },
+    {
+      "id": "sculks_of_arda:ancient_granite_slab",
+      "class": "sculk.of.ixra.content.LegacyBlocks$SlabItem",
+      "translationKey": "tile.sculks_of_arda.ancient_granite_slab",
+      "displayKey": "tile.sculks_of_arda.ancient_granite_slab.name"
+    },
+    {
+      "id": "sculks_of_arda:ancient_granite_stairs",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.ancient_granite_stairs",
+      "displayKey": "tile.sculks_of_arda.ancient_granite_stairs.name"
+    },
+    {
+      "id": "sculks_of_arda:ancient_granite_wall",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.ancient_granite_wall",
+      "displayKey": "tile.sculks_of_arda.ancient_granite_wall.name"
+    },
+    {
+      "id": "sculks_of_arda:ancient_magma",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.ancient_magma",
+      "displayKey": "tile.sculks_of_arda.ancient_magma.name"
+    },
+    {
+      "id": "sculks_of_arda:ancient_nautilus_shell_block",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.ancient_nautilus_shell_block",
+      "displayKey": "tile.sculks_of_arda.ancient_nautilus_shell_block.name"
+    },
+    {
+      "id": "sculks_of_arda:ancient_sand",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.ancient_sand",
+      "displayKey": "tile.sculks_of_arda.ancient_sand.name"
+    },
+    {
+      "id": "sculks_of_arda:ancient_stone",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.ancient_stone",
+      "displayKey": "tile.sculks_of_arda.ancient_stone.name"
+    },
+    {
+      "id": "sculks_of_arda:ancient_stone_slab",
+      "class": "sculk.of.ixra.content.LegacyBlocks$SlabItem",
+      "translationKey": "tile.sculks_of_arda.ancient_stone_slab",
+      "displayKey": "tile.sculks_of_arda.ancient_stone_slab.name"
+    },
+    {
+      "id": "sculks_of_arda:ancient_stone_stairs",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.ancient_stone_stairs",
+      "displayKey": "tile.sculks_of_arda.ancient_stone_stairs.name"
+    },
+    {
+      "id": "sculks_of_arda:ancient_stone_wall",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.ancient_stone_wall",
+      "displayKey": "tile.sculks_of_arda.ancient_stone_wall.name"
+    },
+    {
+      "id": "sculks_of_arda:ancientnautilusshell",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.ancientnautilusshell",
+      "displayKey": "item.sculks_of_arda.ancientnautilusshell.name"
+    },
+    {
+      "id": "sculks_of_arda:ardas_sculks_book",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.ardas_sculks_book",
+      "displayKey": "item.sculks_of_arda.ardas_sculks_book.name"
+    },
+    {
+      "id": "sculks_of_arda:black_birch_button",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.black_birch_button",
+      "displayKey": "tile.sculks_of_arda.black_birch_button.name"
+    },
+    {
+      "id": "sculks_of_arda:black_birch_crafting_table",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.black_birch_crafting_table",
+      "displayKey": "tile.sculks_of_arda.black_birch_crafting_table.name"
+    },
+    {
+      "id": "sculks_of_arda:black_birch_fence",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.black_birch_fence",
+      "displayKey": "tile.sculks_of_arda.black_birch_fence.name"
+    },
+    {
+      "id": "sculks_of_arda:black_birch_fence_gate",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.black_birch_fence_gate",
+      "displayKey": "tile.sculks_of_arda.black_birch_fence_gate.name"
+    },
+    {
+      "id": "sculks_of_arda:black_birch_leaves",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.black_birch_leaves",
+      "displayKey": "tile.sculks_of_arda.black_birch_leaves.name"
+    },
+    {
+      "id": "sculks_of_arda:black_birch_log",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.black_birch_log",
+      "displayKey": "tile.sculks_of_arda.black_birch_log.name"
+    },
+    {
+      "id": "sculks_of_arda:black_birch_planks",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.black_birch_planks",
+      "displayKey": "tile.sculks_of_arda.black_birch_planks.name"
+    },
+    {
+      "id": "sculks_of_arda:black_birch_pressure_plate",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.black_birch_pressure_plate",
+      "displayKey": "tile.sculks_of_arda.black_birch_pressure_plate.name"
+    },
+    {
+      "id": "sculks_of_arda:black_birch_slab",
+      "class": "sculk.of.ixra.content.LegacyBlocks$SlabItem",
+      "translationKey": "tile.sculks_of_arda.black_birch_slab",
+      "displayKey": "tile.sculks_of_arda.black_birch_slab.name"
+    },
+    {
+      "id": "sculks_of_arda:black_birch_stairs",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.black_birch_stairs",
+      "displayKey": "tile.sculks_of_arda.black_birch_stairs.name"
+    },
+    {
+      "id": "sculks_of_arda:black_birch_stick",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.black_birch_stick",
+      "displayKey": "item.sculks_of_arda.black_birch_stick.name"
+    },
+    {
+      "id": "sculks_of_arda:black_birch_tall_grass",
+      "class": "sculk.of.ixra.content.LegacyBlocks$DoublePlantItem",
+      "translationKey": "tile.sculks_of_arda.black_birch_tall_grass",
+      "displayKey": "tile.sculks_of_arda.black_birch_tall_grass.name"
+    },
+    {
+      "id": "sculks_of_arda:black_birch_wood",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.black_birch_wood",
+      "displayKey": "tile.sculks_of_arda.black_birch_wood.name"
+    },
+    {
+      "id": "sculks_of_arda:black_birch_wooden_door",
+      "class": "net.minecraft.item.ItemDoor",
+      "translationKey": "item.sculks_of_arda.black_birch_wooden_door",
+      "displayKey": "item.sculks_of_arda.black_birch_wooden_door.name"
+    },
+    {
+      "id": "sculks_of_arda:black_birch_wooden_trapdoor",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.black_birch_wooden_trapdoor",
+      "displayKey": "tile.sculks_of_arda.black_birch_wooden_trapdoor.name"
+    },
+    {
+      "id": "sculks_of_arda:blackbirchplanksaxe",
+      "class": "sculk.of.ixra.content.LegacyItems$Tool",
+      "translationKey": "item.sculks_of_arda.blackbirchplanksaxe",
+      "displayKey": "item.sculks_of_arda.blackbirchplanksaxe.name"
+    },
+    {
+      "id": "sculks_of_arda:blackbirchplankshoe",
+      "class": "sculk.of.ixra.content.LegacyItems$Hoe",
+      "translationKey": "item.sculks_of_arda.blackbirchplankshoe",
+      "displayKey": "item.sculks_of_arda.blackbirchplankshoe.name"
+    },
+    {
+      "id": "sculks_of_arda:blackbirchplankspickaxe",
+      "class": "sculk.of.ixra.content.LegacyItems$Tool",
+      "translationKey": "item.sculks_of_arda.blackbirchplankspickaxe",
+      "displayKey": "item.sculks_of_arda.blackbirchplankspickaxe.name"
+    },
+    {
+      "id": "sculks_of_arda:blackbirchplanksshovel",
+      "class": "sculk.of.ixra.content.LegacyItems$Tool",
+      "translationKey": "item.sculks_of_arda.blackbirchplanksshovel",
+      "displayKey": "item.sculks_of_arda.blackbirchplanksshovel.name"
+    },
+    {
+      "id": "sculks_of_arda:blackbirchplankssword",
+      "class": "sculk.of.ixra.content.LegacyItems$Sword",
+      "translationKey": "item.sculks_of_arda.blackbirchplankssword",
+      "displayKey": "item.sculks_of_arda.blackbirchplankssword.name"
+    },
+    {
+      "id": "sculks_of_arda:bucket_filled_with_raw_iron",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.bucket_filled_with_raw_iron",
+      "displayKey": "item.sculks_of_arda.bucket_filled_with_raw_iron.name"
+    },
+    {
+      "id": "sculks_of_arda:bucket_filled_with_sculk",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.bucket_filled_with_sculk",
+      "displayKey": "item.sculks_of_arda.bucket_filled_with_sculk.name"
+    },
+    {
+      "id": "sculks_of_arda:carved_vertical_column_deepslate_stone",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.carved_vertical_column_deepslate_stone",
+      "displayKey": "tile.sculks_of_arda.carved_vertical_column_deepslate_stone.name"
+    },
+    {
+      "id": "sculks_of_arda:chiseled_deep_granulite_bricks",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.chiseled_deep_granulite_bricks",
+      "displayKey": "tile.sculks_of_arda.chiseled_deep_granulite_bricks.name"
+    },
+    {
+      "id": "sculks_of_arda:compat_copper_bulb",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.compat_copper_bulb",
+      "displayKey": "tile.sculks_of_arda.compat_copper_bulb.name"
+    },
+    {
+      "id": "sculks_of_arda:compressed_deep_granulite",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.compressed_deep_granulite",
+      "displayKey": "tile.sculks_of_arda.compressed_deep_granulite.name"
+    },
+    {
+      "id": "sculks_of_arda:cracked_sculk_bone_bricks",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.cracked_sculk_bone_bricks",
+      "displayKey": "tile.sculks_of_arda.cracked_sculk_bone_bricks.name"
+    },
+    {
+      "id": "sculks_of_arda:creaking_cookie",
+      "class": "sculk.of.ixra.content.LegacyItems$Food",
+      "translationKey": "item.sculks_of_arda.creaking_cookie",
+      "displayKey": "item.sculks_of_arda.creaking_cookie.name"
+    },
+    {
+      "id": "sculks_of_arda:crying_sacred_obsidian_stone",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.crying_sacred_obsidian_stone",
+      "displayKey": "tile.sculks_of_arda.crying_sacred_obsidian_stone.name"
+    },
+    {
+      "id": "sculks_of_arda:crying_sacred_obsidian_stone_slab",
+      "class": "sculk.of.ixra.content.LegacyBlocks$SlabItem",
+      "translationKey": "tile.sculks_of_arda.crying_sacred_obsidian_stone_slab",
+      "displayKey": "tile.sculks_of_arda.crying_sacred_obsidian_stone_slab.name"
+    },
+    {
+      "id": "sculks_of_arda:crying_sacred_obsidian_stone_stairs",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.crying_sacred_obsidian_stone_stairs",
+      "displayKey": "tile.sculks_of_arda.crying_sacred_obsidian_stone_stairs.name"
+    },
+    {
+      "id": "sculks_of_arda:crying_sacred_obsidian_stone_wall",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.crying_sacred_obsidian_stone_wall",
+      "displayKey": "tile.sculks_of_arda.crying_sacred_obsidian_stone_wall.name"
+    },
+    {
+      "id": "sculks_of_arda:cut_sculk_block",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.cut_sculk_block",
+      "displayKey": "tile.sculks_of_arda.cut_sculk_block.name"
+    },
+    {
+      "id": "sculks_of_arda:cut_sculk_block_slab",
+      "class": "sculk.of.ixra.content.LegacyBlocks$SlabItem",
+      "translationKey": "tile.sculks_of_arda.cut_sculk_block_slab",
+      "displayKey": "tile.sculks_of_arda.cut_sculk_block_slab.name"
+    },
+    {
+      "id": "sculks_of_arda:cut_sculk_block_stairs",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.cut_sculk_block_stairs",
+      "displayKey": "tile.sculks_of_arda.cut_sculk_block_stairs.name"
+    },
+    {
+      "id": "sculks_of_arda:cut_sculk_block_wall",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.cut_sculk_block_wall",
+      "displayKey": "tile.sculks_of_arda.cut_sculk_block_wall.name"
+    },
+    {
+      "id": "sculks_of_arda:deep_dark_upgrade_template",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.deep_dark_upgrade_template",
+      "displayKey": "item.sculks_of_arda.deep_dark_upgrade_template.name"
+    },
+    {
+      "id": "sculks_of_arda:deep_flower",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.deep_flower",
+      "displayKey": "tile.sculks_of_arda.deep_flower.name"
+    },
+    {
+      "id": "sculks_of_arda:deep_granulite_amethys_ore",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.deep_granulite_amethys_ore",
+      "displayKey": "tile.sculks_of_arda.deep_granulite_amethys_ore.name"
+    },
+    {
+      "id": "sculks_of_arda:deep_granulite_ancient_debris_ore",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.deep_granulite_ancient_debris_ore",
+      "displayKey": "tile.sculks_of_arda.deep_granulite_ancient_debris_ore.name"
+    },
+    {
+      "id": "sculks_of_arda:deep_granulite_bricks_slab",
+      "class": "sculk.of.ixra.content.LegacyBlocks$SlabItem",
+      "translationKey": "tile.sculks_of_arda.deep_granulite_bricks_slab",
+      "displayKey": "tile.sculks_of_arda.deep_granulite_bricks_slab.name"
+    },
+    {
+      "id": "sculks_of_arda:deep_granulite_bricks_wall",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.deep_granulite_bricks_wall",
+      "displayKey": "tile.sculks_of_arda.deep_granulite_bricks_wall.name"
+    },
+    {
+      "id": "sculks_of_arda:deep_granulite_diamond_ore",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.deep_granulite_diamond_ore",
+      "displayKey": "tile.sculks_of_arda.deep_granulite_diamond_ore.name"
+    },
+    {
+      "id": "sculks_of_arda:deep_granulite_emerald_ore",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.deep_granulite_emerald_ore",
+      "displayKey": "tile.sculks_of_arda.deep_granulite_emerald_ore.name"
+    },
+    {
+      "id": "sculks_of_arda:deep_granulite_gold_ore",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.deep_granulite_gold_ore",
+      "displayKey": "tile.sculks_of_arda.deep_granulite_gold_ore.name"
+    },
+    {
+      "id": "sculks_of_arda:deep_granulite_sculkerite_ore",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.deep_granulite_sculkerite_ore",
+      "displayKey": "tile.sculks_of_arda.deep_granulite_sculkerite_ore.name"
+    },
+    {
+      "id": "sculks_of_arda:deep_granulite_stone",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.deep_granulite_stone",
+      "displayKey": "tile.sculks_of_arda.deep_granulite_stone.name"
+    },
+    {
+      "id": "sculks_of_arda:deep_granulite_stone_bricks",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.deep_granulite_stone_bricks",
+      "displayKey": "tile.sculks_of_arda.deep_granulite_stone_bricks.name"
+    },
+    {
+      "id": "sculks_of_arda:deep_granulite_stone_bricks_stairs",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.deep_granulite_stone_bricks_stairs",
+      "displayKey": "tile.sculks_of_arda.deep_granulite_stone_bricks_stairs.name"
+    },
+    {
+      "id": "sculks_of_arda:deep_granulite_stone_slab",
+      "class": "sculk.of.ixra.content.LegacyBlocks$SlabItem",
+      "translationKey": "tile.sculks_of_arda.deep_granulite_stone_slab",
+      "displayKey": "tile.sculks_of_arda.deep_granulite_stone_slab.name"
+    },
+    {
+      "id": "sculks_of_arda:deep_granulite_stone_stairs",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.deep_granulite_stone_stairs",
+      "displayKey": "tile.sculks_of_arda.deep_granulite_stone_stairs.name"
+    },
+    {
+      "id": "sculks_of_arda:deep_granulite_stone_wall",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.deep_granulite_stone_wall",
+      "displayKey": "tile.sculks_of_arda.deep_granulite_stone_wall.name"
+    },
+    {
+      "id": "sculks_of_arda:deep_grass",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.deep_grass",
+      "displayKey": "tile.sculks_of_arda.deep_grass.name"
+    },
+    {
+      "id": "sculks_of_arda:deep_mushroom",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.deep_mushroom",
+      "displayKey": "tile.sculks_of_arda.deep_mushroom.name"
+    },
+    {
+      "id": "sculks_of_arda:deep_roots",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.deep_roots",
+      "displayKey": "tile.sculks_of_arda.deep_roots.name"
+    },
+    {
+      "id": "sculks_of_arda:deepslate_bookshelf",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.deepslate_bookshelf",
+      "displayKey": "tile.sculks_of_arda.deepslate_bookshelf.name"
+    },
+    {
+      "id": "sculks_of_arda:deepslate_bulb",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.deepslate_bulb",
+      "displayKey": "tile.sculks_of_arda.deepslate_bulb.name"
+    },
+    {
+      "id": "sculks_of_arda:deepslate_dispenser",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.deepslate_dispenser",
+      "displayKey": "tile.sculks_of_arda.deepslate_dispenser.name"
+    },
+    {
+      "id": "sculks_of_arda:diamond_sculk_ore",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.diamond_sculk_ore",
+      "displayKey": "tile.sculks_of_arda.diamond_sculk_ore.name"
+    },
+    {
+      "id": "sculks_of_arda:emerald_sculk_ore",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.emerald_sculk_ore",
+      "displayKey": "tile.sculks_of_arda.emerald_sculk_ore.name"
+    },
+    {
+      "id": "sculks_of_arda:faded_antique_grass",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.faded_antique_grass",
+      "displayKey": "tile.sculks_of_arda.faded_antique_grass.name"
+    },
+    {
+      "id": "sculks_of_arda:faded_antique_short_grass",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.faded_antique_short_grass",
+      "displayKey": "tile.sculks_of_arda.faded_antique_short_grass.name"
+    },
+    {
+      "id": "sculks_of_arda:flowering_sculk_grass_block",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.flowering_sculk_grass_block",
+      "displayKey": "tile.sculks_of_arda.flowering_sculk_grass_block.name"
+    },
+    {
+      "id": "sculks_of_arda:gold_sculk_ore",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.gold_sculk_ore",
+      "displayKey": "tile.sculks_of_arda.gold_sculk_ore.name"
+    },
+    {
+      "id": "sculks_of_arda:golden_sculk_arms",
+      "class": "sculk.of.ixra.content.LegacyItems$Weapon",
+      "translationKey": "item.sculks_of_arda.golden_sculk_arms",
+      "displayKey": "item.sculks_of_arda.golden_sculk_arms.name"
+    },
+    {
+      "id": "sculks_of_arda:golden_sculk_piece",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.golden_sculk_piece",
+      "displayKey": "item.sculks_of_arda.golden_sculk_piece.name"
+    },
+    {
+      "id": "sculks_of_arda:golden_sculk_sensor_part",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.golden_sculk_sensor_part",
+      "displayKey": "item.sculks_of_arda.golden_sculk_sensor_part.name"
+    },
+    {
+      "id": "sculks_of_arda:golden_warden_claws",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.golden_warden_claws",
+      "displayKey": "item.sculks_of_arda.golden_warden_claws.name"
+    },
+    {
+      "id": "sculks_of_arda:molten_iron_bucket",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.molten_iron_bucket",
+      "displayKey": "item.sculks_of_arda.molten_iron_bucket.name"
+    },
+    {
+      "id": "sculks_of_arda:molten_sculk_bucket",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.molten_sculk_bucket",
+      "displayKey": "item.sculks_of_arda.molten_sculk_bucket.name"
+    },
+    {
+      "id": "sculks_of_arda:mossy_deep_granulite_stone_bricks",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.mossy_deep_granulite_stone_bricks",
+      "displayKey": "tile.sculks_of_arda.mossy_deep_granulite_stone_bricks.name"
+    },
+    {
+      "id": "sculks_of_arda:mossy_deepslate_bricks",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.mossy_deepslate_bricks",
+      "displayKey": "tile.sculks_of_arda.mossy_deepslate_bricks.name"
+    },
+    {
+      "id": "sculks_of_arda:mossy_wistery_log",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.mossy_wistery_log",
+      "displayKey": "tile.sculks_of_arda.mossy_wistery_log.name"
+    },
+    {
+      "id": "sculks_of_arda:mycelium_sculk_grass",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.mycelium_sculk_grass",
+      "displayKey": "tile.sculks_of_arda.mycelium_sculk_grass.name"
+    },
+    {
+      "id": "sculks_of_arda:netherite_sculk_arm",
+      "class": "sculk.of.ixra.content.LegacyItems$Weapon",
+      "translationKey": "item.sculks_of_arda.netherite_sculk_arm",
+      "displayKey": "item.sculks_of_arda.netherite_sculk_arm.name"
+    },
+    {
+      "id": "sculks_of_arda:obsidian_thorn",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.obsidian_thorn",
+      "displayKey": "tile.sculks_of_arda.obsidian_thorn.name"
+    },
+    {
+      "id": "sculks_of_arda:polished_deep_granulite",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.polished_deep_granulite",
+      "displayKey": "tile.sculks_of_arda.polished_deep_granulite.name"
+    },
+    {
+      "id": "sculks_of_arda:powered_sculk_air",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.powered_sculk_air",
+      "displayKey": "tile.sculks_of_arda.powered_sculk_air.name"
+    },
+    {
+      "id": "sculks_of_arda:powered_sculk_air_not_tick_limit",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.powered_sculk_air_not_tick_limit",
+      "displayKey": "tile.sculks_of_arda.powered_sculk_air_not_tick_limit.name"
+    },
+    {
+      "id": "sculks_of_arda:quartz_sculk_ore",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.quartz_sculk_ore",
+      "displayKey": "tile.sculks_of_arda.quartz_sculk_ore.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_balsa_button",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.radioactive_balsa_button",
+      "displayKey": "tile.sculks_of_arda.radioactive_balsa_button.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_balsa_crafting_table",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.radioactive_balsa_crafting_table",
+      "displayKey": "tile.sculks_of_arda.radioactive_balsa_crafting_table.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_balsa_fence",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.radioactive_balsa_fence",
+      "displayKey": "tile.sculks_of_arda.radioactive_balsa_fence.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_balsa_fence_gate",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.radioactive_balsa_fence_gate",
+      "displayKey": "tile.sculks_of_arda.radioactive_balsa_fence_gate.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_balsa_leaves",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.radioactive_balsa_leaves",
+      "displayKey": "tile.sculks_of_arda.radioactive_balsa_leaves.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_balsa_log",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.radioactive_balsa_log",
+      "displayKey": "tile.sculks_of_arda.radioactive_balsa_log.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_balsa_planks",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.radioactive_balsa_planks",
+      "displayKey": "tile.sculks_of_arda.radioactive_balsa_planks.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_balsa_pressure_plate",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.radioactive_balsa_pressure_plate",
+      "displayKey": "tile.sculks_of_arda.radioactive_balsa_pressure_plate.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_balsa_slab",
+      "class": "sculk.of.ixra.content.LegacyBlocks$SlabItem",
+      "translationKey": "tile.sculks_of_arda.radioactive_balsa_slab",
+      "displayKey": "tile.sculks_of_arda.radioactive_balsa_slab.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_balsa_stairs",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.radioactive_balsa_stairs",
+      "displayKey": "tile.sculks_of_arda.radioactive_balsa_stairs.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_balsa_stick",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.radioactive_balsa_stick",
+      "displayKey": "item.sculks_of_arda.radioactive_balsa_stick.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_balsa_wood",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.radioactive_balsa_wood",
+      "displayKey": "tile.sculks_of_arda.radioactive_balsa_wood.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_balsa_wooden_axe",
+      "class": "sculk.of.ixra.content.LegacyItems$Tool",
+      "translationKey": "item.sculks_of_arda.radioactive_balsa_wooden_axe",
+      "displayKey": "item.sculks_of_arda.radioactive_balsa_wooden_axe.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_balsa_wooden_door",
+      "class": "net.minecraft.item.ItemDoor",
+      "translationKey": "item.sculks_of_arda.radioactive_balsa_wooden_door",
+      "displayKey": "item.sculks_of_arda.radioactive_balsa_wooden_door.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_balsa_wooden_hoe",
+      "class": "sculk.of.ixra.content.LegacyItems$Hoe",
+      "translationKey": "item.sculks_of_arda.radioactive_balsa_wooden_hoe",
+      "displayKey": "item.sculks_of_arda.radioactive_balsa_wooden_hoe.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_balsa_wooden_pickaxe",
+      "class": "sculk.of.ixra.content.LegacyItems$Tool",
+      "translationKey": "item.sculks_of_arda.radioactive_balsa_wooden_pickaxe",
+      "displayKey": "item.sculks_of_arda.radioactive_balsa_wooden_pickaxe.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_balsa_wooden_shovel",
+      "class": "sculk.of.ixra.content.LegacyItems$Tool",
+      "translationKey": "item.sculks_of_arda.radioactive_balsa_wooden_shovel",
+      "displayKey": "item.sculks_of_arda.radioactive_balsa_wooden_shovel.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_balsa_wooden_sword",
+      "class": "sculk.of.ixra.content.LegacyItems$Sword",
+      "translationKey": "item.sculks_of_arda.radioactive_balsa_wooden_sword",
+      "displayKey": "item.sculks_of_arda.radioactive_balsa_wooden_sword.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_balsa_wooden_trapdoor",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.radioactive_balsa_wooden_trapdoor",
+      "displayKey": "tile.sculks_of_arda.radioactive_balsa_wooden_trapdoor.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_bush",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.radioactive_bush",
+      "displayKey": "tile.sculks_of_arda.radioactive_bush.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_deep_granulite_stone_bricks",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.radioactive_deep_granulite_stone_bricks",
+      "displayKey": "tile.sculks_of_arda.radioactive_deep_granulite_stone_bricks.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_grass",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.radioactive_grass",
+      "displayKey": "tile.sculks_of_arda.radioactive_grass.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_mushroom",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.radioactive_mushroom",
+      "displayKey": "tile.sculks_of_arda.radioactive_mushroom.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_sculk",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.radioactive_sculk",
+      "displayKey": "tile.sculks_of_arda.radioactive_sculk.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_sculk_arm",
+      "class": "sculk.of.ixra.content.LegacyItems$Weapon",
+      "translationKey": "item.sculks_of_arda.radioactive_sculk_arm",
+      "displayKey": "item.sculks_of_arda.radioactive_sculk_arm.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_sculk_grass_block",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.radioactive_sculk_grass_block",
+      "displayKey": "tile.sculks_of_arda.radioactive_sculk_grass_block.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_sculk_piece",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.radioactive_sculk_piece",
+      "displayKey": "item.sculks_of_arda.radioactive_sculk_piece.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_sculk_sensor",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.radioactive_sculk_sensor",
+      "displayKey": "tile.sculks_of_arda.radioactive_sculk_sensor.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_sculk_sensor_part",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.radioactive_sculk_sensor_part",
+      "displayKey": "item.sculks_of_arda.radioactive_sculk_sensor_part.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_sculk_spawn_p",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.radioactive_sculk_spawn_p",
+      "displayKey": "tile.sculks_of_arda.radioactive_sculk_spawn_p.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_warden_claws",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.radioactive_warden_claws",
+      "displayKey": "item.sculks_of_arda.radioactive_warden_claws.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_warden_spawn_egg",
+      "class": "sculk.of.ixra.entity.LegacyEntities$SpawnItem",
+      "translationKey": "item.sculks_of_arda.radioactive_warden_spawn_egg",
+      "displayKey": "item.sculks_of_arda.radioactive_warden_spawn_egg.name"
+    },
+    {
+      "id": "sculks_of_arda:radioactive_warden_spawner",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.radioactive_warden_spawner",
+      "displayKey": "tile.sculks_of_arda.radioactive_warden_spawner.name"
+    },
+    {
+      "id": "sculks_of_arda:replace_sculk_air",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.replace_sculk_air",
+      "displayKey": "tile.sculks_of_arda.replace_sculk_air.name"
+    },
+    {
+      "id": "sculks_of_arda:replace_sculk_air_no_tick_limit",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.replace_sculk_air_no_tick_limit",
+      "displayKey": "tile.sculks_of_arda.replace_sculk_air_no_tick_limit.name"
+    },
+    {
+      "id": "sculks_of_arda:resin_ancient_granite",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.resin_ancient_granite",
+      "displayKey": "tile.sculks_of_arda.resin_ancient_granite.name"
+    },
+    {
+      "id": "sculks_of_arda:rotten_creaking_shell",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.rotten_creaking_shell",
+      "displayKey": "item.sculks_of_arda.rotten_creaking_shell.name"
+    },
+    {
+      "id": "sculks_of_arda:sacred_obsidian_ore",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sacred_obsidian_ore",
+      "displayKey": "tile.sculks_of_arda.sacred_obsidian_ore.name"
+    },
+    {
+      "id": "sculks_of_arda:sacred_obsidian_shard",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.sacred_obsidian_shard",
+      "displayKey": "item.sculks_of_arda.sacred_obsidian_shard.name"
+    },
+    {
+      "id": "sculks_of_arda:sacred_obsidian_stone",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sacred_obsidian_stone",
+      "displayKey": "tile.sculks_of_arda.sacred_obsidian_stone.name"
+    },
+    {
+      "id": "sculks_of_arda:sacred_obsidian_stone_slab",
+      "class": "sculk.of.ixra.content.LegacyBlocks$SlabItem",
+      "translationKey": "tile.sculks_of_arda.sacred_obsidian_stone_slab",
+      "displayKey": "tile.sculks_of_arda.sacred_obsidian_stone_slab.name"
+    },
+    {
+      "id": "sculks_of_arda:sacred_obsidian_stone_stairs",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sacred_obsidian_stone_stairs",
+      "displayKey": "tile.sculks_of_arda.sacred_obsidian_stone_stairs.name"
+    },
+    {
+      "id": "sculks_of_arda:sacred_obsidian_stone_wall",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sacred_obsidian_stone_wall",
+      "displayKey": "tile.sculks_of_arda.sacred_obsidian_stone_wall.name"
+    },
+    {
+      "id": "sculks_of_arda:sacred_obsidian_thorns",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sacred_obsidian_thorns",
+      "displayKey": "tile.sculks_of_arda.sacred_obsidian_thorns.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_air",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_air",
+      "displayKey": "tile.sculks_of_arda.sculk_air.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_armor_boots",
+      "class": "sculk.of.ixra.content.LegacyItems$Armor",
+      "translationKey": "item.sculks_of_arda.sculk_armor_boots",
+      "displayKey": "item.sculks_of_arda.sculk_armor_boots.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_armor_chestplate",
+      "class": "sculk.of.ixra.content.LegacyItems$Armor",
+      "translationKey": "item.sculks_of_arda.sculk_armor_chestplate",
+      "displayKey": "item.sculks_of_arda.sculk_armor_chestplate.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_armor_helmet",
+      "class": "sculk.of.ixra.content.LegacyItems$Armor",
+      "translationKey": "item.sculks_of_arda.sculk_armor_helmet",
+      "displayKey": "item.sculks_of_arda.sculk_armor_helmet.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_armor_leggings",
+      "class": "sculk.of.ixra.content.LegacyItems$Armor",
+      "translationKey": "item.sculks_of_arda.sculk_armor_leggings",
+      "displayKey": "item.sculks_of_arda.sculk_armor_leggings.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_arms",
+      "class": "sculk.of.ixra.content.LegacyItems$Weapon",
+      "translationKey": "item.sculks_of_arda.sculk_arms",
+      "displayKey": "item.sculks_of_arda.sculk_arms.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_arrow_item",
+      "class": "sculk.of.ixra.content.LegacyItems$1",
+      "translationKey": "item.sculks_of_arda.sculk_arrow_item",
+      "displayKey": "item.sculks_of_arda.sculk_arrow_item.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_bone_block",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_bone_block",
+      "displayKey": "tile.sculks_of_arda.sculk_bone_block.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_bone_block_slab",
+      "class": "sculk.of.ixra.content.LegacyBlocks$SlabItem",
+      "translationKey": "tile.sculks_of_arda.sculk_bone_block_slab",
+      "displayKey": "tile.sculks_of_arda.sculk_bone_block_slab.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_bone_block_stairs",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_bone_block_stairs",
+      "displayKey": "tile.sculks_of_arda.sculk_bone_block_stairs.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_bone_block_wall",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_bone_block_wall",
+      "displayKey": "tile.sculks_of_arda.sculk_bone_block_wall.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_bone_bricks",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_bone_bricks",
+      "displayKey": "tile.sculks_of_arda.sculk_bone_bricks.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_bone_bricks_slab",
+      "class": "sculk.of.ixra.content.LegacyBlocks$SlabItem",
+      "translationKey": "tile.sculks_of_arda.sculk_bone_bricks_slab",
+      "displayKey": "tile.sculks_of_arda.sculk_bone_bricks_slab.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_bone_bricks_stairs",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_bone_bricks_stairs",
+      "displayKey": "tile.sculks_of_arda.sculk_bone_bricks_stairs.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_bone_bricks_wall",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_bone_bricks_wall",
+      "displayKey": "tile.sculks_of_arda.sculk_bone_bricks_wall.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_bone_glass",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_bone_glass",
+      "displayKey": "tile.sculks_of_arda.sculk_bone_glass.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_bone_tiles",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_bone_tiles",
+      "displayKey": "tile.sculks_of_arda.sculk_bone_tiles.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_bone_tiles_slab",
+      "class": "sculk.of.ixra.content.LegacyBlocks$SlabItem",
+      "translationKey": "tile.sculks_of_arda.sculk_bone_tiles_slab",
+      "displayKey": "tile.sculks_of_arda.sculk_bone_tiles_slab.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_bone_tiles_stairs",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_bone_tiles_stairs",
+      "displayKey": "tile.sculks_of_arda.sculk_bone_tiles_stairs.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_bone_tiles_wall",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_bone_tiles_wall",
+      "displayKey": "tile.sculks_of_arda.sculk_bone_tiles_wall.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_bow",
+      "class": "sculk.of.ixra.content.LegacyItems$Bow",
+      "translationKey": "item.sculks_of_arda.sculk_bow",
+      "displayKey": "item.sculks_of_arda.sculk_bow.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_bow_pulling",
+      "class": "sculk.of.ixra.content.LegacyItems$Bow",
+      "translationKey": "item.sculks_of_arda.sculk_bow_pulling",
+      "displayKey": "item.sculks_of_arda.sculk_bow_pulling.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_brick",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_brick",
+      "displayKey": "tile.sculks_of_arda.sculk_brick.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_brick_carved",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_brick_carved",
+      "displayKey": "tile.sculks_of_arda.sculk_brick_carved.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_brick_carved_slab",
+      "class": "sculk.of.ixra.content.LegacyBlocks$SlabItem",
+      "translationKey": "tile.sculks_of_arda.sculk_brick_carved_slab",
+      "displayKey": "tile.sculks_of_arda.sculk_brick_carved_slab.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_brick_carved_stairs",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_brick_carved_stairs",
+      "displayKey": "tile.sculks_of_arda.sculk_brick_carved_stairs.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_brick_carved_wall",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_brick_carved_wall",
+      "displayKey": "tile.sculks_of_arda.sculk_brick_carved_wall.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_brick_slab",
+      "class": "sculk.of.ixra.content.LegacyBlocks$SlabItem",
+      "translationKey": "tile.sculks_of_arda.sculk_brick_slab",
+      "displayKey": "tile.sculks_of_arda.sculk_brick_slab.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_brick_stairs",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_brick_stairs",
+      "displayKey": "tile.sculks_of_arda.sculk_brick_stairs.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_brick_wall",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_brick_wall",
+      "displayKey": "tile.sculks_of_arda.sculk_brick_wall.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_bricks",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_bricks",
+      "displayKey": "tile.sculks_of_arda.sculk_bricks.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_bricks_slab",
+      "class": "sculk.of.ixra.content.LegacyBlocks$SlabItem",
+      "translationKey": "tile.sculks_of_arda.sculk_bricks_slab",
+      "displayKey": "tile.sculks_of_arda.sculk_bricks_slab.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_bricks_stairs",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_bricks_stairs",
+      "displayKey": "tile.sculks_of_arda.sculk_bricks_stairs.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_bricks_wall",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_bricks_wall",
+      "displayKey": "tile.sculks_of_arda.sculk_bricks_wall.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_cactus",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_cactus",
+      "displayKey": "tile.sculks_of_arda.sculk_cactus.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_carved_pumkin",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_carved_pumkin",
+      "displayKey": "tile.sculks_of_arda.sculk_carved_pumkin.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_chest",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_chest",
+      "displayKey": "tile.sculks_of_arda.sculk_chest.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_creaking_spawn_egg",
+      "class": "sculk.of.ixra.entity.LegacyEntities$SpawnItem",
+      "translationKey": "item.sculks_of_arda.sculk_creaking_spawn_egg",
+      "displayKey": "item.sculks_of_arda.sculk_creaking_spawn_egg.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_creeper_spawn_egg",
+      "class": "sculk.of.ixra.entity.LegacyEntities$SpawnItem",
+      "translationKey": "item.sculks_of_arda.sculk_creeper_spawn_egg",
+      "displayKey": "item.sculks_of_arda.sculk_creeper_spawn_egg.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_crystal",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.sculk_crystal",
+      "displayKey": "item.sculks_of_arda.sculk_crystal.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_crystal_bars",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_crystal_bars",
+      "displayKey": "tile.sculks_of_arda.sculk_crystal_bars.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_crystal_bricks",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_crystal_bricks",
+      "displayKey": "tile.sculks_of_arda.sculk_crystal_bricks.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_crystal_bricks_slab",
+      "class": "sculk.of.ixra.content.LegacyBlocks$SlabItem",
+      "translationKey": "tile.sculks_of_arda.sculk_crystal_bricks_slab",
+      "displayKey": "tile.sculks_of_arda.sculk_crystal_bricks_slab.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_crystal_bricks_stairs",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_crystal_bricks_stairs",
+      "displayKey": "tile.sculks_of_arda.sculk_crystal_bricks_stairs.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_crystal_bricks_wall",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_crystal_bricks_wall",
+      "displayKey": "tile.sculks_of_arda.sculk_crystal_bricks_wall.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_crystal_cluster",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_crystal_cluster",
+      "displayKey": "tile.sculks_of_arda.sculk_crystal_cluster.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_crystal_door",
+      "class": "net.minecraft.item.ItemDoor",
+      "translationKey": "item.sculks_of_arda.sculk_crystal_door",
+      "displayKey": "item.sculks_of_arda.sculk_crystal_door.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_crystal_glass",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_crystal_glass",
+      "displayKey": "tile.sculks_of_arda.sculk_crystal_glass.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_crystal_tiles",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_crystal_tiles",
+      "displayKey": "tile.sculks_of_arda.sculk_crystal_tiles.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_crystal_tiles_slab",
+      "class": "sculk.of.ixra.content.LegacyBlocks$SlabItem",
+      "translationKey": "tile.sculks_of_arda.sculk_crystal_tiles_slab",
+      "displayKey": "tile.sculks_of_arda.sculk_crystal_tiles_slab.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_crystal_tiles_stairs",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_crystal_tiles_stairs",
+      "displayKey": "tile.sculks_of_arda.sculk_crystal_tiles_stairs.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_crystal_tiles_wall",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_crystal_tiles_wall",
+      "displayKey": "tile.sculks_of_arda.sculk_crystal_tiles_wall.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_crystal_trapdoor",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_crystal_trapdoor",
+      "displayKey": "tile.sculks_of_arda.sculk_crystal_trapdoor.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_enderman_spawn_egg",
+      "class": "sculk.of.ixra.entity.LegacyEntities$SpawnItem",
+      "translationKey": "item.sculks_of_arda.sculk_enderman_spawn_egg",
+      "displayKey": "item.sculks_of_arda.sculk_enderman_spawn_egg.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_eye_block",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_eye_block",
+      "displayKey": "tile.sculks_of_arda.sculk_eye_block.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_fish_spawn_egg",
+      "class": "sculk.of.ixra.entity.LegacyEntities$SpawnItem",
+      "translationKey": "item.sculks_of_arda.sculk_fish_spawn_egg",
+      "displayKey": "item.sculks_of_arda.sculk_fish_spawn_egg.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_flower",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_flower",
+      "displayKey": "tile.sculks_of_arda.sculk_flower.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_fox_spawn_egg",
+      "class": "sculk.of.ixra.entity.LegacyEntities$SpawnItem",
+      "translationKey": "item.sculks_of_arda.sculk_fox_spawn_egg",
+      "displayKey": "item.sculks_of_arda.sculk_fox_spawn_egg.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_fungus",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_fungus",
+      "displayKey": "tile.sculks_of_arda.sculk_fungus.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_ghost_spawn_egg",
+      "class": "sculk.of.ixra.entity.LegacyEntities$SpawnItem",
+      "translationKey": "item.sculks_of_arda.sculk_ghost_spawn_egg",
+      "displayKey": "item.sculks_of_arda.sculk_ghost_spawn_egg.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_golem_spawn_egg",
+      "class": "sculk.of.ixra.entity.LegacyEntities$SpawnItem",
+      "translationKey": "item.sculks_of_arda.sculk_golem_spawn_egg",
+      "displayKey": "item.sculks_of_arda.sculk_golem_spawn_egg.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_golem_spawner",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_golem_spawner",
+      "displayKey": "tile.sculks_of_arda.sculk_golem_spawner.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_grass",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_grass",
+      "displayKey": "tile.sculks_of_arda.sculk_grass.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_grass_block",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_grass_block",
+      "displayKey": "tile.sculks_of_arda.sculk_grass_block.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_grass_block_no_tree_spawning",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_grass_block_no_tree_spawning",
+      "displayKey": "tile.sculks_of_arda.sculk_grass_block_no_tree_spawning.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_grass_path_block",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_grass_path_block",
+      "displayKey": "tile.sculks_of_arda.sculk_grass_path_block.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_ingot",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.sculk_ingot",
+      "displayKey": "item.sculks_of_arda.sculk_ingot.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_ingot_block",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_ingot_block",
+      "displayKey": "tile.sculks_of_arda.sculk_ingot_block.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_light",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_light",
+      "displayKey": "tile.sculks_of_arda.sculk_light.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_log_button",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_log_button",
+      "displayKey": "tile.sculks_of_arda.sculk_log_button.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_log_fence",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_log_fence",
+      "displayKey": "tile.sculks_of_arda.sculk_log_fence.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_log_fence_gate",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_log_fence_gate",
+      "displayKey": "tile.sculks_of_arda.sculk_log_fence_gate.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_log_leaves",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_log_leaves",
+      "displayKey": "tile.sculks_of_arda.sculk_log_leaves.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_log_log",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_log_log",
+      "displayKey": "tile.sculks_of_arda.sculk_log_log.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_log_planks",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_log_planks",
+      "displayKey": "tile.sculks_of_arda.sculk_log_planks.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_log_pressure_plate",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_log_pressure_plate",
+      "displayKey": "tile.sculks_of_arda.sculk_log_pressure_plate.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_log_slab",
+      "class": "sculk.of.ixra.content.LegacyBlocks$SlabItem",
+      "translationKey": "tile.sculks_of_arda.sculk_log_slab",
+      "displayKey": "tile.sculks_of_arda.sculk_log_slab.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_log_stairs",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_log_stairs",
+      "displayKey": "tile.sculks_of_arda.sculk_log_stairs.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_log_wood",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_log_wood",
+      "displayKey": "tile.sculks_of_arda.sculk_log_wood.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_mob_spawner",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_mob_spawner",
+      "displayKey": "tile.sculks_of_arda.sculk_mob_spawner.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_moss_block",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_moss_block",
+      "displayKey": "tile.sculks_of_arda.sculk_moss_block.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_mushroom_block",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_mushroom_block",
+      "displayKey": "tile.sculks_of_arda.sculk_mushroom_block.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_piece",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.sculk_piece",
+      "displayKey": "item.sculks_of_arda.sculk_piece.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_planks_axe",
+      "class": "sculk.of.ixra.content.LegacyItems$Tool",
+      "translationKey": "item.sculks_of_arda.sculk_planks_axe",
+      "displayKey": "item.sculks_of_arda.sculk_planks_axe.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_planks_crafting_table",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_planks_crafting_table",
+      "displayKey": "tile.sculks_of_arda.sculk_planks_crafting_table.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_planks_hoe",
+      "class": "sculk.of.ixra.content.LegacyItems$Hoe",
+      "translationKey": "item.sculks_of_arda.sculk_planks_hoe",
+      "displayKey": "item.sculks_of_arda.sculk_planks_hoe.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_planks_pickaxe",
+      "class": "sculk.of.ixra.content.LegacyItems$Tool",
+      "translationKey": "item.sculks_of_arda.sculk_planks_pickaxe",
+      "displayKey": "item.sculks_of_arda.sculk_planks_pickaxe.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_planks_shovel",
+      "class": "sculk.of.ixra.content.LegacyItems$Tool",
+      "translationKey": "item.sculks_of_arda.sculk_planks_shovel",
+      "displayKey": "item.sculks_of_arda.sculk_planks_shovel.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_planks_stick",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.sculk_planks_stick",
+      "displayKey": "item.sculks_of_arda.sculk_planks_stick.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_planks_sword",
+      "class": "sculk.of.ixra.content.LegacyItems$Sword",
+      "translationKey": "item.sculks_of_arda.sculk_planks_sword",
+      "displayKey": "item.sculks_of_arda.sculk_planks_sword.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_resin_apple",
+      "class": "sculk.of.ixra.content.LegacyItems$Food",
+      "translationKey": "item.sculks_of_arda.sculk_resin_apple",
+      "displayKey": "item.sculks_of_arda.sculk_resin_apple.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_resin_black_birch_log",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_resin_black_birch_log",
+      "displayKey": "tile.sculks_of_arda.sculk_resin_black_birch_log.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_resin_block_slab",
+      "class": "sculk.of.ixra.content.LegacyBlocks$SlabItem",
+      "translationKey": "tile.sculks_of_arda.sculk_resin_block_slab",
+      "displayKey": "tile.sculks_of_arda.sculk_resin_block_slab.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_resin_block_stairs",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_resin_block_stairs",
+      "displayKey": "tile.sculks_of_arda.sculk_resin_block_stairs.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_resin_block_wall",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_resin_block_wall",
+      "displayKey": "tile.sculks_of_arda.sculk_resin_block_wall.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_resin_bricks_slab",
+      "class": "sculk.of.ixra.content.LegacyBlocks$SlabItem",
+      "translationKey": "tile.sculks_of_arda.sculk_resin_bricks_slab",
+      "displayKey": "tile.sculks_of_arda.sculk_resin_bricks_slab.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_resin_bricks_stairs",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_resin_bricks_stairs",
+      "displayKey": "tile.sculks_of_arda.sculk_resin_bricks_stairs.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_resin_bricks_wall",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_resin_bricks_wall",
+      "displayKey": "tile.sculks_of_arda.sculk_resin_bricks_wall.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_resin_clump",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.sculk_resin_clump",
+      "displayKey": "item.sculks_of_arda.sculk_resin_clump.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_roots",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_roots",
+      "displayKey": "tile.sculks_of_arda.sculk_roots.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_sensor_part",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.sculk_sensor_part",
+      "displayKey": "item.sculks_of_arda.sculk_sensor_part.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_skeleton_spawn_egg",
+      "class": "sculk.of.ixra.entity.LegacyEntities$SpawnItem",
+      "translationKey": "item.sculks_of_arda.sculk_skeleton_spawn_egg",
+      "displayKey": "item.sculks_of_arda.sculk_skeleton_spawn_egg.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_smoolight",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_smoolight",
+      "displayKey": "tile.sculks_of_arda.sculk_smoolight.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_spawn_p",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_spawn_p",
+      "displayKey": "tile.sculks_of_arda.sculk_spawn_p.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_sprouts",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_sprouts",
+      "displayKey": "tile.sculks_of_arda.sculk_sprouts.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_vines",
+      "class": "sculk.of.ixra.content.LegacyBlocks$DoublePlantItem",
+      "translationKey": "tile.sculks_of_arda.sculk_vines",
+      "displayKey": "tile.sculks_of_arda.sculk_vines.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_wooden_door",
+      "class": "net.minecraft.item.ItemDoor",
+      "translationKey": "item.sculks_of_arda.sculk_wooden_door",
+      "displayKey": "item.sculks_of_arda.sculk_wooden_door.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_wooden_trapdoor",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculk_wooden_trapdoor",
+      "displayKey": "tile.sculks_of_arda.sculk_wooden_trapdoor.name"
+    },
+    {
+      "id": "sculks_of_arda:sculk_world",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.sculk_world",
+      "displayKey": "item.sculks_of_arda.sculk_world.name"
+    },
+    {
+      "id": "sculks_of_arda:sculked_bone_bricks",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculked_bone_bricks",
+      "displayKey": "tile.sculks_of_arda.sculked_bone_bricks.name"
+    },
+    {
+      "id": "sculks_of_arda:sculked_crystal_block",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculked_crystal_block",
+      "displayKey": "tile.sculks_of_arda.sculked_crystal_block.name"
+    },
+    {
+      "id": "sculks_of_arda:sculked_emerald",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.sculked_emerald",
+      "displayKey": "item.sculks_of_arda.sculked_emerald.name"
+    },
+    {
+      "id": "sculks_of_arda:sculked_emerald_block",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculked_emerald_block",
+      "displayKey": "tile.sculks_of_arda.sculked_emerald_block.name"
+    },
+    {
+      "id": "sculks_of_arda:sculkerite_axe",
+      "class": "sculk.of.ixra.content.LegacyItems$Tool",
+      "translationKey": "item.sculks_of_arda.sculkerite_axe",
+      "displayKey": "item.sculks_of_arda.sculkerite_axe.name"
+    },
+    {
+      "id": "sculks_of_arda:sculkerite_deepslate_bricks",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculkerite_deepslate_bricks",
+      "displayKey": "tile.sculks_of_arda.sculkerite_deepslate_bricks.name"
+    },
+    {
+      "id": "sculks_of_arda:sculkerite_deepslate_bricks_slab",
+      "class": "sculk.of.ixra.content.LegacyBlocks$SlabItem",
+      "translationKey": "tile.sculks_of_arda.sculkerite_deepslate_bricks_slab",
+      "displayKey": "tile.sculks_of_arda.sculkerite_deepslate_bricks_slab.name"
+    },
+    {
+      "id": "sculks_of_arda:sculkerite_deepslate_bricks_stairs",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculkerite_deepslate_bricks_stairs",
+      "displayKey": "tile.sculks_of_arda.sculkerite_deepslate_bricks_stairs.name"
+    },
+    {
+      "id": "sculks_of_arda:sculkerite_deepslate_bricks_wall",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculkerite_deepslate_bricks_wall",
+      "displayKey": "tile.sculks_of_arda.sculkerite_deepslate_bricks_wall.name"
+    },
+    {
+      "id": "sculks_of_arda:sculkerite_hammer",
+      "class": "sculk.of.ixra.content.LegacyItems$Tool",
+      "translationKey": "item.sculks_of_arda.sculkerite_hammer",
+      "displayKey": "item.sculks_of_arda.sculkerite_hammer.name"
+    },
+    {
+      "id": "sculks_of_arda:sculkerite_hoe",
+      "class": "sculk.of.ixra.content.LegacyItems$Hoe",
+      "translationKey": "item.sculks_of_arda.sculkerite_hoe",
+      "displayKey": "item.sculks_of_arda.sculkerite_hoe.name"
+    },
+    {
+      "id": "sculks_of_arda:sculkerite_long_sword",
+      "class": "sculk.of.ixra.content.LegacyItems$Sword",
+      "translationKey": "item.sculks_of_arda.sculkerite_long_sword",
+      "displayKey": "item.sculks_of_arda.sculkerite_long_sword.name"
+    },
+    {
+      "id": "sculks_of_arda:sculkerite_nugget",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.sculkerite_nugget",
+      "displayKey": "item.sculks_of_arda.sculkerite_nugget.name"
+    },
+    {
+      "id": "sculks_of_arda:sculkerite_paxel",
+      "class": "sculk.of.ixra.content.LegacyItems$Tool",
+      "translationKey": "item.sculks_of_arda.sculkerite_paxel",
+      "displayKey": "item.sculks_of_arda.sculkerite_paxel.name"
+    },
+    {
+      "id": "sculks_of_arda:sculkerite_pickaxe",
+      "class": "sculk.of.ixra.content.LegacyItems$Tool",
+      "translationKey": "item.sculks_of_arda.sculkerite_pickaxe",
+      "displayKey": "item.sculks_of_arda.sculkerite_pickaxe.name"
+    },
+    {
+      "id": "sculks_of_arda:sculkerite_sculk_arm",
+      "class": "sculk.of.ixra.content.LegacyItems$Weapon",
+      "translationKey": "item.sculks_of_arda.sculkerite_sculk_arm",
+      "displayKey": "item.sculks_of_arda.sculkerite_sculk_arm.name"
+    },
+    {
+      "id": "sculks_of_arda:sculkerite_shovel",
+      "class": "sculk.of.ixra.content.LegacyItems$Tool",
+      "translationKey": "item.sculks_of_arda.sculkerite_shovel",
+      "displayKey": "item.sculks_of_arda.sculkerite_shovel.name"
+    },
+    {
+      "id": "sculks_of_arda:sculkerite_sword",
+      "class": "sculk.of.ixra.content.LegacyItems$Sword",
+      "translationKey": "item.sculks_of_arda.sculkerite_sword",
+      "displayKey": "item.sculks_of_arda.sculkerite_sword.name"
+    },
+    {
+      "id": "sculks_of_arda:sculkerite_upgrade_smithing_template",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.sculkerite_upgrade_smithing_template",
+      "displayKey": "item.sculks_of_arda.sculkerite_upgrade_smithing_template.name"
+    },
+    {
+      "id": "sculks_of_arda:sculkresinblock",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculkresinblock",
+      "displayKey": "tile.sculks_of_arda.sculkresinblock.name"
+    },
+    {
+      "id": "sculks_of_arda:sculkresinbrick",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.sculkresinbrick",
+      "displayKey": "item.sculks_of_arda.sculkresinbrick.name"
+    },
+    {
+      "id": "sculks_of_arda:sculkresinbricks",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.sculkresinbricks",
+      "displayKey": "tile.sculks_of_arda.sculkresinbricks.name"
+    },
+    {
+      "id": "sculks_of_arda:shadow_hunter_spawn_egg",
+      "class": "sculk.of.ixra.entity.LegacyEntities$SpawnItem",
+      "translationKey": "item.sculks_of_arda.shadow_hunter_spawn_egg",
+      "displayKey": "item.sculks_of_arda.shadow_hunter_spawn_egg.name"
+    },
+    {
+      "id": "sculks_of_arda:shadow_hunter_spawner",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.shadow_hunter_spawner",
+      "displayKey": "tile.sculks_of_arda.shadow_hunter_spawner.name"
+    },
+    {
+      "id": "sculks_of_arda:soul_flower",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.soul_flower",
+      "displayKey": "tile.sculks_of_arda.soul_flower.name"
+    },
+    {
+      "id": "sculks_of_arda:soul_grass",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.soul_grass",
+      "displayKey": "tile.sculks_of_arda.soul_grass.name"
+    },
+    {
+      "id": "sculks_of_arda:soul_sculk_grass",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.soul_sculk_grass",
+      "displayKey": "tile.sculks_of_arda.soul_sculk_grass.name"
+    },
+    {
+      "id": "sculks_of_arda:soul_sculk_sensor",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.soul_sculk_sensor",
+      "displayKey": "tile.sculks_of_arda.soul_sculk_sensor.name"
+    },
+    {
+      "id": "sculks_of_arda:soul_sculk_spawn_p",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.soul_sculk_spawn_p",
+      "displayKey": "tile.sculks_of_arda.soul_sculk_spawn_p.name"
+    },
+    {
+      "id": "sculks_of_arda:stripped_black_birch_log",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.stripped_black_birch_log",
+      "displayKey": "tile.sculks_of_arda.stripped_black_birch_log.name"
+    },
+    {
+      "id": "sculks_of_arda:stripped_black_birch_wood",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.stripped_black_birch_wood",
+      "displayKey": "tile.sculks_of_arda.stripped_black_birch_wood.name"
+    },
+    {
+      "id": "sculks_of_arda:stripped_radioactive_balsa_log",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.stripped_radioactive_balsa_log",
+      "displayKey": "tile.sculks_of_arda.stripped_radioactive_balsa_log.name"
+    },
+    {
+      "id": "sculks_of_arda:stripped_radioactive_balsa_wood",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.stripped_radioactive_balsa_wood",
+      "displayKey": "tile.sculks_of_arda.stripped_radioactive_balsa_wood.name"
+    },
+    {
+      "id": "sculks_of_arda:stripped_sculk_log",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.stripped_sculk_log",
+      "displayKey": "tile.sculks_of_arda.stripped_sculk_log.name"
+    },
+    {
+      "id": "sculks_of_arda:stripped_sculk_log_wood",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.stripped_sculk_log_wood",
+      "displayKey": "tile.sculks_of_arda.stripped_sculk_log_wood.name"
+    },
+    {
+      "id": "sculks_of_arda:stripped_wisterya_log",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.stripped_wisterya_log",
+      "displayKey": "tile.sculks_of_arda.stripped_wisterya_log.name"
+    },
+    {
+      "id": "sculks_of_arda:stripped_wisterya_wood",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.stripped_wisterya_wood",
+      "displayKey": "tile.sculks_of_arda.stripped_wisterya_wood.name"
+    },
+    {
+      "id": "sculks_of_arda:sweet_pale_cake",
+      "class": "sculk.of.ixra.content.LegacyItems$Food",
+      "translationKey": "item.sculks_of_arda.sweet_pale_cake",
+      "displayKey": "item.sculks_of_arda.sweet_pale_cake.name"
+    },
+    {
+      "id": "sculks_of_arda:tall_sculk_grass",
+      "class": "sculk.of.ixra.content.LegacyBlocks$DoublePlantItem",
+      "translationKey": "tile.sculks_of_arda.tall_sculk_grass",
+      "displayKey": "tile.sculks_of_arda.tall_sculk_grass.name"
+    },
+    {
+      "id": "sculks_of_arda:tall_sculk_mushroom",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.tall_sculk_mushroom",
+      "displayKey": "tile.sculks_of_arda.tall_sculk_mushroom.name"
+    },
+    {
+      "id": "sculks_of_arda:tall_sculk_plant",
+      "class": "sculk.of.ixra.content.LegacyBlocks$DoublePlantItem",
+      "translationKey": "tile.sculks_of_arda.tall_sculk_plant",
+      "displayKey": "tile.sculks_of_arda.tall_sculk_plant.name"
+    },
+    {
+      "id": "sculks_of_arda:thorny_deepslate_bricks",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.thorny_deepslate_bricks",
+      "displayKey": "tile.sculks_of_arda.thorny_deepslate_bricks.name"
+    },
+    {
+      "id": "sculks_of_arda:trapped_deepslate_bricks",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.trapped_deepslate_bricks",
+      "displayKey": "tile.sculks_of_arda.trapped_deepslate_bricks.name"
+    },
+    {
+      "id": "sculks_of_arda:warden_armor_boots",
+      "class": "sculk.of.ixra.content.LegacyItems$Armor",
+      "translationKey": "item.sculks_of_arda.warden_armor_boots",
+      "displayKey": "item.sculks_of_arda.warden_armor_boots.name"
+    },
+    {
+      "id": "sculks_of_arda:warden_armor_chestplate",
+      "class": "sculk.of.ixra.content.LegacyItems$Armor",
+      "translationKey": "item.sculks_of_arda.warden_armor_chestplate",
+      "displayKey": "item.sculks_of_arda.warden_armor_chestplate.name"
+    },
+    {
+      "id": "sculks_of_arda:warden_armor_helmet",
+      "class": "sculk.of.ixra.content.LegacyItems$Armor",
+      "translationKey": "item.sculks_of_arda.warden_armor_helmet",
+      "displayKey": "item.sculks_of_arda.warden_armor_helmet.name"
+    },
+    {
+      "id": "sculks_of_arda:warden_armor_leggings",
+      "class": "sculk.of.ixra.content.LegacyItems$Armor",
+      "translationKey": "item.sculks_of_arda.warden_armor_leggings",
+      "displayKey": "item.sculks_of_arda.warden_armor_leggings.name"
+    },
+    {
+      "id": "sculks_of_arda:warden_claws",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.warden_claws",
+      "displayKey": "item.sculks_of_arda.warden_claws.name"
+    },
+    {
+      "id": "sculks_of_arda:warden_sword",
+      "class": "sculk.of.ixra.content.LegacyItems$Sword",
+      "translationKey": "item.sculks_of_arda.warden_sword",
+      "displayKey": "item.sculks_of_arda.warden_sword.name"
+    },
+    {
+      "id": "sculks_of_arda:wilted_ancient_tree_plant",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.wilted_ancient_tree_plant",
+      "displayKey": "tile.sculks_of_arda.wilted_ancient_tree_plant.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_bush",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.wisterya_bush",
+      "displayKey": "tile.sculks_of_arda.wisterya_bush.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_button",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.wisterya_button",
+      "displayKey": "tile.sculks_of_arda.wisterya_button.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_crafting_table",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.wisterya_crafting_table",
+      "displayKey": "tile.sculks_of_arda.wisterya_crafting_table.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_fence",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.wisterya_fence",
+      "displayKey": "tile.sculks_of_arda.wisterya_fence.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_fence_gate",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.wisterya_fence_gate",
+      "displayKey": "tile.sculks_of_arda.wisterya_fence_gate.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_flower",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.wisterya_flower",
+      "displayKey": "tile.sculks_of_arda.wisterya_flower.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_leaves",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.wisterya_leaves",
+      "displayKey": "tile.sculks_of_arda.wisterya_leaves.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_log",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.wisterya_log",
+      "displayKey": "tile.sculks_of_arda.wisterya_log.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_planks",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.wisterya_planks",
+      "displayKey": "tile.sculks_of_arda.wisterya_planks.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_pressure_plate",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.wisterya_pressure_plate",
+      "displayKey": "tile.sculks_of_arda.wisterya_pressure_plate.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_rock",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.wisterya_rock",
+      "displayKey": "tile.sculks_of_arda.wisterya_rock.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_rock_slab",
+      "class": "sculk.of.ixra.content.LegacyBlocks$SlabItem",
+      "translationKey": "tile.sculks_of_arda.wisterya_rock_slab",
+      "displayKey": "tile.sculks_of_arda.wisterya_rock_slab.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_rock_stairs",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.wisterya_rock_stairs",
+      "displayKey": "tile.sculks_of_arda.wisterya_rock_stairs.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_rock_wall",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.wisterya_rock_wall",
+      "displayKey": "tile.sculks_of_arda.wisterya_rock_wall.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_roots",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.wisterya_roots",
+      "displayKey": "tile.sculks_of_arda.wisterya_roots.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_rose",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.wisterya_rose",
+      "displayKey": "tile.sculks_of_arda.wisterya_rose.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_sculk_grass",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.wisterya_sculk_grass",
+      "displayKey": "tile.sculks_of_arda.wisterya_sculk_grass.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_slab",
+      "class": "sculk.of.ixra.content.LegacyBlocks$SlabItem",
+      "translationKey": "tile.sculks_of_arda.wisterya_slab",
+      "displayKey": "tile.sculks_of_arda.wisterya_slab.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_stairs",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.wisterya_stairs",
+      "displayKey": "tile.sculks_of_arda.wisterya_stairs.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_stick",
+      "class": "sculk.of.ixra.content.LegacyItems$Simple",
+      "translationKey": "item.sculks_of_arda.wisterya_stick",
+      "displayKey": "item.sculks_of_arda.wisterya_stick.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_tall_grass",
+      "class": "sculk.of.ixra.content.LegacyBlocks$DoublePlantItem",
+      "translationKey": "tile.sculks_of_arda.wisterya_tall_grass",
+      "displayKey": "tile.sculks_of_arda.wisterya_tall_grass.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_tiny_rock",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.wisterya_tiny_rock",
+      "displayKey": "tile.sculks_of_arda.wisterya_tiny_rock.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_wart",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.wisterya_wart",
+      "displayKey": "tile.sculks_of_arda.wisterya_wart.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_wood",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.wisterya_wood",
+      "displayKey": "tile.sculks_of_arda.wisterya_wood.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_wooden_axe",
+      "class": "sculk.of.ixra.content.LegacyItems$Tool",
+      "translationKey": "item.sculks_of_arda.wisterya_wooden_axe",
+      "displayKey": "item.sculks_of_arda.wisterya_wooden_axe.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_wooden_door",
+      "class": "net.minecraft.item.ItemDoor",
+      "translationKey": "item.sculks_of_arda.wisterya_wooden_door",
+      "displayKey": "item.sculks_of_arda.wisterya_wooden_door.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_wooden_hoe",
+      "class": "sculk.of.ixra.content.LegacyItems$Hoe",
+      "translationKey": "item.sculks_of_arda.wisterya_wooden_hoe",
+      "displayKey": "item.sculks_of_arda.wisterya_wooden_hoe.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_wooden_pickaxe",
+      "class": "sculk.of.ixra.content.LegacyItems$Tool",
+      "translationKey": "item.sculks_of_arda.wisterya_wooden_pickaxe",
+      "displayKey": "item.sculks_of_arda.wisterya_wooden_pickaxe.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_wooden_shovel",
+      "class": "sculk.of.ixra.content.LegacyItems$Tool",
+      "translationKey": "item.sculks_of_arda.wisterya_wooden_shovel",
+      "displayKey": "item.sculks_of_arda.wisterya_wooden_shovel.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_wooden_sword",
+      "class": "sculk.of.ixra.content.LegacyItems$Sword",
+      "translationKey": "item.sculks_of_arda.wisterya_wooden_sword",
+      "displayKey": "item.sculks_of_arda.wisterya_wooden_sword.name"
+    },
+    {
+      "id": "sculks_of_arda:wisterya_wooden_trapdoor",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.wisterya_wooden_trapdoor",
+      "displayKey": "tile.sculks_of_arda.wisterya_wooden_trapdoor.name"
+    },
+    {
+      "id": "sculks_of_arda:withered_ancient_shrub",
+      "class": "net.minecraft.item.ItemBlock",
+      "translationKey": "tile.sculks_of_arda.withered_ancient_shrub",
+      "displayKey": "tile.sculks_of_arda.withered_ancient_shrub.name"
+    }
+  ]
+}

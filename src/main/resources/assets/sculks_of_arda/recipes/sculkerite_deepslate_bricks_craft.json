@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aba",
+    "bcb",
+    "aba"
+  ],
+  "key": {
+    "a": {
+      "item": "sculks_of_arda:sculkresinbrick"
+    },
+    "b": {
+      "item": "sculks_of_arda:sculkerite_nugget"
+    },
+    "c": {
+      "item": "farmers_future_delight:deepslate_bricks",
+      "type": "sculks_of_arda:compatible_item"
+    }
+  },
+  "result": {
+    "count": 2,
+    "item": "sculks_of_arda:sculkerite_deepslate_bricks"
+  },
+  "conditions": [
+    {
+      "type": "sculks_of_arda:compatible_recipe",
+      "recipe": "sculks_of_arda:sculkerite_deepslate_bricks_craft",
+      "ingredients": [
+        {
+          "item": "farmers_future_delight:deepslate_bricks",
+          "type": "sculks_of_arda:compatible_item"
+        }
+      ]
+    }
+  ]
+}

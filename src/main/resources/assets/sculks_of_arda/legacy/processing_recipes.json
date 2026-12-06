@@ -1,0 +1,356 @@
+[
+  {
+    "type": "smelting",
+    "experience": 4,
+    "cookingtime": 1800,
+    "ingredient": {
+      "item": "sculks_of_arda:bucket_filled_with_raw_iron"
+    },
+    "result": {
+      "item": "sculks_of_arda:molten_iron_bucket"
+    },
+    "id": "sculks_of_arda:molten_iron_craft"
+  },
+  {
+    "type": "smelting",
+    "experience": 1,
+    "cookingtime": 1600,
+    "ingredient": {
+      "item": "sculks_of_arda:bucket_filled_with_sculk"
+    },
+    "result": {
+      "item": "sculks_of_arda:molten_sculk_bucket"
+    },
+    "id": "sculks_of_arda:molten_sculk_craft"
+  },
+  {
+    "type": "smithing_transform",
+    "template": {
+      "item": "farmers_future_delight:netherite_upgrade_smithing_template"
+    },
+    "base": {
+      "item": "sculks_of_arda:golden_sculk_arms",
+      "data": 32767
+    },
+    "addition": {
+      "item": "farmers_future_delight:netherite_ingot"
+    },
+    "result": {
+      "item": "sculks_of_arda:netherite_sculk_arm"
+    },
+    "id": "sculks_of_arda:netherite_sculk_arm_craft"
+  },
+  {
+    "type": "smithing_transform",
+    "template": {
+      "item": "sculks_of_arda:sculkerite_upgrade_smithing_template"
+    },
+    "base": {
+      "item": "sculks_of_arda:netherite_sculk_arm",
+      "data": 32767
+    },
+    "addition": {
+      "item": "sculks_of_arda:sculk_ingot"
+    },
+    "result": {
+      "item": "sculks_of_arda:sculkerite_sculk_arm"
+    },
+    "id": "sculks_of_arda:sculkerite_arm_craft"
+  },
+  {
+    "type": "smithing_transform",
+    "template": {
+      "item": "sculks_of_arda:sculkerite_upgrade_smithing_template"
+    },
+    "base": {
+      "item": "farmers_future_delight:netherite_axe",
+      "data": 32767
+    },
+    "addition": {
+      "item": "sculks_of_arda:sculk_ingot"
+    },
+    "result": {
+      "item": "sculks_of_arda:sculkerite_axe"
+    },
+    "id": "sculks_of_arda:sculkerite_axe_recipe"
+  },
+  {
+    "type": "smithing_transform",
+    "template": {
+      "item": "sculks_of_arda:sculkerite_upgrade_smithing_template"
+    },
+    "base": {
+      "item": "farmers_future_delight:netherite_boots",
+      "data": 32767
+    },
+    "addition": {
+      "item": "sculks_of_arda:sculk_ingot"
+    },
+    "result": {
+      "item": "sculks_of_arda:sculk_armor_boots"
+    },
+    "id": "sculks_of_arda:sculkerite_boots_craft"
+  },
+  {
+    "type": "smithing_transform",
+    "template": {
+      "item": "sculks_of_arda:sculkerite_upgrade_smithing_template"
+    },
+    "base": {
+      "item": "farmers_future_delight:netherite_chestplate",
+      "data": 32767
+    },
+    "addition": {
+      "item": "sculks_of_arda:sculk_ingot"
+    },
+    "result": {
+      "item": "sculks_of_arda:sculk_armor_chestplate"
+    },
+    "id": "sculks_of_arda:sculkerite_chestplate_craft"
+  },
+  {
+    "type": "smithing_transform",
+    "template": {
+      "item": "sculks_of_arda:deep_dark_upgrade_template"
+    },
+    "base": {
+      "item": "sculks_of_arda:sculkerite_pickaxe",
+      "data": 32767
+    },
+    "addition": {
+      "item": "farmers_future_delight:sculk_catalyst"
+    },
+    "result": {
+      "item": "sculks_of_arda:sculkerite_hammer"
+    },
+    "id": "sculks_of_arda:sculkerite_hammer_craft"
+  },
+  {
+    "type": "smithing_transform",
+    "template": {
+      "item": "sculks_of_arda:sculkerite_upgrade_smithing_template"
+    },
+    "base": {
+      "item": "farmers_future_delight:netherite_helmet",
+      "data": 32767
+    },
+    "addition": {
+      "item": "sculks_of_arda:sculk_ingot"
+    },
+    "result": {
+      "item": "sculks_of_arda:sculk_armor_helmet"
+    },
+    "id": "sculks_of_arda:sculkerite_helmet_craft"
+  },
+  {
+    "type": "smithing_transform",
+    "template": {
+      "item": "sculks_of_arda:sculkerite_upgrade_smithing_template"
+    },
+    "base": {
+      "item": "farmers_future_delight:netherite_hoe",
+      "data": 32767
+    },
+    "addition": {
+      "item": "sculks_of_arda:sculk_ingot"
+    },
+    "result": {
+      "item": "sculks_of_arda:sculkerite_hoe"
+    },
+    "id": "sculks_of_arda:sculkerite_hoe_recipe"
+  },
+  {
+    "type": "smithing_transform",
+    "template": {
+      "item": "sculks_of_arda:sculkerite_upgrade_smithing_template"
+    },
+    "base": {
+      "item": "farmers_future_delight:netherite_leggings",
+      "data": 32767
+    },
+    "addition": {
+      "item": "sculks_of_arda:sculk_ingot"
+    },
+    "result": {
+      "item": "sculks_of_arda:sculk_armor_leggings"
+    },
+    "id": "sculks_of_arda:sculkerite_leggings_craft"
+  },
+  {
+    "type": "smithing_transform",
+    "template": {
+      "item": "sculks_of_arda:deep_dark_upgrade_template"
+    },
+    "base": {
+      "item": "sculks_of_arda:sculkerite_sword",
+      "data": 32767
+    },
+    "addition": {
+      "item": "farmers_future_delight:sculk_sensor"
+    },
+    "result": {
+      "item": "sculks_of_arda:sculkerite_long_sword"
+    },
+    "id": "sculks_of_arda:sculkerite_long_sword_craft"
+  },
+  {
+    "type": "smithing_transform",
+    "template": {
+      "item": "sculks_of_arda:sculkerite_upgrade_smithing_template"
+    },
+    "base": {
+      "item": "farmers_future_delight:netherite_pickaxe",
+      "data": 32767
+    },
+    "addition": {
+      "item": "sculks_of_arda:sculk_ingot"
+    },
+    "result": {
+      "item": "sculks_of_arda:sculkerite_pickaxe"
+    },
+    "id": "sculks_of_arda:sculkerite_pickaxe_recipe"
+  },
+  {
+    "type": "smithing_transform",
+    "template": {
+      "item": "sculks_of_arda:sculkerite_upgrade_smithing_template"
+    },
+    "base": {
+      "item": "farmers_future_delight:netherite_shovel",
+      "data": 32767
+    },
+    "addition": {
+      "item": "sculks_of_arda:sculk_ingot"
+    },
+    "result": {
+      "item": "sculks_of_arda:sculkerite_shovel"
+    },
+    "id": "sculks_of_arda:sculkerite_shovel_recipe"
+  },
+  {
+    "type": "smithing_transform",
+    "template": {
+      "item": "sculks_of_arda:sculkerite_upgrade_smithing_template"
+    },
+    "base": {
+      "item": "farmers_future_delight:netherite_sword",
+      "data": 32767
+    },
+    "addition": {
+      "item": "sculks_of_arda:sculk_ingot"
+    },
+    "result": {
+      "item": "sculks_of_arda:sculkerite_sword"
+    },
+    "id": "sculks_of_arda:sculkerite_sword_recipe"
+  },
+  {
+    "type": "smelting",
+    "experience": 1,
+    "cookingtime": 200,
+    "ingredient": {
+      "item": "sculks_of_arda:sculk_resin_clump"
+    },
+    "result": {
+      "item": "sculks_of_arda:sculkresinbrick"
+    },
+    "id": "sculks_of_arda:sculkresinbrickcraft"
+  },
+  {
+    "type": "blasting",
+    "experience": 1,
+    "cookingtime": 200,
+    "ingredient": {
+      "item": "sculks_of_arda:sculk_resin_clump"
+    },
+    "result": {
+      "item": "sculks_of_arda:sculkresinbrick"
+    },
+    "id": "sculks_of_arda:sculkresinbrickcraftblast"
+  },
+  {
+    "type": "smithing_transform",
+    "template": {
+      "item": "sculks_of_arda:deep_dark_upgrade_template"
+    },
+    "base": {
+      "item": "sculks_of_arda:sculk_armor_boots",
+      "data": 32767
+    },
+    "addition": {
+      "item": "farmers_future_delight:sculk_catalyst"
+    },
+    "result": {
+      "item": "sculks_of_arda:warden_armor_boots"
+    },
+    "id": "sculks_of_arda:warden_boots_craft"
+  },
+  {
+    "type": "smithing_transform",
+    "template": {
+      "item": "sculks_of_arda:deep_dark_upgrade_template"
+    },
+    "base": {
+      "item": "sculks_of_arda:sculk_armor_chestplate",
+      "data": 32767
+    },
+    "addition": {
+      "item": "farmers_future_delight:sculk_catalyst"
+    },
+    "result": {
+      "item": "sculks_of_arda:warden_armor_chestplate"
+    },
+    "id": "sculks_of_arda:warden_chestplate_craft"
+  },
+  {
+    "type": "smithing_transform",
+    "template": {
+      "item": "sculks_of_arda:deep_dark_upgrade_template"
+    },
+    "base": {
+      "item": "sculks_of_arda:sculk_armor_helmet",
+      "data": 32767
+    },
+    "addition": {
+      "item": "farmers_future_delight:sculk_catalyst"
+    },
+    "result": {
+      "item": "sculks_of_arda:warden_armor_helmet"
+    },
+    "id": "sculks_of_arda:warden_helmet_craft"
+  },
+  {
+    "type": "smithing_transform",
+    "template": {
+      "item": "sculks_of_arda:deep_dark_upgrade_template"
+    },
+    "base": {
+      "item": "sculks_of_arda:sculk_armor_leggings",
+      "data": 32767
+    },
+    "addition": {
+      "item": "farmers_future_delight:sculk_catalyst"
+    },
+    "result": {
+      "item": "sculks_of_arda:warden_armor_leggings"
+    },
+    "id": "sculks_of_arda:warden_leggings_craft"
+  },
+  {
+    "type": "smithing_transform",
+    "template": {
+      "item": "sculks_of_arda:deep_dark_upgrade_template"
+    },
+    "base": {
+      "item": "sculks_of_arda:sculkerite_sword",
+      "data": 32767
+    },
+    "addition": {
+      "item": "farmers_future_delight:sculk_catalyst"
+    },
+    "result": {
+      "item": "sculks_of_arda:warden_sword"
+    },
+    "id": "sculks_of_arda:warden_sword_craft"
+  }
+]

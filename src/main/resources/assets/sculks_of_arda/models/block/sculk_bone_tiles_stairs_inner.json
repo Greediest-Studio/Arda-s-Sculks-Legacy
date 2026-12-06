@@ -1,0 +1,9 @@
+{
+  "parent": "block/inner_stairs",
+  "textures": {
+    "particle": "sculks_of_arda:block/sculk_bone_tiles",
+    "bottom": "sculks_of_arda:block/sculk_bone_tiles",
+    "top": "sculks_of_arda:block/sculk_bone_tiles",
+    "side": "sculks_of_arda:block/sculk_bone_tiles"
+  }
+}

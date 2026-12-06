@@ -1,0 +1,1030 @@
+{
+  "initial": "ArdasSculksBookMenu",
+  "pages": {
+    "ArdasSculkBookMobsMenu1": {
+      "source": "ArdasSculkBookMobsMenu1Screen.java",
+      "width": 88,
+      "height": 88,
+      "images": [
+        {
+          "texture": "sculks_of_arda:textures/screens/ardas_sculk_book_mobs_menu_1.png",
+          "x": 0,
+          "y": 0,
+          "width": 88,
+          "height": 88
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/book4.png",
+          "x": -101,
+          "y": -41,
+          "width": 292,
+          "height": 180,
+          "textureWidth": 292,
+          "textureHeight": 180
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/heart.png",
+          "x": -15,
+          "y": 67,
+          "width": 9,
+          "height": 9,
+          "textureWidth": 9,
+          "textureHeight": 9
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/heart.png",
+          "x": -5,
+          "y": 67,
+          "width": 9,
+          "height": 9,
+          "textureWidth": 9,
+          "textureHeight": 9
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/heart.png",
+          "x": 5,
+          "y": 67,
+          "width": 9,
+          "height": 9,
+          "textureWidth": 9,
+          "textureHeight": 9
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/heart.png",
+          "x": 15,
+          "y": 67,
+          "width": 9,
+          "height": 9,
+          "textureWidth": 9,
+          "textureHeight": 9
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/heart.png",
+          "x": 25,
+          "y": 67,
+          "width": 9,
+          "height": 9,
+          "textureWidth": 9,
+          "textureHeight": 9
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/heart.png",
+          "x": 122,
+          "y": 67,
+          "width": 9,
+          "height": 9,
+          "textureWidth": 9,
+          "textureHeight": 9
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/heart.png",
+          "x": 132,
+          "y": 67,
+          "width": 9,
+          "height": 9,
+          "textureWidth": 9,
+          "textureHeight": 9
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/heart.png",
+          "x": 142,
+          "y": 67,
+          "width": 9,
+          "height": 9,
+          "textureWidth": 9,
+          "textureHeight": 9
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/heart.png",
+          "x": 152,
+          "y": 67,
+          "width": 9,
+          "height": 9,
+          "textureWidth": 9,
+          "textureHeight": 9
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/heart.png",
+          "x": 162,
+          "y": 67,
+          "width": 9,
+          "height": 9,
+          "textureWidth": 9,
+          "textureHeight": 9
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/heart.png",
+          "x": 122,
+          "y": 77,
+          "width": 9,
+          "height": 9,
+          "textureWidth": 9,
+          "textureHeight": 9
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/heart.png",
+          "x": 132,
+          "y": 77,
+          "width": 9,
+          "height": 9,
+          "textureWidth": 9,
+          "textureHeight": 9
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/heart.png",
+          "x": 142,
+          "y": 77,
+          "width": 9,
+          "height": 9,
+          "textureWidth": 9,
+          "textureHeight": 9
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/sculk_piece.png",
+          "x": -38,
+          "y": 94,
+          "width": 16,
+          "height": 16,
+          "textureWidth": 16,
+          "textureHeight": 16
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/warden_claw.png",
+          "x": 97,
+          "y": 94,
+          "width": 16,
+          "height": 16,
+          "textureWidth": 16,
+          "textureHeight": 16
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/bone.png",
+          "x": 115,
+          "y": 94,
+          "width": 16,
+          "height": 16,
+          "textureWidth": 16,
+          "textureHeight": 16
+        }
+      ],
+      "labels": [
+        {
+          "key": "gui.sculks_of_arda.ardas_sculk_book_mobs_menu_1.label_ardas_sculks_mobs",
+          "x": -73,
+          "y": -28,
+          "color": -16737895
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculk_book_mobs_menu_1.label_sculk_skeleton",
+          "x": 79,
+          "y": -14,
+          "color": -16764109
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculk_book_mobs_menu_1.label_sculk_creeper",
+          "x": -56,
+          "y": -14,
+          "color": -16764109
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculk_book_mobs_menu_1.label_heart_count",
+          "x": -83,
+          "y": 67,
+          "color": -12829636
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculk_book_mobs_menu_1.label_heart_count1",
+          "x": 52,
+          "y": 67,
+          "color": -12829636
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculk_book_mobs_menu_1.label_drop",
+          "x": -82,
+          "y": 97,
+          "color": -12829636
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculk_book_mobs_menu_1.label_drop1",
+          "x": 55,
+          "y": 98,
+          "color": -12829636
+        }
+      ],
+      "buttons": [
+        {
+          "name": "imagebutton_pagearrow",
+          "x": -83,
+          "y": 112,
+          "width": 18,
+          "height": 10,
+          "texture": "sculks_of_arda:textures/screens/pagearrow.png",
+          "hovered": "sculks_of_arda:textures/screens/pagearrow.png",
+          "target": "ArdasSculksBookMenu"
+        }
+      ],
+      "previews": [
+        {
+          "entity": "sculks_of_arda:sculk_creeper",
+          "x": -28,
+          "y": 60,
+          "scale": 30
+        },
+        {
+          "entity": "sculks_of_arda:sculk_skeleton",
+          "x": 116,
+          "y": 60,
+          "scale": 30
+        }
+      ]
+    },
+    "ArdasSculkItemsMenu2": {
+      "source": "ArdasSculkItemsMenu2Screen.java",
+      "width": 88,
+      "height": 88,
+      "images": [
+        {
+          "texture": "sculks_of_arda:textures/screens/ardas_sculk_items_menu_2.png",
+          "x": 0,
+          "y": 0,
+          "width": 88,
+          "height": 88
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/book4.png",
+          "x": -101,
+          "y": -41,
+          "width": 292,
+          "height": 180,
+          "textureWidth": 292,
+          "textureHeight": 180
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/warden_claw2.png",
+          "x": -56,
+          "y": -23,
+          "width": 64,
+          "height": 64,
+          "textureWidth": 64,
+          "textureHeight": 64
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/golden_sculk_piece2.png",
+          "x": 79,
+          "y": -23,
+          "width": 64,
+          "height": 64,
+          "textureWidth": 64,
+          "textureHeight": 64
+        }
+      ],
+      "labels": [
+        {
+          "key": "gui.sculks_of_arda.ardas_sculk_items_menu_2.label_warden_bone",
+          "x": -56,
+          "y": 49,
+          "color": -16764109
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculk_items_menu_2.label_golden_sculk_piece",
+          "x": 70,
+          "y": 49,
+          "color": -16764109
+        }
+      ],
+      "buttons": [
+        {
+          "name": "imagebutton_pagearrow",
+          "x": -83,
+          "y": 112,
+          "width": 18,
+          "height": 10,
+          "texture": "sculks_of_arda:textures/screens/pagearrow.png",
+          "hovered": "sculks_of_arda:textures/screens/pagearrow.png",
+          "target": "ArdasSculksItemsMenu1"
+        },
+        {
+          "name": "imagebutton_pagearrow2",
+          "x": 151,
+          "y": 112,
+          "width": 18,
+          "height": 10,
+          "texture": "sculks_of_arda:textures/screens/pagearrow2.png",
+          "hovered": "sculks_of_arda:textures/screens/pagearrow2.png",
+          "target": "ArdasSculksItemsMenu3"
+        }
+      ],
+      "previews": []
+    },
+    "ArdasSculksBookMenu2": {
+      "source": "ArdasSculksBookMenu2Screen.java",
+      "width": 88,
+      "height": 88,
+      "images": [
+        {
+          "texture": "sculks_of_arda:textures/screens/ardas_sculks_book_menu_2.png",
+          "x": 0,
+          "y": 0,
+          "width": 88,
+          "height": 88
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/book5.png",
+          "x": -101,
+          "y": -41,
+          "width": 292,
+          "height": 180,
+          "textureWidth": 292,
+          "textureHeight": 180
+        }
+      ],
+      "labels": [
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_book_menu_2.label_ores",
+          "x": -86,
+          "y": -21,
+          "color": -16764109
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_book_menu_2.label_read",
+          "x": -29,
+          "y": -21,
+          "color": -12829636
+        }
+      ],
+      "buttons": [
+        {
+          "name": "imagebutton_bookbutton",
+          "x": -39,
+          "y": -23,
+          "width": 44,
+          "height": 15,
+          "texture": "sculks_of_arda:textures/screens/bookbutton.png",
+          "hovered": "sculks_of_arda:textures/screens/bookbutton.png"
+        },
+        {
+          "name": "imagebutton_pagearrow",
+          "x": -83,
+          "y": 112,
+          "width": 18,
+          "height": 10,
+          "texture": "sculks_of_arda:textures/screens/pagearrow.png",
+          "hovered": "sculks_of_arda:textures/screens/pagearrow.png",
+          "target": "ArdasSculksBookMenu"
+        }
+      ],
+      "previews": []
+    },
+    "ArdasSculksBookMenu": {
+      "source": "ArdasSculksBookMenuScreen.java",
+      "width": 88,
+      "height": 88,
+      "images": [
+        {
+          "texture": "sculks_of_arda:textures/screens/ardas_sculks_book_menu.png",
+          "x": 0,
+          "y": 0,
+          "width": 88,
+          "height": 88
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/book5.png",
+          "x": -101,
+          "y": -41,
+          "width": 292,
+          "height": 180,
+          "textureWidth": 292,
+          "textureHeight": 180
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/ardassculkslogo2.png",
+          "x": -83,
+          "y": -32,
+          "width": 256,
+          "height": 64,
+          "textureWidth": 256,
+          "textureHeight": 64
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/bookbutton.png",
+          "x": 90,
+          "y": 91,
+          "width": 44,
+          "height": 15,
+          "textureWidth": 44,
+          "textureHeight": 15
+        }
+      ],
+      "labels": [
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_book_menu.label_mobs",
+          "x": -82,
+          "y": 22,
+          "color": -16764109
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_book_menu.label_items",
+          "x": -83,
+          "y": 40,
+          "color": -16764109
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_book_menu.label_machines",
+          "x": -83,
+          "y": 58,
+          "color": -16764109
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_book_menu.label_food",
+          "x": -83,
+          "y": 76,
+          "color": -16764109
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_book_menu.label_metals",
+          "x": -83,
+          "y": 94,
+          "color": -16764109
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_book_menu.label_plants",
+          "x": 52,
+          "y": 22,
+          "color": -16764109
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_book_menu.label_villagers",
+          "x": 52,
+          "y": 40,
+          "color": -16764109
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_book_menu.label_weapons",
+          "x": 52,
+          "y": 58,
+          "color": -16764109
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_book_menu.label_decorations",
+          "x": 52,
+          "y": 76,
+          "color": -16764109
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_book_menu.label_open",
+          "x": -35,
+          "y": 22,
+          "color": -12829636
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_book_menu.label_open1",
+          "x": -33,
+          "y": 39,
+          "color": -12829636
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_book_menu.label_open2",
+          "x": -17,
+          "y": 57,
+          "color": -12829636
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_book_menu.label_open3",
+          "x": -27,
+          "y": 75,
+          "color": -12829636
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_book_menu.label_open4",
+          "x": -29,
+          "y": 93,
+          "color": -12829636
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_book_menu.label_open5",
+          "x": 107,
+          "y": 21,
+          "color": -12829636
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_book_menu.label_open6",
+          "x": 122,
+          "y": 39,
+          "color": -12829636
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_book_menu.label_open7",
+          "x": 112,
+          "y": 57,
+          "color": -12829636
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_book_menu.label_open8",
+          "x": 133,
+          "y": 75,
+          "color": -12829636
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_book_menu.label_tools",
+          "x": 52,
+          "y": 94,
+          "color": -16764109
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_book_menu.label_read",
+          "x": 100,
+          "y": 93,
+          "color": -12829636
+        }
+      ],
+      "buttons": [
+        {
+          "name": "imagebutton_bookbutton",
+          "x": -45,
+          "y": 20,
+          "width": 44,
+          "height": 15,
+          "texture": "sculks_of_arda:textures/screens/bookbutton.png",
+          "hovered": "sculks_of_arda:textures/screens/bookbutton.png",
+          "target": "ArdasSculkBookMobsMenu1"
+        },
+        {
+          "name": "imagebutton_bookbutton1",
+          "x": -43,
+          "y": 37,
+          "width": 44,
+          "height": 15,
+          "texture": "sculks_of_arda:textures/screens/bookbutton.png",
+          "hovered": "sculks_of_arda:textures/screens/bookbutton.png",
+          "target": "ArdasSculksItemsMenu1"
+        },
+        {
+          "name": "imagebutton_bookbutton2",
+          "x": -28,
+          "y": 55,
+          "width": 44,
+          "height": 15,
+          "texture": "sculks_of_arda:textures/screens/bookbutton.png",
+          "hovered": "sculks_of_arda:textures/screens/bookbutton.png"
+        },
+        {
+          "name": "imagebutton_bookbutton3",
+          "x": -37,
+          "y": 73,
+          "width": 44,
+          "height": 15,
+          "texture": "sculks_of_arda:textures/screens/bookbutton.png",
+          "hovered": "sculks_of_arda:textures/screens/bookbutton.png"
+        },
+        {
+          "name": "imagebutton_bookbutton4",
+          "x": -39,
+          "y": 91,
+          "width": 44,
+          "height": 15,
+          "texture": "sculks_of_arda:textures/screens/bookbutton.png",
+          "hovered": "sculks_of_arda:textures/screens/bookbutton.png"
+        },
+        {
+          "name": "imagebutton_bookbutton5",
+          "x": 96,
+          "y": 19,
+          "width": 44,
+          "height": 15,
+          "texture": "sculks_of_arda:textures/screens/bookbutton.png",
+          "hovered": "sculks_of_arda:textures/screens/bookbutton.png"
+        },
+        {
+          "name": "imagebutton_bookbutton6",
+          "x": 111,
+          "y": 37,
+          "width": 44,
+          "height": 15,
+          "texture": "sculks_of_arda:textures/screens/bookbutton.png",
+          "hovered": "sculks_of_arda:textures/screens/bookbutton.png"
+        },
+        {
+          "name": "imagebutton_bookbutton7",
+          "x": 102,
+          "y": 55,
+          "width": 44,
+          "height": 15,
+          "texture": "sculks_of_arda:textures/screens/bookbutton.png",
+          "hovered": "sculks_of_arda:textures/screens/bookbutton.png"
+        },
+        {
+          "name": "imagebutton_bookbutton8",
+          "x": 122,
+          "y": 73,
+          "width": 44,
+          "height": 15,
+          "texture": "sculks_of_arda:textures/screens/bookbutton.png",
+          "hovered": "sculks_of_arda:textures/screens/bookbutton.png"
+        },
+        {
+          "name": "imagebutton_pagearrow2",
+          "x": 151,
+          "y": 112,
+          "width": 18,
+          "height": 10,
+          "texture": "sculks_of_arda:textures/screens/pagearrow2.png",
+          "hovered": "sculks_of_arda:textures/screens/pagearrow2.png",
+          "target": "ArdasSculksBookMenu2"
+        }
+      ],
+      "previews": []
+    },
+    "ArdasSculksItemsMenu1": {
+      "source": "ArdasSculksItemsMenu1Screen.java",
+      "width": 88,
+      "height": 88,
+      "images": [
+        {
+          "texture": "sculks_of_arda:textures/screens/ardas_sculks_items_menu_1.png",
+          "x": 0,
+          "y": 0,
+          "width": 88,
+          "height": 88
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/book4.png",
+          "x": -101,
+          "y": -41,
+          "width": 292,
+          "height": 180,
+          "textureWidth": 292,
+          "textureHeight": 180
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/sculk_piece2.png",
+          "x": -56,
+          "y": -23,
+          "width": 64,
+          "height": 64,
+          "textureWidth": 64,
+          "textureHeight": 64
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/sculk_sensor_part2.png",
+          "x": 79,
+          "y": -23,
+          "width": 64,
+          "height": 64,
+          "textureWidth": 64,
+          "textureHeight": 64
+        }
+      ],
+      "labels": [
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_items_menu_1.label_sculk_piece",
+          "x": -56,
+          "y": 49,
+          "color": -16764109
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_items_menu_1.label_sculk_sensor_part",
+          "x": 61,
+          "y": 49,
+          "color": -16764109
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_items_menu_1.label_creatures_like_warden",
+          "x": -83,
+          "y": 67,
+          "color": -13421773
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_items_menu_1.label_sculk_creatures",
+          "x": -83,
+          "y": 76,
+          "color": -13421773
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_items_menu_1.label_this_item_you_can",
+          "x": -83,
+          "y": 85,
+          "color": -13421773
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_items_menu_1.label_find_it_in_ancient",
+          "x": -83,
+          "y": 94,
+          "color": -13421773
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_items_menu_1.label_you_can_make_sculk",
+          "x": -83,
+          "y": 103,
+          "color": -13421773
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_items_menu_1.label_items_with_it",
+          "x": -65,
+          "y": 112,
+          "color": -13421773
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_items_menu_1.label_creatures_like_warden1",
+          "x": 52,
+          "y": 67,
+          "color": -13421773
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_items_menu_1.label_and_sculk_creatures_drop",
+          "x": 52,
+          "y": 76,
+          "color": -13421773
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_items_menu_1.label_this_item_it_can_also",
+          "x": 52,
+          "y": 85,
+          "color": -12829636
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_items_menu_1.label_be_found_in_the_ancient",
+          "x": 52,
+          "y": 94,
+          "color": -12829636
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_items_menu_1.label_city_you_can_also_make",
+          "x": 52,
+          "y": 103,
+          "color": -12829636
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_items_menu_1.label_sculk_items_with_it",
+          "x": 52,
+          "y": 112,
+          "color": -12829636
+        }
+      ],
+      "buttons": [
+        {
+          "name": "imagebutton_pagearrow",
+          "x": -83,
+          "y": 112,
+          "width": 18,
+          "height": 10,
+          "texture": "sculks_of_arda:textures/screens/pagearrow.png",
+          "hovered": "sculks_of_arda:textures/screens/pagearrow.png",
+          "target": "ArdasSculksBookMenu"
+        },
+        {
+          "name": "imagebutton_pagearrow2",
+          "x": 151,
+          "y": 112,
+          "width": 18,
+          "height": 10,
+          "texture": "sculks_of_arda:textures/screens/pagearrow2.png",
+          "hovered": "sculks_of_arda:textures/screens/pagearrow2.png",
+          "target": "ArdasSculkItemsMenu2"
+        }
+      ],
+      "previews": []
+    },
+    "ArdasSculksItemsMenu3": {
+      "source": "ArdasSculksItemsMenu3Screen.java",
+      "width": 88,
+      "height": 88,
+      "images": [
+        {
+          "texture": "sculks_of_arda:textures/screens/ardas_sculks_items_menu_3.png",
+          "x": 0,
+          "y": 0,
+          "width": 88,
+          "height": 88
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/book4.png",
+          "x": -101,
+          "y": -41,
+          "width": 292,
+          "height": 180,
+          "textureWidth": 292,
+          "textureHeight": 180
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/golden_sculk_sensor_part2.png",
+          "x": -56,
+          "y": -23,
+          "width": 64,
+          "height": 64,
+          "textureWidth": 64,
+          "textureHeight": 64
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/golden_warden_claw2.png",
+          "x": 88,
+          "y": -23,
+          "width": 64,
+          "height": 64,
+          "textureWidth": 64,
+          "textureHeight": 64
+        }
+      ],
+      "labels": [
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_items_menu_3.label_golden_sculk_sensor_part",
+          "x": -89,
+          "y": 46,
+          "color": -16764109
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_items_menu_3.label_golden_warden_bone",
+          "x": 70,
+          "y": 49,
+          "color": -16764109
+        }
+      ],
+      "buttons": [
+        {
+          "name": "imagebutton_pagearrow",
+          "x": -83,
+          "y": 112,
+          "width": 18,
+          "height": 10,
+          "texture": "sculks_of_arda:textures/screens/pagearrow.png",
+          "hovered": "sculks_of_arda:textures/screens/pagearrow.png",
+          "target": "ArdasSculkItemsMenu2"
+        },
+        {
+          "name": "imagebutton_pagearrow2",
+          "x": 151,
+          "y": 112,
+          "width": 18,
+          "height": 10,
+          "texture": "sculks_of_arda:textures/screens/pagearrow2.png",
+          "hovered": "sculks_of_arda:textures/screens/pagearrow2.png",
+          "target": "ArdasSculksItemsMenu4"
+        }
+      ],
+      "previews": []
+    },
+    "ArdasSculksItemsMenu4": {
+      "source": "ArdasSculksItemsMenu4Screen.java",
+      "width": 88,
+      "height": 88,
+      "images": [
+        {
+          "texture": "sculks_of_arda:textures/screens/ardas_sculks_items_menu_4.png",
+          "x": 0,
+          "y": 0,
+          "width": 88,
+          "height": 88
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/book4.png",
+          "x": -101,
+          "y": -41,
+          "width": 292,
+          "height": 180,
+          "textureWidth": 292,
+          "textureHeight": 180
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/rawiron_bucket2.png",
+          "x": -56,
+          "y": -23,
+          "width": 64,
+          "height": 64,
+          "textureWidth": 64,
+          "textureHeight": 64
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/sculkbucket2.png",
+          "x": 79,
+          "y": -23,
+          "width": 64,
+          "height": 64,
+          "textureWidth": 64,
+          "textureHeight": 64
+        }
+      ],
+      "labels": [
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_items_menu_4.label_bucket_filled",
+          "x": -56,
+          "y": 49,
+          "color": -16764109
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_items_menu_4.label_with_raw_iron",
+          "x": -56,
+          "y": 58,
+          "color": -16764109
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_items_menu_4.label_bucket_filled1",
+          "x": 79,
+          "y": 49,
+          "color": -16764109
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_items_menu_4.label_with_sculk",
+          "x": 88,
+          "y": 58,
+          "color": -16764109
+        }
+      ],
+      "buttons": [
+        {
+          "name": "imagebutton_pagearrow",
+          "x": -83,
+          "y": 112,
+          "width": 18,
+          "height": 10,
+          "texture": "sculks_of_arda:textures/screens/pagearrow.png",
+          "hovered": "sculks_of_arda:textures/screens/pagearrow.png",
+          "target": "ArdasSculksItemsMenu3"
+        },
+        {
+          "name": "imagebutton_pagearrow2",
+          "x": 151,
+          "y": 112,
+          "width": 18,
+          "height": 10,
+          "texture": "sculks_of_arda:textures/screens/pagearrow2.png",
+          "hovered": "sculks_of_arda:textures/screens/pagearrow2.png",
+          "target": "ArdasSculksItemsMenu5"
+        }
+      ],
+      "previews": []
+    },
+    "ArdasSculksItemsMenu5": {
+      "source": "ArdasSculksItemsMenu5Screen.java",
+      "width": 88,
+      "height": 88,
+      "images": [
+        {
+          "texture": "sculks_of_arda:textures/screens/ardas_sculks_items_menu_5.png",
+          "x": 0,
+          "y": 0,
+          "width": 88,
+          "height": 88
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/book4.png",
+          "x": -101,
+          "y": -41,
+          "width": 292,
+          "height": 180,
+          "textureWidth": 292,
+          "textureHeight": 180
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/sculkerite_upgrade_smithing_template2.png",
+          "x": -56,
+          "y": -23,
+          "width": 64,
+          "height": 64,
+          "textureWidth": 64,
+          "textureHeight": 64
+        },
+        {
+          "texture": "sculks_of_arda:textures/screens/ardassculksbook2.png",
+          "x": 79,
+          "y": -23,
+          "width": 64,
+          "height": 64,
+          "textureWidth": 64,
+          "textureHeight": 64
+        }
+      ],
+      "labels": [
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_items_menu_5.label_sculkerite_upgrade",
+          "x": -65,
+          "y": 49,
+          "color": -16764109
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_items_menu_5.label_smithing_template",
+          "x": -65,
+          "y": 58,
+          "color": -16764109
+        },
+        {
+          "key": "gui.sculks_of_arda.ardas_sculks_items_menu_5.label_ardas_sculks_book",
+          "x": 70,
+          "y": 49,
+          "color": -16764109
+        }
+      ],
+      "buttons": [
+        {
+          "name": "imagebutton_advanced_furnace_gui",
+          "x": -83,
+          "y": 112,
+          "width": 18,
+          "height": 10,
+          "texture": "sculks_of_arda:textures/screens/pagearrow.png",
+          "hovered": "sculks_of_arda:textures/screens/pagearrow.png",
+          "target": "ArdasSculksItemsMenu4"
+        }
+      ],
+      "previews": []
+    }
+  }
+}

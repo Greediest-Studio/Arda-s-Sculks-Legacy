@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/fence_gate_open",
+  "textures": {
+    "particle": "sculks_of_arda:block/radioactive_balsa_planks",
+    "texture": "sculks_of_arda:block/radioactive_balsa_planks"
+  }
+}

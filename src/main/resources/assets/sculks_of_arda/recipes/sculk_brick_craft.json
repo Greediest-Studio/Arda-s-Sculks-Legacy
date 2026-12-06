@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aa",
+    "aa"
+  ],
+  "key": {
+    "a": {
+      "item": "farmers_future_delight:sculk",
+      "type": "sculks_of_arda:compatible_item"
+    }
+  },
+  "result": {
+    "count": 2,
+    "item": "sculks_of_arda:sculk_brick"
+  },
+  "conditions": [
+    {
+      "type": "sculks_of_arda:compatible_recipe",
+      "recipe": "sculks_of_arda:sculk_brick_craft",
+      "ingredients": [
+        {
+          "item": "farmers_future_delight:sculk",
+          "type": "sculks_of_arda:compatible_item"
+        }
+      ]
+    }
+  ]
+}

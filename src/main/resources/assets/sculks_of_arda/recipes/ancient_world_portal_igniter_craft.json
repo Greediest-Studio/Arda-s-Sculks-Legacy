@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ab ",
+    "bcb",
+    " bd"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:iron_ingot"
+    },
+    "b": {
+      "item": "farmers_future_delight:echo_shard",
+      "type": "sculks_of_arda:compatible_item"
+    },
+    "c": {
+      "item": "minecraft:flint_and_steel",
+      "data": 32767
+    },
+    "d": {
+      "item": "minecraft:flint"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "sculks_of_arda:sculk_world"
+  },
+  "conditions": [
+    {
+      "type": "sculks_of_arda:compatible_recipe",
+      "recipe": "sculks_of_arda:ancient_world_portal_igniter_craft",
+      "ingredients": [
+        {
+          "item": "farmers_future_delight:echo_shard",
+          "type": "sculks_of_arda:compatible_item"
+        }
+      ]
+    }
+  ]
+}

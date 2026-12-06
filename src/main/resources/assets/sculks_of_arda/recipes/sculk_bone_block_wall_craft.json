@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aaa",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "sculks_of_arda:sculk_bone_block"
+    }
+  },
+  "result": {
+    "count": 6,
+    "item": "sculks_of_arda:sculk_bone_block_wall"
+  }
+}

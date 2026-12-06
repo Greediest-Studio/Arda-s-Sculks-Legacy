@@ -1,0 +1,8 @@
+{
+  "ingredients": {
+    "compatible_item": "sculk.of.ixra.compat.CompatibilityRecipes$IngredientFactory"
+  },
+  "conditions": {
+    "compatible_recipe": "sculk.of.ixra.compat.CompatibilityRecipes$ConditionFactory"
+  }
+}

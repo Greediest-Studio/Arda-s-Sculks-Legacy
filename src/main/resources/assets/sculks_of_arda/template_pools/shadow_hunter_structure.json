@@ -1,0 +1,375 @@
+{
+  "name": "sculks_of_arda:shadow_hunter_structure",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:list_pool_element",
+        "projection": "rigid",
+        "elements": [
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "sculks_of_arda:shadowhunterstructure_part_0",
+            "projection": "rigid",
+            "processors": {
+              "processors": [
+                {
+                  "processor_type": "minecraft:rule",
+                  "rules": [
+                    {
+                      "input_predicate": {
+                        "predicate_type": "minecraft:block_match",
+                        "block": "minecraft:structure_block"
+                      },
+                      "location_predicate": {
+                        "predicate_type": "minecraft:always_true"
+                      },
+                      "output_state": "minecraft:structure_void"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "sculks_of_arda:shadowhunterstructure_part_1",
+            "projection": "rigid",
+            "processors": {
+              "processors": [
+                {
+                  "processor_type": "minecraft:rule",
+                  "rules": [
+                    {
+                      "input_predicate": {
+                        "predicate_type": "minecraft:block_match",
+                        "block": "minecraft:structure_block"
+                      },
+                      "location_predicate": {
+                        "predicate_type": "minecraft:always_true"
+                      },
+                      "output_state": "minecraft:structure_void"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "sculks_of_arda:shadowhunterstructure_part_2",
+            "projection": "rigid",
+            "processors": {
+              "processors": [
+                {
+                  "processor_type": "minecraft:rule",
+                  "rules": [
+                    {
+                      "input_predicate": {
+                        "predicate_type": "minecraft:block_match",
+                        "block": "minecraft:structure_block"
+                      },
+                      "location_predicate": {
+                        "predicate_type": "minecraft:always_true"
+                      },
+                      "output_state": "minecraft:structure_void"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "sculks_of_arda:shadowhunterstructure_part_3",
+            "projection": "rigid",
+            "processors": {
+              "processors": [
+                {
+                  "processor_type": "minecraft:rule",
+                  "rules": [
+                    {
+                      "input_predicate": {
+                        "predicate_type": "minecraft:block_match",
+                        "block": "minecraft:structure_block"
+                      },
+                      "location_predicate": {
+                        "predicate_type": "minecraft:always_true"
+                      },
+                      "output_state": "minecraft:structure_void"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "sculks_of_arda:shadowhunterstructure_part_4",
+            "projection": "rigid",
+            "processors": {
+              "processors": [
+                {
+                  "processor_type": "minecraft:rule",
+                  "rules": [
+                    {
+                      "input_predicate": {
+                        "predicate_type": "minecraft:block_match",
+                        "block": "minecraft:structure_block"
+                      },
+                      "location_predicate": {
+                        "predicate_type": "minecraft:always_true"
+                      },
+                      "output_state": "minecraft:structure_void"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "sculks_of_arda:shadowhunterstructure_part_5",
+            "projection": "rigid",
+            "processors": {
+              "processors": [
+                {
+                  "processor_type": "minecraft:rule",
+                  "rules": [
+                    {
+                      "input_predicate": {
+                        "predicate_type": "minecraft:block_match",
+                        "block": "minecraft:structure_block"
+                      },
+                      "location_predicate": {
+                        "predicate_type": "minecraft:always_true"
+                      },
+                      "output_state": "minecraft:structure_void"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "sculks_of_arda:shadowhunterstructure_part_6",
+            "projection": "rigid",
+            "processors": {
+              "processors": [
+                {
+                  "processor_type": "minecraft:rule",
+                  "rules": [
+                    {
+                      "input_predicate": {
+                        "predicate_type": "minecraft:block_match",
+                        "block": "minecraft:structure_block"
+                      },
+                      "location_predicate": {
+                        "predicate_type": "minecraft:always_true"
+                      },
+                      "output_state": "minecraft:structure_void"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "sculks_of_arda:shadowhunterstructure_part_7",
+            "projection": "rigid",
+            "processors": {
+              "processors": [
+                {
+                  "processor_type": "minecraft:rule",
+                  "rules": [
+                    {
+                      "input_predicate": {
+                        "predicate_type": "minecraft:block_match",
+                        "block": "minecraft:structure_block"
+                      },
+                      "location_predicate": {
+                        "predicate_type": "minecraft:always_true"
+                      },
+                      "output_state": "minecraft:structure_void"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "sculks_of_arda:shadowhunterstructure_part_8",
+            "projection": "rigid",
+            "processors": {
+              "processors": [
+                {
+                  "processor_type": "minecraft:rule",
+                  "rules": [
+                    {
+                      "input_predicate": {
+                        "predicate_type": "minecraft:block_match",
+                        "block": "minecraft:structure_block"
+                      },
+                      "location_predicate": {
+                        "predicate_type": "minecraft:always_true"
+                      },
+                      "output_state": "minecraft:structure_void"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "sculks_of_arda:shadowhunterstructure_part_9",
+            "projection": "rigid",
+            "processors": {
+              "processors": [
+                {
+                  "processor_type": "minecraft:rule",
+                  "rules": [
+                    {
+                      "input_predicate": {
+                        "predicate_type": "minecraft:block_match",
+                        "block": "minecraft:structure_block"
+                      },
+                      "location_predicate": {
+                        "predicate_type": "minecraft:always_true"
+                      },
+                      "output_state": "minecraft:structure_void"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "sculks_of_arda:shadowhunterstructure_part_10",
+            "projection": "rigid",
+            "processors": {
+              "processors": [
+                {
+                  "processor_type": "minecraft:rule",
+                  "rules": [
+                    {
+                      "input_predicate": {
+                        "predicate_type": "minecraft:block_match",
+                        "block": "minecraft:structure_block"
+                      },
+                      "location_predicate": {
+                        "predicate_type": "minecraft:always_true"
+                      },
+                      "output_state": "minecraft:structure_void"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "sculks_of_arda:shadowhunterstructure_part_11",
+            "projection": "rigid",
+            "processors": {
+              "processors": [
+                {
+                  "processor_type": "minecraft:rule",
+                  "rules": [
+                    {
+                      "input_predicate": {
+                        "predicate_type": "minecraft:block_match",
+                        "block": "minecraft:structure_block"
+                      },
+                      "location_predicate": {
+                        "predicate_type": "minecraft:always_true"
+                      },
+                      "output_state": "minecraft:structure_void"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "sculks_of_arda:shadowhunterstructure_part_12",
+            "projection": "rigid",
+            "processors": {
+              "processors": [
+                {
+                  "processor_type": "minecraft:rule",
+                  "rules": [
+                    {
+                      "input_predicate": {
+                        "predicate_type": "minecraft:block_match",
+                        "block": "minecraft:structure_block"
+                      },
+                      "location_predicate": {
+                        "predicate_type": "minecraft:always_true"
+                      },
+                      "output_state": "minecraft:structure_void"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "sculks_of_arda:shadowhunterstructure_part_13",
+            "projection": "rigid",
+            "processors": {
+              "processors": [
+                {
+                  "processor_type": "minecraft:rule",
+                  "rules": [
+                    {
+                      "input_predicate": {
+                        "predicate_type": "minecraft:block_match",
+                        "block": "minecraft:structure_block"
+                      },
+                      "location_predicate": {
+                        "predicate_type": "minecraft:always_true"
+                      },
+                      "output_state": "minecraft:structure_void"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "sculks_of_arda:shadowhunterstructure_part_14",
+            "projection": "rigid",
+            "processors": {
+              "processors": [
+                {
+                  "processor_type": "minecraft:rule",
+                  "rules": [
+                    {
+                      "input_predicate": {
+                        "predicate_type": "minecraft:block_match",
+                        "block": "minecraft:structure_block"
+                      },
+                      "location_predicate": {
+                        "predicate_type": "minecraft:always_true"
+                      },
+                      "output_state": "minecraft:structure_void"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

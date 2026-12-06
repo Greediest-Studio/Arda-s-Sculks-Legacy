@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/half_slab",
+  "textures": {
+    "particle": "sculks_of_arda:block/wisterya_planks",
+    "bottom": "sculks_of_arda:block/wisterya_planks",
+    "top": "sculks_of_arda:block/wisterya_planks",
+    "side": "sculks_of_arda:block/wisterya_planks"
+  }
+}

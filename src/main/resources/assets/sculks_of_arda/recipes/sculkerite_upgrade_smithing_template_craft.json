@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "farmers_future_delight:deepslate",
+      "type": "sculks_of_arda:compatible_item"
+    },
+    "b": {
+      "item": "sculks_of_arda:sculk_ingot"
+    },
+    "c": {
+      "item": "sculks_of_arda:sculk_ingot_block"
+    },
+    "d": {
+      "item": "sculks_of_arda:sculkerite_upgrade_smithing_template"
+    }
+  },
+  "result": {
+    "count": 2,
+    "item": "sculks_of_arda:sculkerite_upgrade_smithing_template"
+  },
+  "conditions": [
+    {
+      "type": "sculks_of_arda:compatible_recipe",
+      "recipe": "sculks_of_arda:sculkerite_upgrade_smithing_template_craft",
+      "ingredients": [
+        {
+          "item": "farmers_future_delight:deepslate",
+          "type": "sculks_of_arda:compatible_item"
+        }
+      ]
+    }
+  ]
+}

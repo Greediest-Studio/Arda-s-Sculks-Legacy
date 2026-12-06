@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aba",
+    "aca"
+  ],
+  "key": {
+    "a": {
+      "item": "farmers_future_delight:echo_shard",
+      "type": "sculks_of_arda:compatible_item"
+    },
+    "b": {
+      "item": "farmers_future_delight:sculk",
+      "type": "sculks_of_arda:compatible_item"
+    },
+    "c": {
+      "item": "minecraft:bucket"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "sculks_of_arda:bucket_filled_with_sculk"
+  },
+  "conditions": [
+    {
+      "type": "sculks_of_arda:compatible_recipe",
+      "recipe": "sculks_of_arda:bucket_filled_with_sculk_craft",
+      "ingredients": [
+        {
+          "item": "farmers_future_delight:echo_shard",
+          "type": "sculks_of_arda:compatible_item"
+        },
+        {
+          "item": "farmers_future_delight:sculk",
+          "type": "sculks_of_arda:compatible_item"
+        }
+      ]
+    }
+  ]
+}

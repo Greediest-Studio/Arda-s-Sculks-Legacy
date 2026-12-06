@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aba",
+    "aca",
+    "dbd"
+  ],
+  "key": {
+    "a": {
+      "item": "farmers_future_delight:sculk",
+      "type": "sculks_of_arda:compatible_item"
+    },
+    "b": {
+      "item": "sculks_of_arda:sculk_ingot"
+    },
+    "c": {
+      "item": "sculks_of_arda:deep_dark_upgrade_template"
+    },
+    "d": {
+      "item": "sculks_of_arda:sculk_crystal"
+    }
+  },
+  "result": {
+    "count": 2,
+    "item": "sculks_of_arda:deep_dark_upgrade_template"
+  },
+  "conditions": [
+    {
+      "type": "sculks_of_arda:compatible_recipe",
+      "recipe": "sculks_of_arda:deep_dark_upgrade_template_craft",
+      "ingredients": [
+        {
+          "item": "farmers_future_delight:sculk",
+          "type": "sculks_of_arda:compatible_item"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aa",
+    "aa",
+    "aa"
+  ],
+  "key": {
+    "a": {
+      "item": "sculks_of_arda:chiseled_deep_granulite_bricks"
+    }
+  },
+  "result": {
+    "count": 2,
+    "item": "sculks_of_arda:carved_vertical_column_deepslate_stone"
+  }
+}

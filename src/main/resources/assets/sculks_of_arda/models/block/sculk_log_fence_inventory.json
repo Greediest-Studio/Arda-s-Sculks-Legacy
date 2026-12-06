@@ -1,0 +1,7 @@
+{
+  "parent": "block/fence_inventory",
+  "textures": {
+    "texture": "sculks_of_arda:block/sculk_planks",
+    "particle": "sculks_of_arda:block/sculk_planks"
+  }
+}

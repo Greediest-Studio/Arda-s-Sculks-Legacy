@@ -1,0 +1,21 @@
+{
+  "upstream": "Arda's Sculks 1.4.3.5 / NeoForge 1.21.1",
+  "statistics": {
+    "binary_and_unmodified_assets": 555,
+    "blasting_recipes": 1,
+    "block_loot_tables": 244,
+    "blockstates": 246,
+    "chest_loot_tables": 1,
+    "compatibility_blocks": 1,
+    "crafting_recipes": 195,
+    "entity_loot_tables": 7,
+    "languages": 21,
+    "models": 852,
+    "rectangular_sprite_adaptations": 4,
+    "smelting_recipes": 3,
+    "smithing_transform_recipes": 18,
+    "structure_shards": 52,
+    "structures": 11
+  },
+  "issues": []
+}

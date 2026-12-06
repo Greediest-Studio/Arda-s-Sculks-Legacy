@@ -1,0 +1,7 @@
+{
+  "parent": "block/wall_inventory",
+  "textures": {
+    "wall": "sculks_of_arda:block/sculk_crystal_tiles",
+    "particle": "sculks_of_arda:block/sculk_crystal_tiles"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aaa",
+    "aaa",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "sculks_of_arda:warden_claws"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "sculks_of_arda:sculk_bone_block"
+  }
+}

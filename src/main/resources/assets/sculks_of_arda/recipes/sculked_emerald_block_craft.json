@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aaa",
+    "aaa",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "sculks_of_arda:sculked_emerald"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "sculks_of_arda:sculked_emerald_block"
+  }
+}

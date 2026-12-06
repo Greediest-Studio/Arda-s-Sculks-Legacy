@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "a"
+  ],
+  "key": {
+    "a": {
+      "item": "sculks_of_arda:black_birch_stick"
+    }
+  },
+  "result": {
+    "count": 2,
+    "item": "minecraft:stick"
+  }
+}

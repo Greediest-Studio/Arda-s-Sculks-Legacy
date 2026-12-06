@@ -1,0 +1,12 @@
+{
+  "copper_bulb": {
+    "reason": "FFD 1.6.1 and 1.7.2 have no copper bulb registry or texture, but the upstream deepslate bulb recipe requires one.",
+    "id": "sculks_of_arda:compat_copper_bulb",
+    "texture": "sculks_of_arda:block/compat_copper_bulb",
+    "lit_texture": "sculks_of_arda:block/compat_copper_bulb_lit",
+    "artwork_source": "Copper and amber palette variants of the licensed upstream deepslate_light artwork; no Minecraft textures are bundled.",
+    "behavior": "Toggle lit on each rising redstone edge; expose powered and lit state; light level 15 when lit.",
+    "upstream_recipe_input": "minecraft:copper_bulb",
+    "output_count": 4
+  }
+}

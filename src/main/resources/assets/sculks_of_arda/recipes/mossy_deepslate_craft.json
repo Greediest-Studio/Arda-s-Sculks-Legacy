@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:vine"
+    },
+    {
+      "item": "farmers_future_delight:deepslate_bricks",
+      "type": "sculks_of_arda:compatible_item"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "sculks_of_arda:mossy_deepslate_bricks"
+  },
+  "conditions": [
+    {
+      "type": "sculks_of_arda:compatible_recipe",
+      "recipe": "sculks_of_arda:mossy_deepslate_craft",
+      "ingredients": [
+        {
+          "item": "farmers_future_delight:deepslate_bricks",
+          "type": "sculks_of_arda:compatible_item"
+        }
+      ]
+    }
+  ]
+}

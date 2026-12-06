@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/wall_post",
+  "textures": {
+    "wall": "sculks_of_arda:block/sculk_bone_tiles",
+    "particle": "sculks_of_arda:block/sculk_bone_tiles"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "sticks",
+  "pattern": [
+    "a",
+    "a"
+  ],
+  "key": {
+    "a": {
+      "item": "sculks_of_arda:sculk_log_planks"
+    }
+  },
+  "result": {
+    "count": 4,
+    "item": "sculks_of_arda:sculk_planks_stick"
+  }
+}

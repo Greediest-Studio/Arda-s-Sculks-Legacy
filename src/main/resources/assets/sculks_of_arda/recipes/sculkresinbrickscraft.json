@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aa",
+    "aa"
+  ],
+  "key": {
+    "a": {
+      "item": "sculks_of_arda:sculkresinbrick"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "sculks_of_arda:sculkresinbricks"
+  }
+}

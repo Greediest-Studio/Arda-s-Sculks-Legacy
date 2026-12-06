@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "wooden_pressure_plate",
+  "pattern": [
+    "aa"
+  ],
+  "key": {
+    "a": {
+      "item": "sculks_of_arda:black_birch_planks"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "sculks_of_arda:black_birch_pressure_plate"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "normal": {
+      "model": "sculks_of_arda:sculk_mob_spawner"
+    }
+  }
+}

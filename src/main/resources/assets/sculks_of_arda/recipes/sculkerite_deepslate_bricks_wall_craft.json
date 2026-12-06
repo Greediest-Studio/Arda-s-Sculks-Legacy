@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aaa",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "sculks_of_arda:sculkerite_deepslate_bricks"
+    }
+  },
+  "result": {
+    "count": 6,
+    "item": "sculks_of_arda:sculkerite_deepslate_bricks_wall"
+  }
+}

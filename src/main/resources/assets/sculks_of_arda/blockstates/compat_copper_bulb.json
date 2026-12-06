@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "lit=false,powered=false": {
+      "model": "sculks_of_arda:compat_copper_bulb"
+    },
+    "lit=false,powered=true": {
+      "model": "sculks_of_arda:compat_copper_bulb"
+    },
+    "lit=true,powered=false": {
+      "model": "sculks_of_arda:compat_copper_bulb_lit"
+    },
+    "lit=true,powered=true": {
+      "model": "sculks_of_arda:compat_copper_bulb_lit"
+    }
+  }
+}

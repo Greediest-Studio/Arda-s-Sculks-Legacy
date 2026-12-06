@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "sculks_of_arda:block/compat_copper_bulb_lit"
+  }
+}

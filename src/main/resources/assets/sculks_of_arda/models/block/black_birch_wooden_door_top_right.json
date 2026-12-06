@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/door_top_rh",
+  "textures": {
+    "particle": "sculks_of_arda:block/black_birch_door",
+    "bottom": "sculks_of_arda:block/black_birch_door",
+    "top": "sculks_of_arda:block/black_birch_door_up"
+  }
+}

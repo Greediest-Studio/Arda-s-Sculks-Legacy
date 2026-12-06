@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "wooden_button",
+  "ingredients": [
+    {
+      "item": "sculks_of_arda:radioactive_balsa_planks"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "sculks_of_arda:radioactive_balsa_button"
+  }
+}

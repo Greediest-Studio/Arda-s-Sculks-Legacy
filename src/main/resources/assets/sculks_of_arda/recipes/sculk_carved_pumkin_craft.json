@@ -1,0 +1,49 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " a ",
+    "bcb",
+    " d "
+  ],
+  "key": {
+    "a": {
+      "item": "farmers_future_delight:sculk",
+      "type": "sculks_of_arda:compatible_item"
+    },
+    "b": {
+      "item": "farmers_future_delight:sculk_vein",
+      "type": "sculks_of_arda:compatible_item"
+    },
+    "c": {
+      "item": "minecraft:pumpkin"
+    },
+    "d": {
+      "item": "farmers_future_delight:polished_deepslate",
+      "type": "sculks_of_arda:compatible_item"
+    }
+  },
+  "result": {
+    "count": 4,
+    "item": "sculks_of_arda:sculk_carved_pumkin"
+  },
+  "conditions": [
+    {
+      "type": "sculks_of_arda:compatible_recipe",
+      "recipe": "sculks_of_arda:sculk_carved_pumkin_craft",
+      "ingredients": [
+        {
+          "item": "farmers_future_delight:sculk",
+          "type": "sculks_of_arda:compatible_item"
+        },
+        {
+          "item": "farmers_future_delight:sculk_vein",
+          "type": "sculks_of_arda:compatible_item"
+        },
+        {
+          "item": "farmers_future_delight:polished_deepslate",
+          "type": "sculks_of_arda:compatible_item"
+        }
+      ]
+    }
+  ]
+}

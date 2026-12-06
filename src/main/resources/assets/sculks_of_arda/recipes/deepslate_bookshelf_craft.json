@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aaa",
+    "bbb",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "farmers_future_delight:deepslate_bricks",
+      "type": "sculks_of_arda:compatible_item"
+    },
+    "b": {
+      "item": "minecraft:bookshelf"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "sculks_of_arda:deepslate_bookshelf"
+  },
+  "conditions": [
+    {
+      "type": "sculks_of_arda:compatible_recipe",
+      "recipe": "sculks_of_arda:deepslate_bookshelf_craft",
+      "ingredients": [
+        {
+          "item": "farmers_future_delight:deepslate_bricks",
+          "type": "sculks_of_arda:compatible_item"
+        }
+      ]
+    }
+  ]
+}

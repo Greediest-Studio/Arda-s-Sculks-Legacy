@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aa",
+    "aa"
+  ],
+  "key": {
+    "a": {
+      "item": "sculks_of_arda:stripped_black_birch_log"
+    }
+  },
+  "result": {
+    "count": 3,
+    "item": "sculks_of_arda:stripped_black_birch_wood"
+  }
+}

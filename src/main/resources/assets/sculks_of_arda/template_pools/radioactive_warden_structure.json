@@ -1,0 +1,183 @@
+{
+  "name": "sculks_of_arda:radioactive_warden_structure",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:list_pool_element",
+        "projection": "rigid",
+        "elements": [
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "sculks_of_arda:radioactivewardenstructure_part_0",
+            "projection": "rigid",
+            "processors": {
+              "processors": [
+                {
+                  "processor_type": "minecraft:rule",
+                  "rules": [
+                    {
+                      "input_predicate": {
+                        "predicate_type": "minecraft:block_match",
+                        "block": "minecraft:structure_block"
+                      },
+                      "location_predicate": {
+                        "predicate_type": "minecraft:always_true"
+                      },
+                      "output_state": "minecraft:structure_void"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "sculks_of_arda:radioactivewardenstructure_part_1",
+            "projection": "rigid",
+            "processors": {
+              "processors": [
+                {
+                  "processor_type": "minecraft:rule",
+                  "rules": [
+                    {
+                      "input_predicate": {
+                        "predicate_type": "minecraft:block_match",
+                        "block": "minecraft:structure_block"
+                      },
+                      "location_predicate": {
+                        "predicate_type": "minecraft:always_true"
+                      },
+                      "output_state": "minecraft:structure_void"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "sculks_of_arda:radioactivewardenstructure_part_2",
+            "projection": "rigid",
+            "processors": {
+              "processors": [
+                {
+                  "processor_type": "minecraft:rule",
+                  "rules": [
+                    {
+                      "input_predicate": {
+                        "predicate_type": "minecraft:block_match",
+                        "block": "minecraft:structure_block"
+                      },
+                      "location_predicate": {
+                        "predicate_type": "minecraft:always_true"
+                      },
+                      "output_state": "minecraft:structure_void"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "sculks_of_arda:radioactivewardenstructure_part_3",
+            "projection": "rigid",
+            "processors": {
+              "processors": [
+                {
+                  "processor_type": "minecraft:rule",
+                  "rules": [
+                    {
+                      "input_predicate": {
+                        "predicate_type": "minecraft:block_match",
+                        "block": "minecraft:structure_block"
+                      },
+                      "location_predicate": {
+                        "predicate_type": "minecraft:always_true"
+                      },
+                      "output_state": "minecraft:structure_void"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "sculks_of_arda:radioactivewardenstructure_part_4",
+            "projection": "rigid",
+            "processors": {
+              "processors": [
+                {
+                  "processor_type": "minecraft:rule",
+                  "rules": [
+                    {
+                      "input_predicate": {
+                        "predicate_type": "minecraft:block_match",
+                        "block": "minecraft:structure_block"
+                      },
+                      "location_predicate": {
+                        "predicate_type": "minecraft:always_true"
+                      },
+                      "output_state": "minecraft:structure_void"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "sculks_of_arda:radioactivewardenstructure_part_5",
+            "projection": "rigid",
+            "processors": {
+              "processors": [
+                {
+                  "processor_type": "minecraft:rule",
+                  "rules": [
+                    {
+                      "input_predicate": {
+                        "predicate_type": "minecraft:block_match",
+                        "block": "minecraft:structure_block"
+                      },
+                      "location_predicate": {
+                        "predicate_type": "minecraft:always_true"
+                      },
+                      "output_state": "minecraft:structure_void"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "element_type": "minecraft:single_pool_element",
+            "location": "sculks_of_arda:radioactivewardenstructure_part_6",
+            "projection": "rigid",
+            "processors": {
+              "processors": [
+                {
+                  "processor_type": "minecraft:rule",
+                  "rules": [
+                    {
+                      "input_predicate": {
+                        "predicate_type": "minecraft:block_match",
+                        "block": "minecraft:structure_block"
+                      },
+                      "location_predicate": {
+                        "predicate_type": "minecraft:always_true"
+                      },
+                      "output_state": "minecraft:structure_void"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

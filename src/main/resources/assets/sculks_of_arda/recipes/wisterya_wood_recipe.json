@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "bark",
+  "pattern": [
+    "aa",
+    "aa"
+  ],
+  "key": {
+    "a": {
+      "item": "sculks_of_arda:wisterya_log"
+    }
+  },
+  "result": {
+    "count": 3,
+    "item": "sculks_of_arda:wisterya_wood"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aba",
+    "cdc",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "farmers_future_delight:deepslate_bricks",
+      "type": "sculks_of_arda:compatible_item"
+    },
+    "b": {
+      "item": "sculks_of_arda:advanced_furnace"
+    },
+    "c": {
+      "item": "farmers_future_delight:chiseled_deepslate",
+      "type": "sculks_of_arda:compatible_item"
+    },
+    "d": {
+      "item": "sculks_of_arda:sculk_planks_crafting_table"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "sculks_of_arda:deepslate_dispenser"
+  },
+  "conditions": [
+    {
+      "type": "sculks_of_arda:compatible_recipe",
+      "recipe": "sculks_of_arda:deepslate_crafter_dispenser_craft",
+      "ingredients": [
+        {
+          "item": "farmers_future_delight:deepslate_bricks",
+          "type": "sculks_of_arda:compatible_item"
+        },
+        {
+          "item": "farmers_future_delight:chiseled_deepslate",
+          "type": "sculks_of_arda:compatible_item"
+        }
+      ]
+    }
+  ]
+}

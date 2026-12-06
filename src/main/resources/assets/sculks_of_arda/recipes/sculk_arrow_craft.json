@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " a ",
+    "bcb",
+    " d "
+  ],
+  "key": {
+    "a": {
+      "item": "sculks_of_arda:warden_claws"
+    },
+    "b": {
+      "item": "sculks_of_arda:sculk_piece"
+    },
+    "c": {
+      "item": "minecraft:arrow"
+    },
+    "d": {
+      "item": "sculks_of_arda:sculk_sensor_part"
+    }
+  },
+  "result": {
+    "count": 2,
+    "item": "sculks_of_arda:sculk_arrow_item"
+  }
+}

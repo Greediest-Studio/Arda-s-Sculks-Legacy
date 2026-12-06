@@ -1,12 +1,13 @@
 [{
-	"modid": "${mod_id}",
-	"name": "${mod_name}",
-	"version": "${mod_version}",
-	"mcversion": "1.12.2",
-	"description": "${mod_description}",
-	"authorList": ["${mod_authors}"],
-	"credits": "${mod_credits}",
-	"url": "${mod_url}",
-	"updateJSON": "${mod_update_json}",
-	"logoFile": "${mod_logo_path}"
+  "modid": "sculks_of_arda",
+  "name": "Arda's Sculks Legacy",
+  "description": "Forge 1.12.2 backport of Arda's Sculks, powered by Farmer's Future Delight.",
+  "version": "${version}",
+  "mcversion": "1.12.2",
+  "authorList": ["Arda / IxraPlayer", "Legacy port contributors"],
+  "credits": "Original Arda's Sculks by Arda; Farmer's Future Delight by xy177",
+  "url": "https://github.com/IxraPlayer/Ardas-Sculks",
+  "dependencies": ["farmers_future_delight"],
+  "requiredMods": ["farmers_future_delight@[1.6.1,)"],
+  "useDependencyInformation": true
 }]

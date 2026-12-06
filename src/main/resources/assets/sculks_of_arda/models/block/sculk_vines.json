@@ -1,0 +1,7 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "sculks_of_arda:block/sculk_vines",
+    "particle": "sculks_of_arda:block/sculk_vines"
+  }
+}

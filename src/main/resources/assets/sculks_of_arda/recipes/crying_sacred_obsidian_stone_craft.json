@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aba",
+    "bbb",
+    "aba"
+  ],
+  "key": {
+    "a": {
+      "item": "sculks_of_arda:sculk_resin_clump"
+    },
+    "b": {
+      "item": "sculks_of_arda:sacred_obsidian_shard"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "sculks_of_arda:crying_sacred_obsidian_stone"
+  }
+}

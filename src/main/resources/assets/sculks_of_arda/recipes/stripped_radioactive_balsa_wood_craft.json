@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aa",
+    "aa"
+  ],
+  "key": {
+    "a": {
+      "item": "sculks_of_arda:stripped_radioactive_balsa_log"
+    }
+  },
+  "result": {
+    "count": 3,
+    "item": "sculks_of_arda:stripped_radioactive_balsa_wood"
+  }
+}

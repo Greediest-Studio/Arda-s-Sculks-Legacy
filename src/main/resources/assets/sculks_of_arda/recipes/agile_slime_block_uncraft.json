@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aa",
+    "aa"
+  ],
+  "key": {
+    "a": {
+      "item": "sculks_of_arda:agile_slime_block"
+    }
+  },
+  "result": {
+    "count": 9,
+    "item": "sculks_of_arda:agile_slime_ball"
+  }
+}

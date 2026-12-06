@@ -1,0 +1,7 @@
+{
+  "parent": "farmers_future_delight:block/template_orientable_trapdoor_open",
+  "textures": {
+    "texture": "sculks_of_arda:block/radioactive_balsa_trapdoor",
+    "particle": "sculks_of_arda:block/radioactive_balsa_trapdoor"
+  }
+}

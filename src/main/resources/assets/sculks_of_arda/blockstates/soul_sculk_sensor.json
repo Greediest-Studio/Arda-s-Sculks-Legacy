@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "blockstate=0,facing=north": {
+      "model": "sculks_of_arda:soul_sculk_sensor"
+    },
+    "blockstate=0,facing=east": {
+      "model": "sculks_of_arda:soul_sculk_sensor",
+      "y": 90
+    },
+    "blockstate=0,facing=south": {
+      "model": "sculks_of_arda:soul_sculk_sensor",
+      "y": 180
+    },
+    "blockstate=0,facing=west": {
+      "model": "sculks_of_arda:soul_sculk_sensor",
+      "y": 270
+    },
+    "blockstate=1,facing=north": {
+      "model": "sculks_of_arda:soul_sculk_sensor_block_state_blockstate_0"
+    },
+    "blockstate=1,facing=east": {
+      "model": "sculks_of_arda:soul_sculk_sensor_block_state_blockstate_0",
+      "y": 90
+    },
+    "blockstate=1,facing=south": {
+      "model": "sculks_of_arda:soul_sculk_sensor_block_state_blockstate_0",
+      "y": 180
+    },
+    "blockstate=1,facing=west": {
+      "model": "sculks_of_arda:soul_sculk_sensor_block_state_blockstate_0",
+      "y": 270
+    }
+  }
+}

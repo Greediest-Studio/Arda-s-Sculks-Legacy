@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/wall_gate_closed",
+  "textures": {
+    "particle": "sculks_of_arda:block/wisterya_planks",
+    "texture": "sculks_of_arda:block/wisterya_planks"
+  }
+}

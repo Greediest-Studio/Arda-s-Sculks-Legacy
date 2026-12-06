@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aaa",
+    "aba",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "farmers_future_delight:deepslate_bricks",
+      "type": "sculks_of_arda:compatible_item"
+    },
+    "b": {
+      "item": "sculks_of_arda:compat_copper_bulb"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "sculks_of_arda:deepslate_bulb"
+  },
+  "conditions": [
+    {
+      "type": "sculks_of_arda:compatible_recipe",
+      "recipe": "sculks_of_arda:deepslate_light_craft",
+      "ingredients": [
+        {
+          "item": "farmers_future_delight:deepslate_bricks",
+          "type": "sculks_of_arda:compatible_item"
+        },
+        {
+          "item": "farmers_future_delight:copper_block"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1278 @@
+{
+  "minecraft:acacia_leaves": {
+    "item": "minecraft:leaves2",
+    "data": 0
+  },
+  "minecraft:acacia_log": {
+    "item": "minecraft:log2",
+    "data": 0
+  },
+  "minecraft:acacia_planks": {
+    "item": "minecraft:planks",
+    "data": 4
+  },
+  "minecraft:acacia_sapling": {
+    "item": "minecraft:sapling",
+    "data": 4
+  },
+  "minecraft:acacia_slab": {
+    "item": "minecraft:wooden_slab",
+    "data": 4
+  },
+  "minecraft:allium": {
+    "item": "minecraft:red_flower",
+    "data": 2
+  },
+  "minecraft:amethyst_shard": {
+    "item": "farmers_future_delight:amethyst_shard",
+    "data": 0
+  },
+  "minecraft:ancient_debris": {
+    "item": "farmers_future_delight:ancient_debris",
+    "data": 0
+  },
+  "minecraft:andesite": {
+    "item": "minecraft:stone",
+    "data": 5
+  },
+  "minecraft:apple": {
+    "item": "minecraft:apple",
+    "data": 0
+  },
+  "minecraft:arrow": {
+    "item": "minecraft:arrow",
+    "data": 0
+  },
+  "minecraft:azure_bluet": {
+    "item": "minecraft:red_flower",
+    "data": 3
+  },
+  "minecraft:birch_leaves": {
+    "item": "minecraft:leaves",
+    "data": 2
+  },
+  "minecraft:birch_log": {
+    "item": "minecraft:log",
+    "data": 2
+  },
+  "minecraft:birch_planks": {
+    "item": "minecraft:planks",
+    "data": 2
+  },
+  "minecraft:birch_sapling": {
+    "item": "minecraft:sapling",
+    "data": 2
+  },
+  "minecraft:birch_slab": {
+    "item": "minecraft:wooden_slab",
+    "data": 2
+  },
+  "minecraft:black_bed": {
+    "item": "minecraft:bed",
+    "data": 15
+  },
+  "minecraft:black_carpet": {
+    "item": "minecraft:carpet",
+    "data": 15
+  },
+  "minecraft:black_concrete": {
+    "item": "minecraft:concrete",
+    "data": 15
+  },
+  "minecraft:black_concrete_powder": {
+    "item": "minecraft:concrete_powder",
+    "data": 15
+  },
+  "minecraft:black_stained_glass": {
+    "item": "minecraft:stained_glass",
+    "data": 15
+  },
+  "minecraft:black_stained_glass_pane": {
+    "item": "minecraft:stained_glass_pane",
+    "data": 15
+  },
+  "minecraft:black_terracotta": {
+    "item": "minecraft:stained_hardened_clay",
+    "data": 15
+  },
+  "minecraft:black_wool": {
+    "item": "minecraft:wool",
+    "data": 15
+  },
+  "minecraft:blast_furnace": {
+    "item": "farmers_future_delight:blast_furnace",
+    "data": 0
+  },
+  "minecraft:blue_bed": {
+    "item": "minecraft:bed",
+    "data": 11
+  },
+  "minecraft:blue_carpet": {
+    "item": "minecraft:carpet",
+    "data": 11
+  },
+  "minecraft:blue_concrete": {
+    "item": "minecraft:concrete",
+    "data": 11
+  },
+  "minecraft:blue_concrete_powder": {
+    "item": "minecraft:concrete_powder",
+    "data": 11
+  },
+  "minecraft:blue_orchid": {
+    "item": "minecraft:red_flower",
+    "data": 1
+  },
+  "minecraft:blue_stained_glass": {
+    "item": "minecraft:stained_glass",
+    "data": 11
+  },
+  "minecraft:blue_stained_glass_pane": {
+    "item": "minecraft:stained_glass_pane",
+    "data": 11
+  },
+  "minecraft:blue_terracotta": {
+    "item": "minecraft:stained_hardened_clay",
+    "data": 11
+  },
+  "minecraft:blue_wool": {
+    "item": "minecraft:wool",
+    "data": 11
+  },
+  "minecraft:bone": {
+    "item": "minecraft:bone",
+    "data": 0
+  },
+  "minecraft:bone_meal": {
+    "item": "minecraft:dye",
+    "data": 15
+  },
+  "minecraft:bookshelf": {
+    "item": "minecraft:bookshelf",
+    "data": 0
+  },
+  "minecraft:brick_slab": {
+    "item": "minecraft:stone_slab",
+    "data": 4
+  },
+  "minecraft:bricks": {
+    "item": "minecraft:brick_block",
+    "data": 0
+  },
+  "minecraft:brown_bed": {
+    "item": "minecraft:bed",
+    "data": 12
+  },
+  "minecraft:brown_carpet": {
+    "item": "minecraft:carpet",
+    "data": 12
+  },
+  "minecraft:brown_concrete": {
+    "item": "minecraft:concrete",
+    "data": 12
+  },
+  "minecraft:brown_concrete_powder": {
+    "item": "minecraft:concrete_powder",
+    "data": 12
+  },
+  "minecraft:brown_stained_glass": {
+    "item": "minecraft:stained_glass",
+    "data": 12
+  },
+  "minecraft:brown_stained_glass_pane": {
+    "item": "minecraft:stained_glass_pane",
+    "data": 12
+  },
+  "minecraft:brown_terracotta": {
+    "item": "minecraft:stained_hardened_clay",
+    "data": 12
+  },
+  "minecraft:brown_wool": {
+    "item": "minecraft:wool",
+    "data": 12
+  },
+  "minecraft:bucket": {
+    "item": "minecraft:bucket",
+    "data": 0
+  },
+  "minecraft:carved_pumpkin": {
+    "item": "minecraft:pumpkin",
+    "data": 0
+  },
+  "minecraft:chiseled_deepslate": {
+    "item": "farmers_future_delight:chiseled_deepslate",
+    "data": 0
+  },
+  "minecraft:chiseled_quartz_block": {
+    "item": "minecraft:quartz_block",
+    "data": 1
+  },
+  "minecraft:chiseled_red_sandstone": {
+    "item": "minecraft:red_sandstone",
+    "data": 1
+  },
+  "minecraft:chiseled_sandstone": {
+    "item": "minecraft:sandstone",
+    "data": 1
+  },
+  "minecraft:chiseled_stone_bricks": {
+    "item": "minecraft:stonebrick",
+    "data": 3
+  },
+  "minecraft:coarse_dirt": {
+    "item": "minecraft:dirt",
+    "data": 1
+  },
+  "minecraft:cobblestone_slab": {
+    "item": "minecraft:stone_slab",
+    "data": 3
+  },
+  "minecraft:cobblestone_wall": {
+    "item": "minecraft:cobblestone_wall",
+    "data": 0
+  },
+  "minecraft:cobweb": {
+    "item": "minecraft:web",
+    "data": 0
+  },
+  "minecraft:cocoa_beans": {
+    "item": "minecraft:dye",
+    "data": 3
+  },
+  "minecraft:cod": {
+    "item": "minecraft:fish",
+    "data": 0
+  },
+  "minecraft:cooked_cod": {
+    "item": "minecraft:cooked_fish",
+    "data": 0
+  },
+  "minecraft:cooked_salmon": {
+    "item": "minecraft:cooked_fish",
+    "data": 1
+  },
+  "minecraft:copper_bulb": {
+    "item": "sculks_of_arda:compat_copper_bulb",
+    "data": 0
+  },
+  "minecraft:cracked_deepslate_bricks": {
+    "item": "farmers_future_delight:cracked_deepslate_bricks",
+    "data": 0
+  },
+  "minecraft:cracked_stone_bricks": {
+    "item": "minecraft:stonebrick",
+    "data": 2
+  },
+  "minecraft:creeper_head": {
+    "item": "minecraft:skull",
+    "data": 4
+  },
+  "minecraft:cut_red_sandstone": {
+    "item": "minecraft:red_sandstone",
+    "data": 2
+  },
+  "minecraft:cut_sandstone": {
+    "item": "minecraft:sandstone",
+    "data": 2
+  },
+  "minecraft:cyan_bed": {
+    "item": "minecraft:bed",
+    "data": 9
+  },
+  "minecraft:cyan_carpet": {
+    "item": "minecraft:carpet",
+    "data": 9
+  },
+  "minecraft:cyan_concrete": {
+    "item": "minecraft:concrete",
+    "data": 9
+  },
+  "minecraft:cyan_concrete_powder": {
+    "item": "minecraft:concrete_powder",
+    "data": 9
+  },
+  "minecraft:cyan_dye": {
+    "item": "minecraft:dye",
+    "data": 6
+  },
+  "minecraft:cyan_stained_glass": {
+    "item": "minecraft:stained_glass",
+    "data": 9
+  },
+  "minecraft:cyan_stained_glass_pane": {
+    "item": "minecraft:stained_glass_pane",
+    "data": 9
+  },
+  "minecraft:cyan_terracotta": {
+    "item": "minecraft:stained_hardened_clay",
+    "data": 9
+  },
+  "minecraft:cyan_wool": {
+    "item": "minecraft:wool",
+    "data": 9
+  },
+  "minecraft:dandelion": {
+    "item": "minecraft:yellow_flower",
+    "data": 0
+  },
+  "minecraft:dark_oak_leaves": {
+    "item": "minecraft:leaves2",
+    "data": 1
+  },
+  "minecraft:dark_oak_log": {
+    "item": "minecraft:log2",
+    "data": 1
+  },
+  "minecraft:dark_oak_planks": {
+    "item": "minecraft:planks",
+    "data": 5
+  },
+  "minecraft:dark_oak_sapling": {
+    "item": "minecraft:sapling",
+    "data": 5
+  },
+  "minecraft:dark_oak_slab": {
+    "item": "minecraft:wooden_slab",
+    "data": 5
+  },
+  "minecraft:deepslate": {
+    "item": "farmers_future_delight:deepslate",
+    "data": 0
+  },
+  "minecraft:deepslate_bricks": {
+    "item": "farmers_future_delight:deepslate_bricks",
+    "data": 0
+  },
+  "minecraft:diamond": {
+    "item": "minecraft:diamond",
+    "data": 0
+  },
+  "minecraft:diamond_chestplate": {
+    "item": "minecraft:diamond_chestplate",
+    "data": 0
+  },
+  "minecraft:diorite": {
+    "item": "minecraft:stone",
+    "data": 3
+  },
+  "minecraft:dirt_path": {
+    "item": "minecraft:grass_path",
+    "data": 0
+  },
+  "minecraft:disc_fragment_5": {
+    "item": "farmers_future_delight:disc_fragment_5",
+    "data": 0
+  },
+  "minecraft:dragon_head": {
+    "item": "minecraft:skull",
+    "data": 5
+  },
+  "minecraft:echo_shard": {
+    "item": "farmers_future_delight:echo_shard",
+    "data": 0
+  },
+  "minecraft:emerald": {
+    "item": "minecraft:emerald",
+    "data": 0
+  },
+  "minecraft:enchanted_book": {
+    "item": "minecraft:enchanted_book",
+    "data": 0
+  },
+  "minecraft:end_stone_bricks": {
+    "item": "minecraft:end_bricks",
+    "data": 0
+  },
+  "minecraft:ender_pearl": {
+    "item": "minecraft:ender_pearl",
+    "data": 0
+  },
+  "minecraft:fern": {
+    "item": "minecraft:tallgrass",
+    "data": 2
+  },
+  "minecraft:flint": {
+    "item": "minecraft:flint",
+    "data": 0
+  },
+  "minecraft:flint_and_steel": {
+    "item": "minecraft:flint_and_steel",
+    "data": 0
+  },
+  "minecraft:glass": {
+    "item": "minecraft:glass",
+    "data": 0
+  },
+  "minecraft:gold_block": {
+    "item": "minecraft:gold_block",
+    "data": 0
+  },
+  "minecraft:gold_ingot": {
+    "item": "minecraft:gold_ingot",
+    "data": 0
+  },
+  "minecraft:golden_apple": {
+    "item": "minecraft:golden_apple",
+    "data": 0
+  },
+  "minecraft:golden_horse_armor": {
+    "item": "minecraft:golden_horse_armor",
+    "data": 0
+  },
+  "minecraft:granite": {
+    "item": "minecraft:stone",
+    "data": 1
+  },
+  "minecraft:grass": {
+    "item": "minecraft:tallgrass",
+    "data": 1
+  },
+  "minecraft:grass_block": {
+    "item": "minecraft:grass",
+    "data": 0
+  },
+  "minecraft:grass_path": {
+    "item": "minecraft:grass_path",
+    "data": 0
+  },
+  "minecraft:gray_bed": {
+    "item": "minecraft:bed",
+    "data": 7
+  },
+  "minecraft:gray_carpet": {
+    "item": "minecraft:carpet",
+    "data": 7
+  },
+  "minecraft:gray_concrete": {
+    "item": "minecraft:concrete",
+    "data": 7
+  },
+  "minecraft:gray_concrete_powder": {
+    "item": "minecraft:concrete_powder",
+    "data": 7
+  },
+  "minecraft:gray_dye": {
+    "item": "minecraft:dye",
+    "data": 8
+  },
+  "minecraft:gray_stained_glass": {
+    "item": "minecraft:stained_glass",
+    "data": 7
+  },
+  "minecraft:gray_stained_glass_pane": {
+    "item": "minecraft:stained_glass_pane",
+    "data": 7
+  },
+  "minecraft:gray_terracotta": {
+    "item": "minecraft:stained_hardened_clay",
+    "data": 7
+  },
+  "minecraft:gray_wool": {
+    "item": "minecraft:wool",
+    "data": 7
+  },
+  "minecraft:green_bed": {
+    "item": "minecraft:bed",
+    "data": 13
+  },
+  "minecraft:green_carpet": {
+    "item": "minecraft:carpet",
+    "data": 13
+  },
+  "minecraft:green_concrete": {
+    "item": "minecraft:concrete",
+    "data": 13
+  },
+  "minecraft:green_concrete_powder": {
+    "item": "minecraft:concrete_powder",
+    "data": 13
+  },
+  "minecraft:green_dye": {
+    "item": "minecraft:dye",
+    "data": 2
+  },
+  "minecraft:green_stained_glass": {
+    "item": "minecraft:stained_glass",
+    "data": 13
+  },
+  "minecraft:green_stained_glass_pane": {
+    "item": "minecraft:stained_glass_pane",
+    "data": 13
+  },
+  "minecraft:green_terracotta": {
+    "item": "minecraft:stained_hardened_clay",
+    "data": 13
+  },
+  "minecraft:green_wool": {
+    "item": "minecraft:wool",
+    "data": 13
+  },
+  "minecraft:gunpowder": {
+    "item": "minecraft:gunpowder",
+    "data": 0
+  },
+  "minecraft:ink_sac": {
+    "item": "minecraft:dye",
+    "data": 0
+  },
+  "minecraft:iron_ingot": {
+    "item": "minecraft:iron_ingot",
+    "data": 0
+  },
+  "minecraft:jack_o_lantern": {
+    "item": "minecraft:lit_pumpkin",
+    "data": 0
+  },
+  "minecraft:jungle_leaves": {
+    "item": "minecraft:leaves",
+    "data": 3
+  },
+  "minecraft:jungle_log": {
+    "item": "minecraft:log",
+    "data": 3
+  },
+  "minecraft:jungle_planks": {
+    "item": "minecraft:planks",
+    "data": 3
+  },
+  "minecraft:jungle_sapling": {
+    "item": "minecraft:sapling",
+    "data": 3
+  },
+  "minecraft:jungle_slab": {
+    "item": "minecraft:wooden_slab",
+    "data": 3
+  },
+  "minecraft:lapis_lazuli": {
+    "item": "minecraft:dye",
+    "data": 4
+  },
+  "minecraft:large_fern": {
+    "item": "minecraft:double_plant",
+    "data": 3
+  },
+  "minecraft:light_blue_bed": {
+    "item": "minecraft:bed",
+    "data": 3
+  },
+  "minecraft:light_blue_carpet": {
+    "item": "minecraft:carpet",
+    "data": 3
+  },
+  "minecraft:light_blue_concrete": {
+    "item": "minecraft:concrete",
+    "data": 3
+  },
+  "minecraft:light_blue_concrete_powder": {
+    "item": "minecraft:concrete_powder",
+    "data": 3
+  },
+  "minecraft:light_blue_dye": {
+    "item": "minecraft:dye",
+    "data": 12
+  },
+  "minecraft:light_blue_stained_glass": {
+    "item": "minecraft:stained_glass",
+    "data": 3
+  },
+  "minecraft:light_blue_stained_glass_pane": {
+    "item": "minecraft:stained_glass_pane",
+    "data": 3
+  },
+  "minecraft:light_blue_terracotta": {
+    "item": "minecraft:stained_hardened_clay",
+    "data": 3
+  },
+  "minecraft:light_blue_wool": {
+    "item": "minecraft:wool",
+    "data": 3
+  },
+  "minecraft:light_gray_bed": {
+    "item": "minecraft:bed",
+    "data": 8
+  },
+  "minecraft:light_gray_carpet": {
+    "item": "minecraft:carpet",
+    "data": 8
+  },
+  "minecraft:light_gray_concrete": {
+    "item": "minecraft:concrete",
+    "data": 8
+  },
+  "minecraft:light_gray_concrete_powder": {
+    "item": "minecraft:concrete_powder",
+    "data": 8
+  },
+  "minecraft:light_gray_dye": {
+    "item": "minecraft:dye",
+    "data": 7
+  },
+  "minecraft:light_gray_stained_glass": {
+    "item": "minecraft:stained_glass",
+    "data": 8
+  },
+  "minecraft:light_gray_stained_glass_pane": {
+    "item": "minecraft:stained_glass_pane",
+    "data": 8
+  },
+  "minecraft:light_gray_terracotta": {
+    "item": "minecraft:stained_hardened_clay",
+    "data": 8
+  },
+  "minecraft:light_gray_wool": {
+    "item": "minecraft:wool",
+    "data": 8
+  },
+  "minecraft:lilac": {
+    "item": "minecraft:double_plant",
+    "data": 1
+  },
+  "minecraft:lily_pad": {
+    "item": "minecraft:waterlily",
+    "data": 0
+  },
+  "minecraft:lime_bed": {
+    "item": "minecraft:bed",
+    "data": 5
+  },
+  "minecraft:lime_carpet": {
+    "item": "minecraft:carpet",
+    "data": 5
+  },
+  "minecraft:lime_concrete": {
+    "item": "minecraft:concrete",
+    "data": 5
+  },
+  "minecraft:lime_concrete_powder": {
+    "item": "minecraft:concrete_powder",
+    "data": 5
+  },
+  "minecraft:lime_dye": {
+    "item": "minecraft:dye",
+    "data": 10
+  },
+  "minecraft:lime_stained_glass": {
+    "item": "minecraft:stained_glass",
+    "data": 5
+  },
+  "minecraft:lime_stained_glass_pane": {
+    "item": "minecraft:stained_glass_pane",
+    "data": 5
+  },
+  "minecraft:lime_terracotta": {
+    "item": "minecraft:stained_hardened_clay",
+    "data": 5
+  },
+  "minecraft:lime_wool": {
+    "item": "minecraft:wool",
+    "data": 5
+  },
+  "minecraft:magenta_bed": {
+    "item": "minecraft:bed",
+    "data": 2
+  },
+  "minecraft:magenta_carpet": {
+    "item": "minecraft:carpet",
+    "data": 2
+  },
+  "minecraft:magenta_concrete": {
+    "item": "minecraft:concrete",
+    "data": 2
+  },
+  "minecraft:magenta_concrete_powder": {
+    "item": "minecraft:concrete_powder",
+    "data": 2
+  },
+  "minecraft:magenta_dye": {
+    "item": "minecraft:dye",
+    "data": 13
+  },
+  "minecraft:magenta_stained_glass": {
+    "item": "minecraft:stained_glass",
+    "data": 2
+  },
+  "minecraft:magenta_stained_glass_pane": {
+    "item": "minecraft:stained_glass_pane",
+    "data": 2
+  },
+  "minecraft:magenta_terracotta": {
+    "item": "minecraft:stained_hardened_clay",
+    "data": 2
+  },
+  "minecraft:magenta_wool": {
+    "item": "minecraft:wool",
+    "data": 2
+  },
+  "minecraft:magma_block": {
+    "item": "minecraft:magma",
+    "data": 0
+  },
+  "minecraft:melon": {
+    "item": "minecraft:melon_block",
+    "data": 0
+  },
+  "minecraft:melon_slice": {
+    "item": "minecraft:melon",
+    "data": 0
+  },
+  "minecraft:mossy_cobblestone_wall": {
+    "item": "minecraft:cobblestone_wall",
+    "data": 1
+  },
+  "minecraft:mossy_stone_bricks": {
+    "item": "minecraft:stonebrick",
+    "data": 1
+  },
+  "minecraft:nether_brick_slab": {
+    "item": "minecraft:stone_slab",
+    "data": 6
+  },
+  "minecraft:nether_bricks": {
+    "item": "minecraft:nether_brick",
+    "data": 0
+  },
+  "minecraft:netherite_axe": {
+    "item": "farmers_future_delight:netherite_axe",
+    "data": 0
+  },
+  "minecraft:netherite_boots": {
+    "item": "farmers_future_delight:netherite_boots",
+    "data": 0
+  },
+  "minecraft:netherite_chestplate": {
+    "item": "farmers_future_delight:netherite_chestplate",
+    "data": 0
+  },
+  "minecraft:netherite_helmet": {
+    "item": "farmers_future_delight:netherite_helmet",
+    "data": 0
+  },
+  "minecraft:netherite_hoe": {
+    "item": "farmers_future_delight:netherite_hoe",
+    "data": 0
+  },
+  "minecraft:netherite_ingot": {
+    "item": "farmers_future_delight:netherite_ingot",
+    "data": 0
+  },
+  "minecraft:netherite_leggings": {
+    "item": "farmers_future_delight:netherite_leggings",
+    "data": 0
+  },
+  "minecraft:netherite_pickaxe": {
+    "item": "farmers_future_delight:netherite_pickaxe",
+    "data": 0
+  },
+  "minecraft:netherite_scrap": {
+    "item": "farmers_future_delight:netherite_scrap",
+    "data": 0
+  },
+  "minecraft:netherite_shovel": {
+    "item": "farmers_future_delight:netherite_shovel",
+    "data": 0
+  },
+  "minecraft:netherite_sword": {
+    "item": "farmers_future_delight:netherite_sword",
+    "data": 0
+  },
+  "minecraft:netherite_upgrade_smithing_template": {
+    "item": "farmers_future_delight:netherite_upgrade_smithing_template",
+    "data": 0
+  },
+  "minecraft:oak_button": {
+    "item": "minecraft:wooden_button",
+    "data": 0
+  },
+  "minecraft:oak_door": {
+    "item": "minecraft:wooden_door",
+    "data": 0
+  },
+  "minecraft:oak_fence": {
+    "item": "minecraft:fence",
+    "data": 0
+  },
+  "minecraft:oak_fence_gate": {
+    "item": "minecraft:fence_gate",
+    "data": 0
+  },
+  "minecraft:oak_leaves": {
+    "item": "minecraft:leaves",
+    "data": 0
+  },
+  "minecraft:oak_log": {
+    "item": "minecraft:log",
+    "data": 0
+  },
+  "minecraft:oak_planks": {
+    "item": "minecraft:planks",
+    "data": 0
+  },
+  "minecraft:oak_pressure_plate": {
+    "item": "minecraft:wooden_pressure_plate",
+    "data": 0
+  },
+  "minecraft:oak_sapling": {
+    "item": "minecraft:sapling",
+    "data": 0
+  },
+  "minecraft:oak_slab": {
+    "item": "minecraft:wooden_slab",
+    "data": 0
+  },
+  "minecraft:oak_trapdoor": {
+    "item": "minecraft:trapdoor",
+    "data": 0
+  },
+  "minecraft:orange_bed": {
+    "item": "minecraft:bed",
+    "data": 1
+  },
+  "minecraft:orange_carpet": {
+    "item": "minecraft:carpet",
+    "data": 1
+  },
+  "minecraft:orange_concrete": {
+    "item": "minecraft:concrete",
+    "data": 1
+  },
+  "minecraft:orange_concrete_powder": {
+    "item": "minecraft:concrete_powder",
+    "data": 1
+  },
+  "minecraft:orange_dye": {
+    "item": "minecraft:dye",
+    "data": 14
+  },
+  "minecraft:orange_stained_glass": {
+    "item": "minecraft:stained_glass",
+    "data": 1
+  },
+  "minecraft:orange_stained_glass_pane": {
+    "item": "minecraft:stained_glass_pane",
+    "data": 1
+  },
+  "minecraft:orange_terracotta": {
+    "item": "minecraft:stained_hardened_clay",
+    "data": 1
+  },
+  "minecraft:orange_tulip": {
+    "item": "minecraft:red_flower",
+    "data": 5
+  },
+  "minecraft:orange_wool": {
+    "item": "minecraft:wool",
+    "data": 1
+  },
+  "minecraft:oxeye_daisy": {
+    "item": "minecraft:red_flower",
+    "data": 8
+  },
+  "minecraft:peony": {
+    "item": "minecraft:double_plant",
+    "data": 5
+  },
+  "minecraft:petrified_oak_slab": {
+    "item": "minecraft:stone_slab",
+    "data": 2
+  },
+  "minecraft:pink_bed": {
+    "item": "minecraft:bed",
+    "data": 6
+  },
+  "minecraft:pink_carpet": {
+    "item": "minecraft:carpet",
+    "data": 6
+  },
+  "minecraft:pink_concrete": {
+    "item": "minecraft:concrete",
+    "data": 6
+  },
+  "minecraft:pink_concrete_powder": {
+    "item": "minecraft:concrete_powder",
+    "data": 6
+  },
+  "minecraft:pink_dye": {
+    "item": "minecraft:dye",
+    "data": 9
+  },
+  "minecraft:pink_stained_glass": {
+    "item": "minecraft:stained_glass",
+    "data": 6
+  },
+  "minecraft:pink_stained_glass_pane": {
+    "item": "minecraft:stained_glass_pane",
+    "data": 6
+  },
+  "minecraft:pink_terracotta": {
+    "item": "minecraft:stained_hardened_clay",
+    "data": 6
+  },
+  "minecraft:pink_tulip": {
+    "item": "minecraft:red_flower",
+    "data": 7
+  },
+  "minecraft:pink_wool": {
+    "item": "minecraft:wool",
+    "data": 6
+  },
+  "minecraft:player_head": {
+    "item": "minecraft:skull",
+    "data": 3
+  },
+  "minecraft:podzol": {
+    "item": "minecraft:dirt",
+    "data": 2
+  },
+  "minecraft:polished_andesite": {
+    "item": "minecraft:stone",
+    "data": 6
+  },
+  "minecraft:polished_deepslate": {
+    "item": "farmers_future_delight:polished_deepslate",
+    "data": 0
+  },
+  "minecraft:polished_diorite": {
+    "item": "minecraft:stone",
+    "data": 4
+  },
+  "minecraft:polished_granite": {
+    "item": "minecraft:stone",
+    "data": 2
+  },
+  "minecraft:poppy": {
+    "item": "minecraft:red_flower",
+    "data": 0
+  },
+  "minecraft:potion": {
+    "item": "minecraft:potion",
+    "data": 0
+  },
+  "minecraft:pufferfish": {
+    "item": "minecraft:fish",
+    "data": 3
+  },
+  "minecraft:purple_bed": {
+    "item": "minecraft:bed",
+    "data": 10
+  },
+  "minecraft:purple_carpet": {
+    "item": "minecraft:carpet",
+    "data": 10
+  },
+  "minecraft:purple_concrete": {
+    "item": "minecraft:concrete",
+    "data": 10
+  },
+  "minecraft:purple_concrete_powder": {
+    "item": "minecraft:concrete_powder",
+    "data": 10
+  },
+  "minecraft:purple_dye": {
+    "item": "minecraft:dye",
+    "data": 5
+  },
+  "minecraft:purple_stained_glass": {
+    "item": "minecraft:stained_glass",
+    "data": 10
+  },
+  "minecraft:purple_stained_glass_pane": {
+    "item": "minecraft:stained_glass_pane",
+    "data": 10
+  },
+  "minecraft:purple_terracotta": {
+    "item": "minecraft:stained_hardened_clay",
+    "data": 10
+  },
+  "minecraft:purple_wool": {
+    "item": "minecraft:wool",
+    "data": 10
+  },
+  "minecraft:quartz": {
+    "item": "minecraft:quartz",
+    "data": 0
+  },
+  "minecraft:quartz_pillar": {
+    "item": "minecraft:quartz_block",
+    "data": 2
+  },
+  "minecraft:quartz_slab": {
+    "item": "minecraft:stone_slab",
+    "data": 7
+  },
+  "minecraft:raw_gold": {
+    "item": "farmers_future_delight:raw_gold",
+    "data": 0
+  },
+  "minecraft:raw_iron": {
+    "item": "farmers_future_delight:raw_iron",
+    "data": 0
+  },
+  "minecraft:raw_iron_block": {
+    "item": "farmers_future_delight:raw_iron_block",
+    "data": 0
+  },
+  "minecraft:red_bed": {
+    "item": "minecraft:bed",
+    "data": 14
+  },
+  "minecraft:red_carpet": {
+    "item": "minecraft:carpet",
+    "data": 14
+  },
+  "minecraft:red_concrete": {
+    "item": "minecraft:concrete",
+    "data": 14
+  },
+  "minecraft:red_concrete_powder": {
+    "item": "minecraft:concrete_powder",
+    "data": 14
+  },
+  "minecraft:red_dye": {
+    "item": "minecraft:dye",
+    "data": 1
+  },
+  "minecraft:red_sand": {
+    "item": "minecraft:sand",
+    "data": 1
+  },
+  "minecraft:red_sandstone_slab": {
+    "item": "minecraft:stone_slab2",
+    "data": 0
+  },
+  "minecraft:red_stained_glass": {
+    "item": "minecraft:stained_glass",
+    "data": 14
+  },
+  "minecraft:red_stained_glass_pane": {
+    "item": "minecraft:stained_glass_pane",
+    "data": 14
+  },
+  "minecraft:red_terracotta": {
+    "item": "minecraft:stained_hardened_clay",
+    "data": 14
+  },
+  "minecraft:red_tulip": {
+    "item": "minecraft:red_flower",
+    "data": 4
+  },
+  "minecraft:red_wool": {
+    "item": "minecraft:wool",
+    "data": 14
+  },
+  "minecraft:reinforced_deepslate": {
+    "item": "farmers_future_delight:reinforced_deepslate",
+    "data": 0
+  },
+  "minecraft:rose_bush": {
+    "item": "minecraft:double_plant",
+    "data": 4
+  },
+  "minecraft:salmon": {
+    "item": "minecraft:fish",
+    "data": 1
+  },
+  "minecraft:sandstone_slab": {
+    "item": "minecraft:stone_slab",
+    "data": 1
+  },
+  "minecraft:sculk": {
+    "item": "farmers_future_delight:sculk",
+    "data": 0
+  },
+  "minecraft:sculk_catalyst": {
+    "item": "farmers_future_delight:sculk_catalyst",
+    "data": 0
+  },
+  "minecraft:sculk_sensor": {
+    "item": "farmers_future_delight:sculk_sensor",
+    "data": 0
+  },
+  "minecraft:sculk_vein": {
+    "item": "farmers_future_delight:sculk_vein",
+    "data": 0
+  },
+  "minecraft:short_grass": {
+    "item": "minecraft:tallgrass",
+    "data": 1
+  },
+  "minecraft:shroomlight": {
+    "item": "farmers_future_delight:shroomlight",
+    "data": 0
+  },
+  "minecraft:silence_armor_trim_smithing_template": {
+    "item": "farmers_future_delight:silence_armor_trim_smithing_template",
+    "data": 0
+  },
+  "minecraft:skeleton_skull": {
+    "item": "minecraft:skull",
+    "data": 0
+  },
+  "minecraft:slime_ball": {
+    "item": "minecraft:slime_ball",
+    "data": 0
+  },
+  "minecraft:slime_block": {
+    "item": "minecraft:slime",
+    "data": 0
+  },
+  "minecraft:smooth_stone_slab": {
+    "item": "minecraft:stone_slab",
+    "data": 0
+  },
+  "minecraft:snow": {
+    "item": "minecraft:snow_layer",
+    "data": 0
+  },
+  "minecraft:snow_block": {
+    "item": "minecraft:snow",
+    "data": 0
+  },
+  "minecraft:spawner": {
+    "item": "minecraft:mob_spawner",
+    "data": 0
+  },
+  "minecraft:spruce_leaves": {
+    "item": "minecraft:leaves",
+    "data": 1
+  },
+  "minecraft:spruce_log": {
+    "item": "minecraft:log",
+    "data": 1
+  },
+  "minecraft:spruce_planks": {
+    "item": "minecraft:planks",
+    "data": 1
+  },
+  "minecraft:spruce_sapling": {
+    "item": "minecraft:sapling",
+    "data": 1
+  },
+  "minecraft:spruce_slab": {
+    "item": "minecraft:wooden_slab",
+    "data": 1
+  },
+  "minecraft:stick": {
+    "item": "minecraft:stick",
+    "data": 0
+  },
+  "minecraft:stone_brick_slab": {
+    "item": "minecraft:stone_slab",
+    "data": 5
+  },
+  "minecraft:stone_bricks": {
+    "item": "minecraft:stonebrick",
+    "data": 0
+  },
+  "minecraft:stone_slab": {
+    "item": "minecraft:stone_slab",
+    "data": 0
+  },
+  "minecraft:sugar_cane": {
+    "item": "minecraft:reeds",
+    "data": 0
+  },
+  "minecraft:sunflower": {
+    "item": "minecraft:double_plant",
+    "data": 0
+  },
+  "minecraft:tall_grass": {
+    "item": "minecraft:double_plant",
+    "data": 2
+  },
+  "minecraft:terracotta": {
+    "item": "minecraft:hardened_clay",
+    "data": 0
+  },
+  "minecraft:tipped_arrow": {
+    "item": "minecraft:tipped_arrow",
+    "data": 0
+  },
+  "minecraft:tropical_fish": {
+    "item": "minecraft:fish",
+    "data": 2
+  },
+  "minecraft:vine": {
+    "item": "minecraft:vine",
+    "data": 0
+  },
+  "minecraft:white_bed": {
+    "item": "minecraft:bed",
+    "data": 0
+  },
+  "minecraft:white_carpet": {
+    "item": "minecraft:carpet",
+    "data": 0
+  },
+  "minecraft:white_concrete": {
+    "item": "minecraft:concrete",
+    "data": 0
+  },
+  "minecraft:white_concrete_powder": {
+    "item": "minecraft:concrete_powder",
+    "data": 0
+  },
+  "minecraft:white_stained_glass": {
+    "item": "minecraft:stained_glass",
+    "data": 0
+  },
+  "minecraft:white_stained_glass_pane": {
+    "item": "minecraft:stained_glass_pane",
+    "data": 0
+  },
+  "minecraft:white_terracotta": {
+    "item": "minecraft:stained_hardened_clay",
+    "data": 0
+  },
+  "minecraft:white_tulip": {
+    "item": "minecraft:red_flower",
+    "data": 6
+  },
+  "minecraft:white_wool": {
+    "item": "minecraft:wool",
+    "data": 0
+  },
+  "minecraft:wither_skeleton_skull": {
+    "item": "minecraft:skull",
+    "data": 1
+  },
+  "minecraft:yellow_bed": {
+    "item": "minecraft:bed",
+    "data": 4
+  },
+  "minecraft:yellow_carpet": {
+    "item": "minecraft:carpet",
+    "data": 4
+  },
+  "minecraft:yellow_concrete": {
+    "item": "minecraft:concrete",
+    "data": 4
+  },
+  "minecraft:yellow_concrete_powder": {
+    "item": "minecraft:concrete_powder",
+    "data": 4
+  },
+  "minecraft:yellow_dye": {
+    "item": "minecraft:dye",
+    "data": 11
+  },
+  "minecraft:yellow_stained_glass": {
+    "item": "minecraft:stained_glass",
+    "data": 4
+  },
+  "minecraft:yellow_stained_glass_pane": {
+    "item": "minecraft:stained_glass_pane",
+    "data": 4
+  },
+  "minecraft:yellow_terracotta": {
+    "item": "minecraft:stained_hardened_clay",
+    "data": 4
+  },
+  "minecraft:yellow_wool": {
+    "item": "minecraft:wool",
+    "data": 4
+  },
+  "minecraft:zombie_head": {
+    "item": "minecraft:skull",
+    "data": 2
+  }
+}

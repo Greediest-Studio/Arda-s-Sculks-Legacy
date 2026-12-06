@@ -1,404 +1,288 @@
-/**
- * It is advised that you do not edit anything in the build.gradle; unless you are sure of what you are doing
- */
-import com.gtnewhorizons.retrofuturagradle.mcp.InjectTagsTask
-import net.darkhax.curseforgegradle.TaskPublishCurseForge
-import org.jetbrains.changelog.Changelog
-import org.jetbrains.gradle.ext.Gradle
-
 plugins {
-    id 'java'
     id 'java-library'
-    id 'maven-publish'
-    id 'org.jetbrains.gradle.plugin.idea-ext' version '1.4.1'
     id 'com.gtnewhorizons.retrofuturagradle' version '2.0.3'
-    id 'net.darkhax.curseforgegradle' version '1.+' apply false
-    id 'com.modrinth.minotaur' version '2.+' apply false
-    id 'org.jetbrains.changelog' version '2.5.0'
-    id 'com.gradleup.shadow' version '9.6.+'
 }
 
-apply from: 'gradle/scripts/helpers.gradle'
-
-// Early Assertions
-assertProperty 'mod_version'
-assertProperty 'root_package'
-assertProperty 'mod_id'
-assertProperty 'mod_name'
-
-assertSubProperties 'use_tags', 'tag_class_name'
-assertSubProperties 'use_access_transformer', 'access_transformer_locations'
-assertSubProperties 'use_mixins', 'mixin_booter_version', 'mixin_refmap'
-assertSubProperties 'is_coremod', 'coremod_includes_mod', 'coremod_plugin_class_name'
-assertSubProperties 'use_asset_mover', 'asset_mover_version'
-
-setDefaultProperty 'use_modern_java_syntax', false, false
-setDefaultProperty 'use_jetbrains_annotations', false, false
-setDefaultProperty 'generate_sources_jar', true, false
-setDefaultProperty 'generate_javadocs_jar', true, false
-setDefaultProperty 'mapping_channel', true, 'stable'
-setDefaultProperty 'mapping_version', true, '39'
-setDefaultProperty 'use_dependency_at_files', true, true
-setDefaultProperty 'minecraft_username', true, 'Developer'
-setDefaultProperty 'extra_jvm_args', false, ''
-setDefaultProperty 'extra_tweak_classes', false, ''
-setDefaultProperty 'change_minecraft_sources', false, false
-setDefaultProperty 'publish_to_curseforge', true, false
-setDefaultProperty 'mixin_connector_class', false, ''
-
-version = propertyString('mod_version')
-group = propertyString('root_package')
-
-base {
-    archivesName.set(propertyString('mod_id'))
-}
-
-tasks.decompressDecompiledSources.enabled !propertyBool('change_minecraft_sources') || !layout.buildDirectory.dir('rfg/minecraft-src').get().asFile.exists()
-
+version = mod_version
+group = root_package
+base { archivesName = mod_id }
 java {
-    toolchain {
-        languageVersion.set(JavaLanguageVersion.of(propertyBool('use_modern_java_syntax') ? 16 : 8))
-        // Azul covers the most platforms for Java 8 toolchains, crucially including MacOS arm64
-        vendor.set(JvmVendorSpec.AZUL)
-    }
-    if (propertyBool('generate_sources_jar')) {
-        withSourcesJar()
-    }
-    if (propertyBool('generate_javadocs_jar')) {
-        withJavadocJar()
-    }
+    toolchain { languageVersion = JavaLanguageVersion.of(8); vendor = JvmVendorSpec.AZUL }
+    withSourcesJar()
 }
-
-configurations {
-    mixinAgent {
-        canBeConsumed = false
-        canBeResolved = true
-        visible = false
-    }
-}
-
 minecraft {
     mcVersion.set('1.12.2')
-
-    mcpMappingChannel.set(propertyString('mapping_channel'))
-    mcpMappingVersion.set(propertyString('mapping_version'))
-
-    useDependencyAccessTransformers.set(propertyBool('use_dependency_at_files'))
-
-    username.set(propertyString('minecraft_username'))
-    
-    // Add any additional tweaker classes here
-    extraTweakClasses.addAll(propertyStringList('extra_tweak_classes'))
-
-    // Add various JVM arguments here for runtime
-    def args = ['-ea:' + group]
-    if (propertyBool('use_mixins')) {
-        args << '-Dmixin.checks.interfaces=true'
-        args << '-Dmixin.debug.export=true'
-    }
-    extraRunJvmArguments.addAll(args)
-    extraRunJvmArguments.addAll(propertyStringList('extra_jvm_args'))
-
-    if (propertyBool('use_tags')) {
-        if (file('tags.properties').exists()) {
-            Properties props = new Properties().tap { it.load(file('tags.properties').newInputStream()); it }
-            if (!props.isEmpty()) {
-                injectedTags.set(props.collectEntries { k, v ->
-                        def interpolated = interpolate(v)
-                        if (interpolated == null || interpolated.isEmpty()) throw new GradleException("Empty tag value found for key: $k")
-                        [(k): interpolated]
-                })
-            }
-        }
-    }
+    mcpMappingChannel.set('stable')
+    mcpMappingVersion.set('39')
+    username.set('Developer')
+    injectedTags.set([MOD_ID: mod_id, MOD_NAME: mod_name, VERSION: project.version.toString()])
 }
-
+tasks.named('injectTags').configure { outputClassName.set('sculk.of.ixra.BuildInfo') }
 repositories {
-    maven {
-        name 'CleanroomMC Maven'
-        url 'https://maven.cleanroommc.com'
-    }
+    mavenCentral()
+    maven { url = 'https://maven.cleanroommc.com' }
 }
-
+// FFD is a mandatory runtime prerequisite. No FFD code or Minecraft assets are bundled.
+// Pass -PffdJar=/path/to/farmers-future-delight-1.6.1.jar to compile or run.
+if (providers.gradleProperty('ffdJar').isPresent()) {
+    dependencies {
+        compileOnly rfg.deobf(files(providers.gradleProperty('ffdJar').get()))
+        runtimeOnly rfg.deobf(files(providers.gradleProperty('ffdJar').get()))
+    }
+} else {
+    throw new GradleException('FFD 1.6.1 is required to compile this addon. Pass -PffdJar=/path/to/farmers-future-delight-1.6.1.jar; FFD remains a separate mod.')
+}
 dependencies {
-    if (propertyBool('use_modern_java_syntax')) {
-        annotationProcessor 'com.github.bsideup.jabel:jabel-javac-plugin:1.0.0'
-        // Workaround for https://github.com/bsideup/jabel/issues/174
-        annotationProcessor 'net.java.dev.jna:jna-platform:5.13.0'
-        compileOnly ('com.github.bsideup.jabel:jabel-javac-plugin:1.0.0') {
-            transitive = false
-        }
-        // Allow jdk.unsupported classes like sun.misc.Unsafe, workaround for JDK-8206937 and fixes crashes in tests
-        patchedMinecraft 'me.eigenraven.java8unsupported:java-8-unsupported-shim:1.0.0'
-        // Include for tests
-        testAnnotationProcessor 'com.github.bsideup.jabel:jabel-javac-plugin:1.0.0'
-        testCompileOnly('com.github.bsideup.jabel:jabel-javac-plugin:1.0.0') {
-            transitive = false // We only care about the 1 annotation class
+    runtimeOnly 'com.cleanroommc:strip-latest-forge-requirements:1.0'
+}
+// Optional integration mod lives outside the distributable source set.
+if (providers.gradleProperty('legacyHeightSmoke').isPresent()) {
+    sourceSets {
+        legacyHeightSmoke {
+            java.srcDir 'tools/legacy-height-integration'
+            compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+            runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
         }
     }
-    if (propertyBool('use_jetbrains_annotations')) {
-        compileOnly 'org.jetbrains:annotations:26.1.0'
+    if (providers.gradleProperty('heightNetherApiJar').isPresent()) {
+        dependencies { runtimeOnly rfg.deobf(files(providers.gradleProperty('heightNetherApiJar').get())) }
     }
-    if (propertyBool('use_asset_mover')) {
-        implementation "com.cleanroommc:assetmover:${propertyString('asset_mover_version')}"
-    }
-    if (propertyBool('use_mixins')) {
-        String mixin = modUtils.enableMixins("zone.rong:mixinbooter:${propertyString('mixin_booter_version')}", propertyString('mixin_refmap'))
-        implementation (mixin) {
-            transitive = false
+    tasks.named('runServer').configure {
+        dependsOn tasks.named('legacyHeightSmokeClasses')
+        classpath(sourceSets.legacyHeightSmoke.output)
+        def legacy = providers.gradleProperty('legacyHeightMode').getOrElse('false').toBoolean()
+        def scenario = providers.gradleProperty('heightCase').getOrElse(legacy ? 'legacy' : 'modern')
+        def heightRoot = layout.buildDirectory.dir('legacy-height/' + scenario).get().asFile
+        def heightRun = new File(heightRoot, 'run')
+        workingDir(heightRun)
+        systemProperty 'arda.legacyHeightExpected', legacy.toString()
+        systemProperty 'arda.legacyHeightOutput', new File(heightRoot, 'report.json').absolutePath
+        doFirst {
+            heightRun.mkdirs()
+            new File(heightRun, 'config').mkdirs()
+            new File(heightRun, 'config/sculks_of_arda.cfg').text = "world {\n    B:legacyHeightMode=${legacy}\n}\n"
+            new File(heightRun, 'eula.txt').text = 'eula=true\n'
+            new File(heightRun, 'server.properties').text = """server-ip=127.0.0.1
+server-port=25581
+online-mode=false
+max-players=1
+view-distance=2
+level-type=FLAT
+level-name=height-${legacy}-${System.currentTimeMillis()}
+level-seed=1578187532838048375
+generate-structures=false
+generator-settings=3;minecraft:bedrock;1;
+max-tick-time=120000
+"""
+            delete new File(heightRoot, 'report.json')
         }
-        annotationProcessor mixin
-        add ('mixinAgent', mixin) {
-            transitive = false
+        doLast {
+            def report = new File(heightRoot, 'report.json')
+            if (!report.isFile() || !new groovy.json.JsonSlurper().parse(report).success)
+                throw new GradleException('Sculk height-mode regression failed; see ' + report)
         }
-    }
-    if (propertyBool('enable_junit_testing')) {
-        testImplementation 'org.junit.jupiter:junit-jupiter:5.7.1'
-        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     }
 }
-
-apply from: 'gradle/scripts/dependencies.gradle'
-
-if (propertyBool('use_mixins')) {
-    ['runClient', 'runServer', 'runObfClient', 'runObfServer'].each { taskName ->
-        tasks.named(taskName, JavaExec).configure { JavaExec task ->
-            task.doFirst {
-                if (task.debug) {
-                    task.jvmArgs("-javaagent:${configurations.mixinAgent.singleFile.absolutePath}")
-                }
+if (providers.gradleProperty('portSmoke').isPresent()) {
+    sourceSets {
+        smoke {
+            java.srcDir 'tools/integration'
+            java.srcDir 'tools/entity-integration'
+            java.srcDir 'tools/compat-integration'
+            java.srcDir 'tools/compatibility-integration'
+            compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+            runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+        }
+    }
+    tasks.named('runServer').configure {
+        dependsOn tasks.named('smokeClasses')
+        classpath(sourceSets.smoke.output)
+        doFirst { delete layout.buildDirectory.file('server-smoke-report.json') }
+        doLast {
+            def report = layout.buildDirectory.file('server-smoke-report.json').get().asFile
+            if (!report.isFile() || !new groovy.json.JsonSlurper().parse(report).success)
+                throw new GradleException('Server integration checks failed; see build/server-smoke-report.json and the server log.')
+        }
+    }
+}
+// Each module-policy run owns a disposable directory under build; player saves/configs are never used.
+if (providers.gradleProperty('compatSmoke').isPresent()) {
+    sourceSets {
+        compatSmoke {
+            java.srcDir 'tools/compat-integration'
+            java.srcDir 'tools/compatibility-integration'
+            compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+            runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+        }
+    }
+    tasks.named('runServer').configure {
+        dependsOn tasks.named('compatSmokeClasses')
+        classpath(sourceSets.compatSmoke.output)
+        def scenario = providers.gradleProperty('compatCase').getOrElse('default')
+        def matrixDir = layout.buildDirectory.dir('compat-matrix/' + scenario + '/run').get().asFile
+        workingDir(matrixDir)
+        systemProperty 'arda.compatCase', scenario
+        systemProperty 'arda.compatOutput', layout.buildDirectory.file('compat-matrix/' + scenario + '/report.json').get().asFile.absolutePath
+        doFirst { matrixDir.mkdirs(); delete new File(matrixDir.parentFile, 'report.json') }
+        doLast {
+            if (!scenario.startsWith('fatal-')) {
+                def report = new File(matrixDir.parentFile, 'report.json')
+                if (!report.isFile() || !new groovy.json.JsonSlurper().parse(report).success)
+                    throw new GradleException('Module compatibility checks failed: ' + scenario + '; see ' + report)
             }
         }
     }
 }
-
-// Adds Access Transformer files to tasks
-if (propertyBool('use_access_transformer')) {
-    def atFiles = propertyStringList('access_transformer_locations').collect { location ->
-        def fileLocation = file("src/main/resources/${location}")
-        if (!fileLocation.exists()) {
-            throw new GradleException("Access Transformer file [$fileLocation] does not exist!")
-        }
-        return fileLocation
-    }
-
-    // Apply ATs to both Minecraft and Forge sources/runtime patched jar
-    tasks.named('applyJST').configure {
-        accessTransformerFiles.from(atFiles)
+if (providers.gradleProperty('isolatedPortSmoke').isPresent()) {
+    tasks.named('runServer').configure {
+        workingDir(layout.buildDirectory.dir('compat-matrix/regression/run').get().asFile)
+        systemProperty 'arda.smokeProjectRoot', project.projectDir.absolutePath
     }
 }
-
+if (providers.gradleProperty('clientSmoke').isPresent()) {
+    sourceSets {
+        clientSmoke {
+            java.srcDir 'tools/client-integration'
+            java.srcDir 'tools/language-integration'
+            java.srcDir 'tools/sky-integration'
+            java.srcDir 'tools/entity-render-integration'
+            java.srcDir 'tools/atmosphere-integration'
+            java.srcDir 'tools/geo-integration'
+            java.srcDir 'tools/world-client-integration'
+            java.srcDir 'tools/compat-client-integration'
+            java.srcDir 'tools/wall-integration'
+            compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+            runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+        }
+    }
+    tasks.named('runClient').configure {
+        dependsOn tasks.named('clientSmokeClasses')
+        classpath(sourceSets.clientSmoke.output)
+        systemProperty 'arda.clientSmokeOutput', layout.buildDirectory.dir('client-smoke').get().asFile.absolutePath
+        doFirst { delete layout.buildDirectory.file('client-smoke/report.json') }
+        doLast {
+            def report = layout.buildDirectory.file('client-smoke/report.json').get().asFile
+            if (!report.isFile() || !new groovy.json.JsonSlurper().parse(report).errors.empty)
+                throw new GradleException('Client integration checks failed; see build/client-smoke/report.json and the client log.')
+        }
+    }
+}
+if (providers.gradleProperty('compatClientSmoke').isPresent()) {
+    tasks.named('runClient').configure {
+        workingDir(layout.buildDirectory.dir('compat-matrix/disabled/run').get().asFile)
+        systemProperty 'arda.compatClientSmoke', 'true'
+    }
+}
+if (providers.gradleProperty('dimensionSmoke').isPresent()) {
+    sourceSets {
+        dimensionSmoke {
+            java.srcDir 'tools/dimension-integration'
+            compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+            runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+        }
+    }
+    tasks.named('runServer').configure {
+        dependsOn tasks.named('dimensionSmokeClasses')
+        classpath(sourceSets.dimensionSmoke.output)
+        def regressionDir = layout.buildDirectory.dir('dimension-regression/run').get().asFile
+        workingDir(regressionDir)
+        systemProperty 'arda.dimensionSmokeOutput', layout.buildDirectory.file('dimension-population-report.json').get().asFile.absolutePath
+        systemProperty 'arda.terrainSmoke', providers.gradleProperty('terrainSmoke').isPresent()
+        systemProperty 'arda.terrainSmokeOutput', layout.buildDirectory.dir('terrain-smoke').get().asFile.absolutePath
+        if (providers.gradleProperty('dimensionProfile').isPresent()) {
+            extraJvmArgs.add('-XX:StartFlightRecording=name=ardaPopulation,settings=profile,dumponexit=true,filename=' +
+                    layout.buildDirectory.file('dimension-population.jfr').get().asFile.absolutePath)
+        }
+        doFirst {
+            delete layout.buildDirectory.file('dimension-population-report.json')
+            regressionDir.mkdirs()
+            // EULA was explicitly accepted for local development testing by the workspace owner.
+            new File(regressionDir, 'eula.txt').text = 'eula=true\n'
+            boolean structures = providers.gradleProperty('dimensionSmokeStructures').isPresent()
+            new File(regressionDir, 'server.properties').text = """server-ip=127.0.0.1
+server-port=25572
+online-mode=false
+max-players=1
+view-distance=2
+level-type=FLAT
+level-name=population-${structures}-${System.currentTimeMillis()}
+level-seed=6775492440566407480
+generate-structures=${structures}
+max-tick-time=120000
+"""
+        }
+        doLast {
+            def report = layout.buildDirectory.file('dimension-population-report.json').get().asFile
+            if (!report.isFile() || !new groovy.json.JsonSlurper().parse(report).success)
+                throw new GradleException('Dimension population regression failed; see build/dimension-population-report.json and the server log.')
+        }
+    }
+}
+if (providers.gradleProperty('dimensionClientSmoke').isPresent()) {
+    sourceSets {
+        dimensionClientSmoke {
+            java.srcDir 'tools/dimension-client-integration'
+            compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+            runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+        }
+    }
+    tasks.named('runClient').configure {
+        dependsOn tasks.named('dimensionClientSmokeClasses')
+        classpath(sourceSets.dimensionClientSmoke.output)
+        def legacyClientHeight = providers.gradleProperty('legacyHeightMode').getOrElse('false').toBoolean()
+        def clientRegressionDir = layout.buildDirectory.dir(legacyClientHeight ? 'dimension-client/legacy/run' : 'dimension-client/run').get().asFile
+        workingDir(clientRegressionDir)
+        systemProperty 'arda.dimensionClientRunDir', clientRegressionDir.absolutePath
+        systemProperty 'arda.dimensionClientOutput', layout.buildDirectory.file('dimension-client-report.json').get().asFile.absolutePath
+        systemProperty 'arda.dimensionClientRenderDistance', providers.gradleProperty('dimensionClientDistance').getOrElse('4')
+        systemProperty 'arda.dimensionClientWaitForDecoration', providers.gradleProperty('dimensionClientWaitForDecoration').getOrElse('false')
+        doFirst {
+            delete layout.buildDirectory.file('dimension-client-report.json')
+            clientRegressionDir.mkdirs()
+            new File(clientRegressionDir, 'config').mkdirs()
+            new File(clientRegressionDir, 'config/sculks_of_arda.cfg').text = "world {\n    B:legacyHeightMode=${legacyClientHeight}\n}\n"
+        }
+        doLast {
+            def report = layout.buildDirectory.file('dimension-client-report.json').get().asFile
+            if (!report.isFile() || !new groovy.json.JsonSlurper().parse(report).success)
+                throw new GradleException('Client dimension entry regression failed; see build/dimension-client-report.json and the client log.')
+        }
+    }
+}
+if (providers.gradleProperty('entityClientSmoke').isPresent()) {
+    sourceSets {
+        entityClientSmoke {
+            java.srcDir 'tools/entity-client-integration'
+            compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+            runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+        }
+    }
+    tasks.named('runClient').configure {
+        dependsOn tasks.named('entityClientSmokeClasses')
+        classpath(sourceSets.entityClientSmoke.output)
+        def entityRunDir = layout.buildDirectory.dir('entity-client/run').get().asFile
+        workingDir(entityRunDir)
+        systemProperty 'arda.entityClientOutput', layout.buildDirectory.file('entity-client/report.json').get().asFile.absolutePath
+        doFirst {
+            delete layout.buildDirectory.file('entity-client/report.json')
+            entityRunDir.mkdirs()
+        }
+        doLast {
+            def report = layout.buildDirectory.file('entity-client/report.json').get().asFile
+            if (!report.isFile() || !new groovy.json.JsonSlurper().parse(report).success)
+                throw new GradleException('Three-boss client regression failed; see build/entity-client/report.json and the client log.')
+        }
+    }
+}
 processResources {
-
-    inputs.property 'mod_id', propertyString('mod_id')
-    inputs.property 'mod_name', propertyString('mod_name')
-    inputs.property 'mod_version', propertyString('mod_version')
-    inputs.property 'mod_description', propertyString('mod_description')
-    inputs.property 'mod_authors', "${propertyStringList('mod_authors', ',').join(', ')}"
-    inputs.property 'mod_credits', propertyString('mod_credits')
-    inputs.property 'mod_url', propertyString('mod_url')
-    inputs.property 'mod_update_json', propertyString('mod_update_json')
-    inputs.property 'mod_logo_path', propertyString('mod_logo_path')
-    inputs.property 'mixin_refmap', propertyString('mixin_refmap')
-    inputs.property 'mixin_package', propertyString('mixin_package')
-    inputs.property 'mixin_configs', propertyStringList('mixin_configs').join(' ')
-
-    def filterList = ['mcmod.info', 'pack.mcmeta']
-    filterList.addAll(propertyStringList('mixin_configs'))
-
-    filesMatching(filterList) { fcd ->
-        fcd.expand(
-                'mod_id': propertyString('mod_id'),
-                'mod_name': propertyString('mod_name'),
-                'mod_version': propertyString('mod_version'),
-                'mod_description': propertyString('mod_description'),
-                'mod_authors': "${propertyStringList('mod_authors', ',').join(', ')}",
-                'mod_credits': propertyString('mod_credits'),
-                'mod_url': propertyString('mod_url'),
-                'mod_update_json': propertyString('mod_update_json'),
-                'mod_logo_path': propertyString('mod_logo_path'),
-                'mixin_refmap': propertyString('mixin_refmap'),
-                'mixin_package': propertyString('mixin_package')
-        )
-    }
-    
-    if (propertyBool('use_access_transformer')) {
-        rename '(.+_at.cfg)', 'META-INF/$1'
-    }
-
+    inputs.property 'version', project.version
+    filesMatching('mcmod.info') { expand version: project.version }
 }
-
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 jar {
-    manifest {
-        def attribute_map = [:]
-        if (propertyBool('is_coremod')) {
-            attribute_map['FMLCorePlugin'] = propertyString('coremod_plugin_class_name')
-            if (propertyBool('coremod_includes_mod')) {
-                attribute_map['FMLCorePluginContainsFMLMod'] = true
-                def currentTasks = gradle.startParameter.taskNames
-                if (currentTasks[0] == 'build' || currentTasks[0] == 'prepareObfModsFolder' || currentTasks[0] == 'runObfClient') {
-                    attribute_map['ForceLoadAsMod'] = true
-                }
-            }
-        }
-        if (propertyBool('use_access_transformer')) {
-            attribute_map['FMLAT'] = propertyString('access_transformer_locations')
-        }
-        def mixinConfigs = propertyStringList('mixin_configs')
-        if (!mixinConfigs.isEmpty()) {
-            attribute_map['MixinConfigs'] = mixinConfigs.join(',')
-        }
-        def mixinConnectorClass = propertyString('mixin_connector_class')
-        if (!mixinConnectorClass.isEmpty()) {
-            attribute_map['MixinConnector'] = mixinConnectorClass
-        }
-        attributes(attribute_map)
-    }
+    manifest { attributes 'Implementation-Title': mod_name, 'Implementation-Version': project.version,
+            'FMLCorePlugin': 'sculk.of.ixra.compatheight.SculkHeightLoadingPlugin',
+            'FMLCorePluginContainsFMLMod': 'true', 'ForceLoadAsMod': 'true' }
+    from('LICENSE') { into 'META-INF' }
+    from('licenses') { into 'META-INF/licenses' }
 }
-
-idea {
-    module {
-        inheritOutputDirs = true
-    }
-    project {
-        settings {
-            runConfigurations {
-                "0. Setup Decomp Workspace"(Gradle) {
-                    taskNames = ["setupDecompWorkspace"]
-                }
-                "1. Run Client"(Gradle) {
-                    taskNames = ["runClient"]
-                }
-                "2. Run Server"(Gradle) {
-                    taskNames = ["runServer"]
-                }
-                "3. Run Obfuscated Client"(Gradle) {
-                    taskNames = ["runObfClient"]
-                }
-                "4. Run Obfuscated Server"(Gradle) {
-                    taskNames = ["runObfServer"]
-                }
-            }
-            compiler.javac {
-                afterEvaluate {
-                    javacAdditionalOptions = "-encoding utf8"
-                    moduleJavacAdditionalOptions = [
-                            (project.name + ".main"): tasks.compileJava.options.compilerArgs.collect { '"' + it + '"' }.join(' ')
-                    ]
-                }
-            }
-        }
-    }
-}
-
-compileTestJava {
-    sourceCompatibility = targetCompatibility = 8
-}
-
-test {
-    useJUnitPlatform()
-    javaLauncher.set(javaToolchains.launcherFor {
-        languageVersion = JavaLanguageVersion.of(8)
-    })
-    if (propertyBool('show_testing_output')) {
-        testLogging {
-            showStandardStreams = true
-        }
-    }
-}
-
-String parserChangelog() {
-    if (!file('CHANGELOG.md').exists()) {
-        throw new GradleException('publish_with_changelog is true, but CHANGELOG.md does not exist in the workspace!')
-    }
-    String parsedChangelog = changelog.renderItem(
-            changelog.get(propertyString('mod_version')).withHeader(false).withEmptySections(false),
-            Changelog.OutputType.MARKDOWN)
-    if (parsedChangelog.isEmpty()) {
-        throw new GradleException('publish_with_changelog is true, but the changelog for the latest version is empty!')
-    }
-    return parsedChangelog
-}
-
-tasks.register('generateMixinJson') {
-    group 'cleanroom helpers'
-    def missingConfig = propertyStringList('mixin_configs').findAll(config -> !file("src/main/resources/${config}").exists())
-    onlyIf {
-        if (propertyBool('use_mixins') && propertyBool('generate_mixins_json')) {
-            return !missingConfig.empty
-        }
-        return false
-    }
-    doLast {
-        for (String mixinConfig : missingConfig) {
-            def file = file("src/main/resources/${mixinConfig}")
-            file << """{\n\t"package": "",\n\t"required": true,\n\t"refmap": "${propertyString('mixin_refmap')}",\n\t"target": "@env(DEFAULT)",\n\t"minVersion": "0.8.5",\n\t"compatibilityLevel": "JAVA_8",\n\t"mixins": [],\n\t"server": [],\n\t"client": []\n}"""
-        }
-    }
-}
-
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8'
-    if (propertyBool('use_modern_java_syntax')) {
-        if (it.name in ['compileMcLauncherJava', 'compilePatchedMcJava']) {
-            return
-        }
-        sourceCompatibility = 17
-        options.release.set(8)
-        javaCompiler.set(javaToolchains.compilerFor {
-            languageVersion.set(JavaLanguageVersion.of(16))
-            vendor.set(JvmVendorSpec.AZUL)
-        })
-    }
-}
-
-tasks.register('cleanroomAfterSync') {
-    group 'cleanroom helpers'
-    dependsOn 'injectTags', 'generateMixinJson'
-}
-
-if (propertyBool('use_modern_java_syntax')) {
-    tasks.withType(Javadoc).configureEach {
-        sourceCompatibility = 17
-    }
-}
-
-tasks.named('injectTags', InjectTagsTask).configure {
-    onlyIf {
-        return propertyBool('use_tags') && !it.getTags().get().isEmpty()
-    }
-    it.outputClassName.set(propertyString('tag_class_name'))
-}
-
-tasks.named('prepareObfModsFolder').configure {
-    finalizedBy 'prioritizeCoremods'
-}
-
-tasks.register('prioritizeCoremods') {
-    dependsOn 'prepareObfModsFolder'
-    doLast {
-        fileTree('run/obfuscated').forEach {
-            if (it.isFile() && it.name =~ '(mixinbooter|configanytime)(-)([0-9])+\\.+([0-9])+(.jar)') {
-                it.renameTo(new File(it.parentFile, "!${it.name}"))
-            }
-        }
-    }
-}
-
-idea.project.settings {
-    taskTriggers {
-        afterSync 'cleanroomAfterSync'
-    }
-}
-
-if (propertyBool('publish_to_curseforge')) {
-    assertProperty 'curseforge_project_id'
-    apply plugin: 'net.darkhax.curseforgegradle'
-    tasks.register('curseforge', TaskPublishCurseForge) {
-        group 'publishing'
-        description "Uploads CurseForge project ${propertyString('curseforge_project_id')}"
-    }
-}
-
-apply from: 'gradle/scripts/publishing.gradle'
-apply from: 'gradle/scripts/extra.gradle'

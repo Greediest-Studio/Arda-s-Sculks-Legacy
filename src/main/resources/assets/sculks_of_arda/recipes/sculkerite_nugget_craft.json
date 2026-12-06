@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "sculks_of_arda:sculk_ingot"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "item": "sculks_of_arda:sculkerite_nugget"
+  }
+}

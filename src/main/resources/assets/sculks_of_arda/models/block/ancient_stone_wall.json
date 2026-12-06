@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/wall_side",
+  "textures": {
+    "wall": "sculks_of_arda:block/ancient_cooblestone3",
+    "particle": "sculks_of_arda:block/ancient_cooblestone3"
+  }
+}

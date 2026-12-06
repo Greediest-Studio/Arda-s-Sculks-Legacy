@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:vine"
+    },
+    {
+      "item": "sculks_of_arda:deep_granulite_stone_bricks"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "sculks_of_arda:mossy_deep_granulite_stone_bricks"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aa",
+    "ab",
+    " b"
+  ],
+  "key": {
+    "a": {
+      "item": "sculks_of_arda:black_birch_planks"
+    },
+    "b": {
+      "item": "sculks_of_arda:black_birch_stick"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "sculks_of_arda:blackbirchplanksaxe"
+  }
+}

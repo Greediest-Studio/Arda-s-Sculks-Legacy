@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "sculks_of_arda:block/radioactive_warden_spawner",
+    "particle": "sculks_of_arda:block/radioactive_warden_spawner"
+  }
+}

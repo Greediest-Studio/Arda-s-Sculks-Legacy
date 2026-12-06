@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aa",
+    "aa",
+    "aa"
+  ],
+  "key": {
+    "a": {
+      "item": "sculks_of_arda:sculked_crystal_block"
+    }
+  },
+  "result": {
+    "count": 3,
+    "item": "sculks_of_arda:sculk_crystal_door"
+  }
+}

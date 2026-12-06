@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aaa",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "sculks_of_arda:sacred_obsidian_stone"
+    }
+  },
+  "result": {
+    "count": 6,
+    "item": "sculks_of_arda:sacred_obsidian_stone_wall"
+  }
+}

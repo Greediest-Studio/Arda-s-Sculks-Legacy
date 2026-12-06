@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/door_top",
+  "textures": {
+    "particle": "sculks_of_arda:block/wisterya_door",
+    "bottom": "sculks_of_arda:block/wisterya_door",
+    "top": "sculks_of_arda:block/wisterta_door_up"
+  }
+}

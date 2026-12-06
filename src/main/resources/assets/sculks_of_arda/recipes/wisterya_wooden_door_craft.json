@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aa",
+    "aa",
+    "aa"
+  ],
+  "key": {
+    "a": {
+      "item": "sculks_of_arda:wisterya_planks"
+    }
+  },
+  "result": {
+    "count": 3,
+    "item": "sculks_of_arda:wisterya_wooden_door"
+  }
+}

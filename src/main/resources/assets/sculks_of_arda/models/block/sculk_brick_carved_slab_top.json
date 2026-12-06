@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/upper_slab",
+  "textures": {
+    "particle": "sculks_of_arda:block/chiseled_sculk3",
+    "bottom": "sculks_of_arda:block/chiseled_sculk3",
+    "top": "sculks_of_arda:block/chiseled_sculk_bricks2",
+    "side": "sculks_of_arda:block/chiseled_sculk_bricks2"
+  }
+}

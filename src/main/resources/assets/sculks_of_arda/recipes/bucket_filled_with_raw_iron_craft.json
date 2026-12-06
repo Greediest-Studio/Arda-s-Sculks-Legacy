@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "aba",
+    "bcb"
+  ],
+  "key": {
+    "a": {
+      "item": "farmers_future_delight:raw_iron",
+      "type": "sculks_of_arda:compatible_item"
+    },
+    "b": {
+      "item": "farmers_future_delight:raw_iron_block",
+      "type": "sculks_of_arda:compatible_item"
+    },
+    "c": {
+      "item": "minecraft:bucket"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "sculks_of_arda:bucket_filled_with_raw_iron"
+  },
+  "conditions": [
+    {
+      "type": "sculks_of_arda:compatible_recipe",
+      "recipe": "sculks_of_arda:bucket_filled_with_raw_iron_craft",
+      "ingredients": [
+        {
+          "item": "farmers_future_delight:raw_iron",
+          "type": "sculks_of_arda:compatible_item"
+        },
+        {
+          "item": "farmers_future_delight:raw_iron_block",
+          "type": "sculks_of_arda:compatible_item"
+        }
+      ]
+    }
+  ]
+}

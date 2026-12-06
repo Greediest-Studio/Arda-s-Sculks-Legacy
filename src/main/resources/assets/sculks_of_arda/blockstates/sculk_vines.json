@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=upper": {
+      "model": "sculks_of_arda:sculk_vines"
+    },
+    "half=lower": {
+      "model": "sculks_of_arda:sculk_vines_bottom"
+    }
+  }
+}
