@@ -73,7 +73,7 @@ public final class LegacyStructureItems {
 
     /** Structure templates store durations; FFD's tile stores an absolute time. */
     public static boolean restoreSensorPhase(TileEntity tile) {
-        if (tile == null || tile.getWorld() == null
+        if (tile == null || tile.getWorld() == null || tile.getWorld().isRemote
                 || !tile.getClass().getName().equals("xy177.farmersfuturedelight.common.tile.TileEntitySculkSensor")
                 || !tile.getTileData().hasKey(SENSOR_PHASE_TICKS, 3)) return false;
         int remaining = tile.getTileData().getInteger(SENSOR_PHASE_TICKS);
@@ -86,19 +86,6 @@ public final class LegacyStructureItems {
         return true;
     }
 
-    @SubscribeEvent(priority = net.minecraftforge.fml.common.eventhandler.EventPriority.HIGHEST)
-    public static void sensorPhases(TickEvent.WorldTickEvent event) {
-        if (event.world.isRemote || event.phase != TickEvent.Phase.START) return;
-        for (TileEntity tile : LoadedTileEntities.snapshot(event.world))
-            if (LoadedTileEntities.isAttached(event.world, tile)) restoreSensorPhase(tile);
-    }
-
-    @SubscribeEvent public static void generatedItems(TickEvent.WorldTickEvent event) {
-        if (event.world.isRemote || event.phase != TickEvent.Phase.END || event.world.getTotalWorldTime() % 20 != 0) return;
-        for (TileEntity tile : LoadedTileEntities.snapshot(event.world))
-            if (LoadedTileEntities.isAttached(event.world, tile)) migrateTile(tile);
-    }
-
     private static void migrateTile(TileEntity tile) {
         if (tile == null) return;
         if (tile instanceof IInventory) {
@@ -108,7 +95,9 @@ public final class LegacyStructureItems {
             if (!(handler instanceof IItemHandlerModifiable)) return;
             boolean changed = false;
             for (int slot = 0; slot < handler.getSlots(); slot++) {
-                ItemStack stack = handler.getStackInSlot(slot).copy();
+                ItemStack original = handler.getStackInSlot(slot);
+                if (original.isEmpty() || !original.hasTagCompound() || !original.getTagCompound().hasKey(ORIGINAL,10)) continue;
+                ItemStack stack = original.copy();
                 if (migrate(stack)) { ((IItemHandlerModifiable) handler).setStackInSlot(slot, stack); changed = true; }
             }
             if (changed) tile.markDirty();

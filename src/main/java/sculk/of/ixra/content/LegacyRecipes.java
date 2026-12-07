@@ -9,14 +9,11 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.Ingredient;
 import net.minecraft.nbt.JsonToNBT;
 import net.minecraft.nbt.NBTException;
-import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntityFurnace;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.common.crafting.CraftingHelper;
 import net.minecraftforge.common.crafting.JsonContext;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import net.minecraftforge.fml.common.gameevent.TickEvent;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import net.minecraftforge.fml.common.registry.GameRegistry;
 import net.minecraftforge.oredict.OreDictionary;
@@ -185,17 +182,19 @@ public final class LegacyRecipes {
         return fallback;
     }
 
-    @SubscribeEvent
-    public static void furnaceTimes(TickEvent.WorldTickEvent event) {
-        if (event.phase != TickEvent.Phase.START || event.world.isRemote || FURNACE_TIMES.isEmpty()) return;
-        for (TileEntity tile : LoadedTileEntities.snapshot(event.world)) {
-            if (!LoadedTileEntities.isAttached(event.world, tile)) continue;
-            // Other mods' furnace subclasses retain control of their own speed.
-            if (tile.getClass() != TileEntityFurnace.class) continue;
-            TileEntityFurnace furnace = (TileEntityFurnace) tile;
-            int duration = cookingTime(furnace.getStackInSlot(0), 200);
-            if (furnace.getField(3) != duration) furnace.setField(3, duration);
-        }
+    public static void updateFurnaceTime(TileEntityFurnace furnace) {
+        if (furnace.getClass()!=TileEntityFurnace.class || furnace.getWorld()==null
+                || furnace.getWorld().isRemote || FURNACE_TIMES.isEmpty()) return;
+        ItemStack input=furnace.getStackInSlot(0);
+        if(input.isEmpty()) return;
+        // Only override recipes owned by AS. Other furnace mods keep their speed.
+        int duration=cookingTime(input,-1);
+        if(duration>0 && furnace.getField(3)!=duration) furnace.setField(3,duration);
+    }
+
+    /** Vanilla recalculates after input changes and each completed batch. */
+    public static int furnaceCookingTime(int vanilla,TileEntityFurnace furnace,ItemStack input) {
+        return furnace.getClass()==TileEntityFurnace.class ? cookingTime(input,vanilla) : vanilla;
     }
 
     private static final class FurnaceTime {

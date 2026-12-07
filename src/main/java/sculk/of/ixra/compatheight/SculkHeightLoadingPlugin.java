@@ -7,7 +7,7 @@ import net.minecraftforge.fml.relauncher.IFMLLoadingPlugin;
 @IFMLLoadingPlugin.SortingIndex(1002)
 @IFMLLoadingPlugin.TransformerExclusions("sculk.of.ixra.compatheight.")
 public final class SculkHeightLoadingPlugin implements IFMLLoadingPlugin {
-    public String[] getASMTransformerClass() { return new String[]{"sculk.of.ixra.compatheight.SculkTemplateTransformer", "sculk.of.ixra.compatheight.SculkWorldLaunchTransformer"}; }
+    public String[] getASMTransformerClass() { return new String[]{"sculk.of.ixra.compatheight.SculkTemplateTransformer", "sculk.of.ixra.compatheight.SculkWorldLaunchTransformer", "sculk.of.ixra.compatheight.SculkTileWorkTransformer"}; }
     public String getModContainerClass() { return null; }
     public String getSetupClass() { return null; }
     public void injectData(Map<String,Object> data) { }

@@ -1,0 +1,57 @@
+// Explicit, isolated regression fixture; never included in the release mod.
+if (providers.gradleProperty('tilePerformanceSmoke').isPresent()) {
+    sourceSets {
+        tilePerformanceSmoke {
+            java.srcDir 'src/testPerformance/java'
+            compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        }
+    }
+    tasks.register('tilePerformanceSmokeJar', Jar) {
+        dependsOn tasks.named('tilePerformanceSmokeClasses')
+        from sourceSets.tilePerformanceSmoke.output
+        archiveFileName = 'sculk-performance-smoke-dev.jar'
+        destinationDirectory = layout.buildDirectory.dir('integration/performance')
+    }
+    def reobfType = tasks.named('reobfJar').get().getClass().getSuperclass()
+    tasks.register('reobfTilePerformanceSmokeJar', reobfType) {
+        setInputJarFromTask(tasks.named('tilePerformanceSmokeJar'))
+        def releaseReobf = tasks.named('reobfJar').get()
+        mcVersion.set(releaseReobf.mcVersion)
+        srg.set(releaseReobf.srg)
+        fieldCsv.set(releaseReobf.fieldCsv)
+        methodCsv.set(releaseReobf.methodCsv)
+        exceptorCfg.set(releaseReobf.exceptorCfg)
+        recompMcJar.set(releaseReobf.recompMcJar)
+        referenceClasspath.from(releaseReobf.referenceClasspath, sourceSets.main.output)
+        archiveFileName = 'sculk-performance-smoke.jar'
+        destinationDirectory = layout.buildDirectory.dir('integration/performance')
+    }
+    tasks.named('runServer').configure {
+        dependsOn tasks.named('tilePerformanceSmokeJar')
+        classpath(tasks.named('tilePerformanceSmokeJar').flatMap { it.archiveFile })
+        def testRoot = layout.buildDirectory.dir('integration/performance').get().asFile
+        workingDir(new File(testRoot, 'run'))
+        systemProperty 'arda.performanceReport', new File(testRoot, 'report.json').absolutePath
+        doFirst {
+            def run = new File(testRoot, 'run')
+            run.mkdirs()
+            new File(run, 'eula.txt').text = 'eula=true\n'
+            new File(run, 'server.properties').text = '''server-ip=127.0.0.1
+server-port=25589
+online-mode=false
+view-distance=2
+level-type=FLAT
+level-name=performance-fixture
+generate-structures=false
+generator-settings=3;minecraft:bedrock;1;
+max-tick-time=120000
+'''
+            delete new File(testRoot, 'report.json')
+        }
+        doLast {
+            def report = new File(testRoot, 'report.json')
+            if (!report.isFile() || !new groovy.json.JsonSlurper().parse(report).success)
+                throw new GradleException('Performance regression failed: ' + report)
+        }
+    }
+}
