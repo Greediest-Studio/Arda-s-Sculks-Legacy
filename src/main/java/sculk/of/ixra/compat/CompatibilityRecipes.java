@@ -22,6 +22,7 @@ import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.registries.IForgeRegistryModifiable;
 import sculk.of.ixra.content.LegacyContent;
+import sculk.of.ixra.content.MoltenBuckets;
 
 /** Forge evaluates these factories after item registration and before postInit. */
 @Mod.EventBusSubscriber(modid = "sculks_of_arda")
@@ -106,6 +107,7 @@ public final class CompatibilityRecipes {
         @Override public BooleanSupplier parse(JsonContext context, JsonObject json) {
             JsonArray requirements = JsonUtils.getJsonArray(json, "ingredients");
             return () -> {
+                if (json.has("resultItem") && MoltenBuckets.disablesRawBucket(JsonUtils.getString(json, "resultItem"))) return false;
                 for (JsonElement requirement : requirements) if (!available(requirement)) return false;
                 return true;
             };

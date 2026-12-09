@@ -25,6 +25,7 @@
     {
       "type": "sculks_of_arda:compatible_recipe",
       "recipe": "sculks_of_arda:bucket_filled_with_sculk_craft",
+      "resultItem": "sculks_of_arda:bucket_filled_with_sculk",
       "ingredients": [
         {
           "item": "farmers_future_delight:echo_shard",

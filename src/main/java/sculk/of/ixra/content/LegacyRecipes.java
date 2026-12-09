@@ -108,6 +108,7 @@ public final class LegacyRecipes {
             JsonObject object = definition.getAsJsonObject();
             if (object.has("item")) {
                 String name = object.get("item").getAsString();
+                if (MoltenBuckets.disablesRawBucket(name)) return false;
                 if (name.startsWith("farmers_future_delight:") && FfdCompatibility.resolveItem(name).isEmpty()) return false;
                 if (name.contains("netherite") && FfdCompatibility.isDisabled("netheriteMode")) return false;
             }

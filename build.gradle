@@ -259,6 +259,13 @@ if (providers.gradleProperty('dimensionSmoke').isPresent()) {
             regressionDir.mkdirs()
             // EULA was explicitly accepted for local development testing by the workspace owner.
             new File(regressionDir, 'eula.txt').text = 'eula=true\n'
+            def moltenCompat = System.getenv('ARDA_TEST_MOLTEN_COMPAT') ?: ''
+            new File(regressionDir, 'config').mkdirs()
+            new File(regressionDir, 'config/sculks_of_arda.cfg').text = """molten_compatibility {
+    B:useForgeMoltenIronBucket=${moltenCompat.contains('iron')}
+    B:useForgeSculkBucket=${moltenCompat.contains('sculk')}
+}
+"""
             boolean structures = providers.gradleProperty('dimensionSmokeStructures').isPresent()
             new File(regressionDir, 'server.properties').text = """server-ip=127.0.0.1
 server-port=25572

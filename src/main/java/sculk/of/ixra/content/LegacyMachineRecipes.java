@@ -132,7 +132,13 @@ public final class LegacyMachineRecipes {
             for (int index = 0; index < alternatives.size(); index++) {
                 ItemStack expected = alternatives.get(index);
                 if (actual.getItem() == expected.getItem()
-                        && (expected.getMetadata() == OreDictionary.WILDCARD_VALUE || actual.getMetadata() == expected.getMetadata())) return index;
+                        && (expected.getMetadata() == OreDictionary.WILDCARD_VALUE || actual.getMetadata() == expected.getMetadata())) {
+                    if (role == Role.LIQUID && expected.getItem() instanceof net.minecraftforge.fluids.UniversalBucket) {
+                        net.minecraftforge.fluids.FluidStack fluid = net.minecraftforge.fluids.FluidUtil.getFluidContained(expected);
+                        if (fluid == null || !fluid.isFluidStackIdentical(net.minecraftforge.fluids.FluidUtil.getFluidContained(actual))) continue;
+                    }
+                    return index;
+                }
             }
             return -1;
         }

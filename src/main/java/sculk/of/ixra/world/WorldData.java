@@ -225,10 +225,13 @@ final class WorldData {
             return Math.max(SculkHeight.SOURCE_MIN_Y + 1,
                     Math.min(SculkHeight.SOURCE_MAX_Y_EXCLUSIVE - 2, source)) + translation;
         }
-        int bottom = minY(world), top = maxY(world), offset = isDeepCaves(world) ? deepCavesOffset : 0;
-        int requested = anchor.has("absolute") ? anchor.get("absolute").getAsInt() + offset
+        int bottom = minY(world), top = maxY(world);
+        int requested = anchor.has("absolute") ? absoluteY(anchor.get("absolute").getAsInt(), world)
                 : anchor.has("above_bottom") ? bottom + anchor.get("above_bottom").getAsInt() : top - 1 - integer(anchor, "below_top", 0);
         return Math.max(bottom + 1, Math.min(top - 2, requested));
+    }
+    static int absoluteY(int sourceY, World world) {
+        return sourceY + (isDeepCaves(world) ? deepCavesOffset : SculkHeight.offset(world));
     }
     static int minY(World world) {
         try {

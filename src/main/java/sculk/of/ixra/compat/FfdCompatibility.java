@@ -81,6 +81,8 @@ public final class FfdCompatibility {
         ResourceLocation id = new ResourceLocation(name);
         boolean modern = "minecraft".equals(id.getNamespace()) || FFD.equals(id.getNamespace());
         if (!modern) {
+            if (sculk.of.ixra.content.MoltenBuckets.disablesItem(name))
+                return sculk.of.ixra.content.MoltenBuckets.replacement(name);
             Item item = ForgeRegistries.ITEMS.getValue(id);
             return item == null || item == Items.AIR ? ItemStack.EMPTY : new ItemStack(item);
         }

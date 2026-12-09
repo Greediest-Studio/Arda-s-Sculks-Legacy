@@ -50,6 +50,7 @@ public final class LegacyWorld {
         LegacyEnvironment.registerTiles();
         Configuration settings = new Configuration(config);
         settings.load();
+        sculk.of.ixra.content.MoltenBuckets.configure(settings);
         // required-after:sculk_core guarantees its preInit has already imported
         // legacy values and saved sculk_core.cfg before we remove these aliases.
         if (settings.hasKey("world", "legacyHeightMode")) settings.getCategory("world").remove("legacyHeightMode");
@@ -73,6 +74,7 @@ public final class LegacyWorld {
                         + "A nonzero override must already be registered with FFD's Deep Caves provider; AS never registers or renumbers it.");
         explicitDeepCavesId = deepCavesId != 0;
         FFD_DEEP_CAVES_DIMENSION_ID = explicitDeepCavesId ? deepCavesId : FFDConfig.deepCavesDimensionId;
+        OreGenerationSettings.load(settings);
         if (settings.hasChanged()) settings.save();
         MapGenStructureIO.registerStructure(SculkStructures.Start.class, "ArdasSculksStart");
         SculkNativeStructures.register();

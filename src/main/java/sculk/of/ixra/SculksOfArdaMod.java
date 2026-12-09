@@ -19,6 +19,7 @@ import java.io.File;
         // The published 3.0.31 jar still reports 3.0.30 in its @Mod annotation.
         dependencies = "required-after:forge@[14.23.5.2859,);required-after:sculk_core@[1.0.0,2.0.0);required-after:farmers_future_delight@[1.6.1,);required-after:geckolib3@[3.0.30,4.0.0);after:jei")
 public final class SculksOfArdaMod {
+    static { net.minecraftforge.fluids.FluidRegistry.enableUniversalBucket(); }
     public static final String MODID = "sculks_of_arda";
     public static final String VERSION = BuildInfo.VERSION;
     @Mod.Instance(MODID) public static SculksOfArdaMod INSTANCE;

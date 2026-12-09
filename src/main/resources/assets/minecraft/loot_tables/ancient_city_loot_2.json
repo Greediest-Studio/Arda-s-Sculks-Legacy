@@ -148,9 +148,14 @@
         },
         {
           "type": "item",
-          "name": "sculks_of_arda:bucket_filled_with_raw_iron",
+          "name": "minecraft:bucket",
+          "entryName": "sculks_of_arda:bucket_filled_with_raw_iron",
           "weight": 6,
           "functions": [
+            {
+              "function": "sculks_of_arda:effective_item",
+              "item": "sculks_of_arda:bucket_filled_with_raw_iron"
+            },
             {
               "function": "set_count",
               "count": {
@@ -162,9 +167,14 @@
         },
         {
           "type": "item",
-          "name": "sculks_of_arda:bucket_filled_with_sculk",
+          "name": "minecraft:bucket",
+          "entryName": "sculks_of_arda:bucket_filled_with_sculk",
           "weight": 4,
           "functions": [
+            {
+              "function": "sculks_of_arda:effective_item",
+              "item": "sculks_of_arda:bucket_filled_with_sculk"
+            },
             {
               "function": "set_count",
               "count": {
@@ -190,9 +200,14 @@
         },
         {
           "type": "item",
-          "name": "sculks_of_arda:molten_sculk_bucket",
+          "name": "minecraft:bucket",
+          "entryName": "sculks_of_arda:molten_sculk_bucket",
           "weight": 3,
           "functions": [
+            {
+              "function": "sculks_of_arda:effective_item",
+              "item": "sculks_of_arda:molten_sculk_bucket"
+            },
             {
               "function": "set_count",
               "count": {

@@ -20,6 +20,17 @@ public final class SculkTileWorkTransformer implements IClassTransformer {
             String mapped=FMLDeobfuscatingRemapper.INSTANCE.mapMethodName(node.name,method.name,method.desc);
             String desc=FMLDeobfuscatingRemapper.INSTANCE.mapMethodDesc(method.desc);
             if(stack && method.name.equals("<init>") && desc.equals("(Lnet/minecraft/nbt/NBTTagCompound;)V")) {
+                Type nbt=Type.getArgumentTypes(method.desc)[0];
+                InsnList migration=new InsnList();
+                migration.add(new VarInsnNode(Opcodes.ALOAD,1));
+                migration.add(new MethodInsnNode(Opcodes.INVOKESTATIC,"sculk/of/ixra/content/MoltenBuckets","migrate",
+                        "("+nbt.getDescriptor()+")"+nbt.getDescriptor(),false));
+                migration.add(new VarInsnNode(Opcodes.ASTORE,1));
+                migration.add(new VarInsnNode(Opcodes.ALOAD,1));
+                migration.add(new MethodInsnNode(Opcodes.INVOKESTATIC,"sculk/of/ixra/entity/LegacyEntities","migrateEgg",
+                        "("+nbt.getDescriptor()+")"+nbt.getDescriptor(),false));
+                migration.add(new VarInsnNode(Opcodes.ASTORE,1));
+                method.instructions.insert(migration);
                 for(AbstractInsnNode insn:method.instructions.toArray()) if(insn.getOpcode()==Opcodes.RETURN) {
                     InsnList hook=new InsnList();hook.add(new VarInsnNode(Opcodes.ALOAD,0));
                     hook.add(new MethodInsnNode(Opcodes.INVOKESTATIC,ITEMS,"migrate","(L"+node.name+";)Z",false));

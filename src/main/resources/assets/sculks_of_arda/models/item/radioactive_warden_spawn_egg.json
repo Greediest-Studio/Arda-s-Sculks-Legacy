@@ -1,6 +1,0 @@
-{
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "sculks_of_arda:item/radioactive_warden_spawn_egg"
-  }
-}

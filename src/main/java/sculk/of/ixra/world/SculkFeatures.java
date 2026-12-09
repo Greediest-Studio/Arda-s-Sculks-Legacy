@@ -86,7 +86,9 @@ final class SculkFeatures {
     private static void placed(World world, Random random, int chunkX, int chunkZ, String id, int surfaceCells) {
         JsonObject definition = WorldData.group("placed_feature").getAsJsonObject(id);
         if (definition == null) throw new IllegalArgumentException("Missing placed feature " + id);
-        if (!enabledFeature(definition.get("feature").getAsString())) return;
+        String configured = definition.get("feature").getAsString();
+        OreGenerationSettings oreSettings = OreGenerationSettings.get(id);
+        if (!enabledFeature(configured) || oreSettings != null && (!oreSettings.enabled || oreSettings.veinsPerChunk == 0)) return;
         JsonArray placements = definition.getAsJsonArray("placement");
         int attempts = 1;
         JsonObject height = null;
@@ -103,13 +105,24 @@ final class SculkFeatures {
             if (type.endsWith(":surface_water_depth_filter")) waterDepth = WorldData.integer(placement, "max_water_depth", 0);
             if (type.endsWith(":block_predicate_filter")) filter = placement.get("predicate");
         }
-        String configured = definition.get("feature").getAsString();
         JsonObject feature = WorldData.group("configured_feature").getAsJsonObject(configured);
+        int minOreY = Integer.MIN_VALUE, maxOreY = Integer.MAX_VALUE;
+        Function<IBlockState, IBlockState> replacements = null;
+        if (oreSettings != null) {
+            attempts = oreSettings.veinsPerChunk;
+            minOreY = Math.max(WorldData.minY(world) + 1, oreSettings.worldMin(world));
+            maxOreY = Math.min(WorldData.maxY(world) - 2, oreSettings.worldMax(world));
+            if (minOreY > maxOreY) return;
+            replacements = oreReplacements(feature.getAsJsonObject("config"));
+            if (replacements == NO_ORE_REPLACEMENT) return;
+        }
         for (int attempt = 0; attempt < attempts; attempt++) {
             int dx = random.nextInt(16), dz = random.nextInt(16);
             int x = chunkX * 16 + dx + 8, z = chunkZ * 16 + dz + 8;
             int y = SculkHeight.offset(world);
-            if (height != null) {
+            if (oreSettings != null) {
+                y = minOreY + random.nextInt(maxOreY - minOreY + 1);
+            } else if (height != null) {
                 int min = WorldData.height(height.getAsJsonObject("min_inclusive"), world);
                 int max = WorldData.height(height.getAsJsonObject("max_inclusive"), world);
                 y = min + random.nextInt(Math.max(1, max - min + 1));
@@ -124,8 +137,10 @@ final class SculkFeatures {
                                 ? y : SculkPopulation.height(world, x, z, "OCEAN_FLOOR_WG"));
                 if (depth > waterDepth) continue;
             }
-            if (filter == null || predicate(world, position, filter.getAsJsonObject()))
-                configured(world, random, position, feature, waterDepth == Integer.MAX_VALUE ? 0 : Math.max(0, waterDepth));
+            if (filter != null && !predicate(world, position, filter.getAsJsonObject())) continue;
+            if (oreSettings != null)
+                ore(world, random, position, oreSettings.veinSize, replacements, minOreY, maxOreY, oreSettings.veinSize);
+            else configured(world, random, position, feature, waterDepth == Integer.MAX_VALUE ? 0 : Math.max(0, waterDepth));
         }
     }
     private static boolean enabledFeature(String id) {
@@ -239,7 +254,18 @@ final class SculkFeatures {
     }
 
     private static void ore(World world, Random random, BlockPos center, int size, Function<IBlockState, IBlockState> replacements) {
+        ore(world, random, center, size, replacements, Integer.MIN_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE);
+    }
+
+    private static void ore(World world, Random random, BlockPos center, int size, Function<IBlockState, IBlockState> replacements,
+                            int minY, int maxY, int blocksRemaining) {
         SculkPopulation.Access access = SculkPopulation.access(world);
+        if (size == 1 && blocksRemaining == 1) {
+            IBlockState old = access.state(center);
+            IBlockState replacement = replacements.apply(old);
+            if (replacement != null && replacement != old && ownsPosition(world, center)) access.set(center, replacement);
+            return;
+        }
         // Ellipsoids overlap heavily. Each coordinate has the same pure target
         // test throughout one vein, and generating geometry consumes no per-
         // voxel randomness, so process each coordinate only on its first visit.
@@ -253,6 +279,8 @@ final class SculkFeatures {
         float angle = random.nextFloat() * (float) Math.PI;
         double dx = MathHelper.sin(angle) * size / 8D, dz = MathHelper.cos(angle) * size / 8D;
         double startY = center.getY() + random.nextInt(3) - 2, endY = center.getY() + random.nextInt(3) - 2;
+        if (startY < minY) startY = minY + .5D;
+        if (endY < minY) endY = minY + .5D;
         double[] spheres = new double[size * 4];
         double[] ySquares = new double[width], zSquares = new double[width];
         for (int step = 0; step < size; step++) {
@@ -302,7 +330,7 @@ final class SculkFeatures {
                 if (nxSquared >= 1D) continue;
                 for (int py = fromY; py <= toY; py++) {
                     double nxySquared = nxSquared + ySquares[py - fromY];
-                    if (nxySquared >= 1D || !access.validHeight(py)) continue;
+                    if (nxySquared >= 1D || py < minY || py > maxY || !access.validHeight(py)) continue;
                     for (int pz = fromZ; pz <= toZ; pz++) {
                         if (nxySquared + zSquares[pz - fromZ] >= 1D) continue;
                         int index = ((py - minimumY) * width + px - minimumX) * width + pz - minimumZ;
@@ -314,6 +342,7 @@ final class SculkFeatures {
                             position.setPos(px, py, pz);
                             if (!ownsPosition(world,position)) continue;
                             access.set(position, replacement);
+                            if (--blocksRemaining == 0) return;
                         }
                     }
                 }
@@ -492,6 +521,9 @@ final class SculkFeatures {
     }
     private static void geode(World world, Random random, BlockPos center, JsonObject config) {
         JsonObject blocks = config.getAsJsonObject("blocks");
+        OreGenerationSettings diamond = OreGenerationSettings.get("sculks_of_arda:deep_granulite_diamond_ore");
+        int minDiamondY = diamond != null && diamond.customHeight ? diamond.worldMin(world) : Integer.MIN_VALUE;
+        int maxDiamondY = diamond != null && diamond.customHeight ? diamond.worldMax(world) : Integer.MAX_VALUE;
         int radius = 4 + random.nextInt(3);
         float alternate = WorldData.number(config, "use_alternate_layer0_chance", 0.083F);
         for (int dx = -radius - 2; dx <= radius + 2; dx++) for (int dy = -radius - 2; dy <= radius + 2; dy++) for (int dz = -radius - 2; dz <= radius + 2; dz++) {
@@ -506,6 +538,9 @@ final class SculkFeatures {
             // This is the source diamond geode, not an amethyst geode. Retain
             // its other layers while omitting the disabled calcite shell.
             if ("middle_layer_provider".equals(provider) && FfdCompatibility.isDisabled("amethystMode")) continue;
+            if ("alternate_inner_layer_provider".equals(provider) && diamond != null
+                    && (!diamond.enabled || position.getY() < minDiamondY || position.getY() > maxDiamondY))
+                provider = "inner_layer_provider";
             SculkPopulation.set(world, position, WorldData.provider(blocks.getAsJsonObject(provider), random));
         }
     }

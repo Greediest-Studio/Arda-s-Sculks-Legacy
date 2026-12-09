@@ -8,17 +8,11 @@ import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
-import net.minecraftforge.client.event.ModelRegistryEvent;
-import net.minecraftforge.client.model.ModelLoader;
 import net.minecraftforge.fml.client.registry.RenderingRegistry;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import net.minecraftforge.fml.relauncher.Side;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL14;
 import sculk.of.ixra.entity.*;
 
-@Mod.EventBusSubscriber(modid="sculks_of_arda", value=Side.CLIENT)
 public final class LegacyEntityRenderers {
     private LegacyEntityRenderers() { }
     public static void register() {
@@ -41,9 +35,6 @@ public final class LegacyEntityRenderers {
         RenderingRegistry.registerEntityRenderingHandler(type,manager->new SculkGeckoRenderer<>(manager,file,size));
     }
     static ResourceLocation texture(String file){return new ResourceLocation("sculks_of_arda","textures/entities/"+file+".png");}
-    @SubscribeEvent public static void models(ModelRegistryEvent event) {
-        for(net.minecraft.item.Item egg:LegacyEntities.EGGS.values())ModelLoader.setCustomModelResourceLocation(egg,0,new net.minecraft.client.renderer.block.model.ModelResourceLocation(egg.getRegistryName(),"inventory"));
-    }
     private static final class LivingRenderer<T extends EntityLiving> extends RenderLiving<T> {
         private final float size;
         private boolean bodyEmissionEnabled = true;

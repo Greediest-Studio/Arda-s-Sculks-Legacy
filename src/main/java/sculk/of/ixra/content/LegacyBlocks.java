@@ -313,6 +313,10 @@ public final class LegacyBlocks {
     public static class Leaves extends BlockLeaves {
         private final JsonObject definition;
         public Leaves(JsonObject d) { definition = d; setDefaultState(blockState.getBaseState().withProperty(DECAYABLE, true).withProperty(CHECK_DECAY, false)); setLightOpacity(1); }
+        @Override public boolean canCreatureSpawn(IBlockState state, IBlockAccess world, BlockPos pos,
+                                                   EntityLiving.SpawnPlacementType type) {
+            return false;
+        }
         @Override public boolean isLadder(IBlockState state, IBlockAccess world, BlockPos pos, EntityLivingBase entity) { return definition != null && LegacyContent.flag(definition, "isLadder"); }
         @Override protected BlockStateContainer createBlockState() { return new BlockStateContainer(this, DECAYABLE, CHECK_DECAY); }
         @Override public IBlockState getStateFromMeta(int meta) { return getDefaultState().withProperty(DECAYABLE, (meta & 4) == 0).withProperty(CHECK_DECAY, (meta & 8) != 0); }

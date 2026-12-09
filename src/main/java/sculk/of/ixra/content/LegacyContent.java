@@ -131,10 +131,21 @@ public final class LegacyContent {
         for (JsonElement entry : CONTENT.getAsJsonArray("items")) {
             JsonObject d = entry.getAsJsonObject(); String name = text(d, "id", "");
             DEFINITIONS.put(name, d);
-            if (name.endsWith("_spawn_egg")) continue; // registered by LegacyEntities with the original individual IDs
-            Item item = LegacyItems.create(d);
-            item.setRegistryName(id(name)); item.setTranslationKey(SculksOfArdaMod.MODID + "." + name); item.setCreativeTab(TAB);
-            event.getRegistry().register(item); ITEMS.put(name, item);
+            if (name.endsWith("_spawn_egg")) continue;
+            if (MoltenBuckets.disablesItem(id(name).toString())) continue;
+            registerItem(event, name, d);
+        }
+    }
+    private static void registerItem(RegistryEvent.Register<Item> event, String name, JsonObject definition) {
+        Item item = LegacyItems.create(definition);
+        item.setRegistryName(id(name)); item.setTranslationKey(SculksOfArdaMod.MODID + "." + name); item.setCreativeTab(TAB);
+        event.getRegistry().register(item); ITEMS.put(name, item);
+    }
+    @SubscribeEvent public static void missingItems(RegistryEvent.MissingMappings<Item> event) {
+        for (RegistryEvent.MissingMappings.Mapping<Item> mapping : event.getMappings()) {
+            if (sculk.of.ixra.entity.LegacyEntities.isOldEgg(mapping.key.toString())) mapping.remap(net.minecraft.init.Items.SPAWN_EGG);
+            if (MoltenBuckets.disablesItem(mapping.key.toString()))
+                mapping.remap(MoltenBuckets.savedReplacement(mapping.key).getItem());
         }
     }
     @SubscribeEvent public static void potions(RegistryEvent.Register<Potion> event) { LegacyCombat.registerPotions(event.getRegistry()); }

@@ -1,6 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "sculks_of_arda:item/rawiron_bucket"
+    "layer0": "minecraft:items/bucket_empty",
+    "layer1": "sculks_of_arda:item/raw_iron_bucket_contents"
   }
 }
