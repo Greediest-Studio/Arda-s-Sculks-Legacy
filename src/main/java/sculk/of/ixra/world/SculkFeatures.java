@@ -1,6 +1,8 @@
 package sculk.of.ixra.world;
 import sculk.core.world.SculkPopulation;
 import sculk.core.world.SculkHeight;
+import sculk.core.world.SculkBiomeProvider;
+import sculk.core.world.SculkVerticalBiomes;
 
 import com.google.gson.*;
 import java.util.*;
@@ -33,26 +35,55 @@ final class SculkFeatures {
     private static final List<String> STEPS = Arrays.asList("raw_generation", "lakes", "local_modifications", "underground_structures",
             "surface_structures", "strongholds", "underground_ores", "underground_decoration", "fluid_springs", "vegetal_decoration", "top_layer_modification");
     static void populate(World world, Random random, int chunkX, int chunkZ) {
-        for (String step : STEPS) {
-            LinkedHashSet<String> features = new LinkedHashSet<>();
-            Biome center = world.getBiome(new BlockPos(chunkX * 16 + 8, 100 + SculkHeight.offset(world), chunkZ * 16 + 8));
-            if (center instanceof SculkBiome) {
-                JsonArray source = ((SculkBiome) center).definition.getAsJsonArray("features");
-                int index = STEPS.indexOf(step);
-                if (index < source.size()) for (JsonElement feature : source.get(index).getAsJsonArray())
-                    if (feature.getAsString().startsWith("sculks_of_arda:")) features.add(feature.getAsString());
+        int startX = chunkX * 16 + 8, startZ = chunkZ * 16 + 8;
+        Biome center = world.getBiome(new BlockPos(startX, 100 + SculkHeight.offset(world), startZ));
+        SculkBiomeProvider surfaceProvider = SculkVerticalBiomes.owns(world) ? (SculkBiomeProvider) world.getBiomeProvider() : null;
+        boolean deepDark = WorldData.supportsDeepDark(world);
+        for (int index = 0; index < STEPS.size(); index++) {
+            String step = STEPS.get(index);
+            if (surfaceProvider != null && "vegetal_decoration".equals(step)) {
+                // Core's surface biome sampler uses 4x4 columns. Sample the
+                // placement footprint once and share it across all features.
+                Map<Biome, Set<String>> byBiome = new IdentityHashMap<>();
+                Map<String, Integer> footprints = new LinkedHashMap<>();
+                for (int z = 0; z < 4; z++) for (int x = 0; x < 4; x++) {
+                    Biome biome = surfaceProvider.surfaceBiome(startX + x * 4, startZ + z * 4);
+                    int cell = 1 << (x + z * 4);
+                    Set<String> features = byBiome.get(biome);
+                    if (features == null) {
+                        features = featuresForStep(biome, index, false);
+                        byBiome.put(biome, features);
+                    }
+                    for (String feature : features) footprints.merge(feature, cell, (a, b) -> a | b);
+                }
+                for (Map.Entry<String, Integer> feature : footprints.entrySet())
+                    placed(world, random, chunkX, chunkZ, feature.getKey(), feature.getValue());
+            } else {
+                for (String feature : featuresForStep(center, index, deepDark))
+                    placed(world, random, chunkX, chunkZ, feature, 0);
             }
-            for (JsonElement element : WorldData.DATA.getAsJsonArray("biome_modifier")) {
-                JsonObject modifier = element.getAsJsonObject();
-                if (WorldData.text(modifier, "type", "").endsWith("add_features")
-                        && step.equals(WorldData.text(modifier, "step", "")) && (WorldData.matches(modifier.get("biomes"), center)
-                        || WorldData.supportsDeepDark(world) && modifier.get("biomes").toString().contains("deep_dark")))
-                    features.addAll(WorldData.strings(modifier.get("features")));
-            }
-            for (String feature : features) placed(world, random, chunkX, chunkZ, feature);
         }
     }
-    private static void placed(World world, Random random, int chunkX, int chunkZ, String id) {
+    private static Set<String> featuresForStep(Biome biome, int index, boolean deepDark) {
+        Set<String> features = new LinkedHashSet<>();
+        if (biome instanceof SculkBiome) {
+            JsonArray source = ((SculkBiome) biome).definition.getAsJsonArray("features");
+            if (index < source.size()) for (JsonElement feature : source.get(index).getAsJsonArray()) {
+                String id = feature.getAsString();
+                if (id.startsWith("sculks_of_arda:")) features.add(id);
+            }
+        }
+        for (JsonElement element : WorldData.DATA.getAsJsonArray("biome_modifier")) {
+            JsonObject modifier = element.getAsJsonObject();
+            if (WorldData.text(modifier, "type", "").endsWith("add_features")
+                    && STEPS.get(index).equals(WorldData.text(modifier, "step", ""))
+                    && (WorldData.matches(modifier.get("biomes"), biome)
+                    || deepDark && modifier.get("biomes").toString().contains("deep_dark")))
+                features.addAll(WorldData.strings(modifier.get("features")));
+        }
+        return features;
+    }
+    private static void placed(World world, Random random, int chunkX, int chunkZ, String id, int surfaceCells) {
         JsonObject definition = WorldData.group("placed_feature").getAsJsonObject(id);
         if (definition == null) throw new IllegalArgumentException("Missing placed feature " + id);
         if (!enabledFeature(definition.get("feature").getAsString())) return;
@@ -75,19 +106,22 @@ final class SculkFeatures {
         String configured = definition.get("feature").getAsString();
         JsonObject feature = WorldData.group("configured_feature").getAsJsonObject(configured);
         for (int attempt = 0; attempt < attempts; attempt++) {
-            int x = chunkX * 16 + random.nextInt(16) + 8, z = chunkZ * 16 + random.nextInt(16) + 8;
-            int y = heightmap != null ? SculkPopulation.height(world, x, z, heightmap) : SculkHeight.offset(world);
+            int dx = random.nextInt(16), dz = random.nextInt(16);
+            int x = chunkX * 16 + dx + 8, z = chunkZ * 16 + dz + 8;
+            int y = SculkHeight.offset(world);
             if (height != null) {
                 int min = WorldData.height(height.getAsJsonObject("min_inclusive"), world);
                 int max = WorldData.height(height.getAsJsonObject("max_inclusive"), world);
                 y = min + random.nextInt(Math.max(1, max - min + 1));
             }
+            if (surfaceCells != 0 && (surfaceCells & 1 << ((dx >> 2) + (dz >> 2) * 4)) == 0) continue;
+            if (heightmap != null && height == null) y = SculkPopulation.height(world, x, z, heightmap);
             BlockPos position = new BlockPos(x, y, z);
-            Biome biome = sculk.core.world.SculkVerticalBiomes.biomeAt(world,position);
-            if (!allowsFeature(world, position, biome, id)) continue;
+            if (surfaceCells == 0 && !allowsFeature(world, position, SculkVerticalBiomes.biomeAt(world, position), id)) continue;
             if (waterDepth < Integer.MAX_VALUE) {
                 int depth = SculkPopulation.height(world, x, z, "WORLD_SURFACE_WG")
-                        - SculkPopulation.height(world, x, z, "OCEAN_FLOOR_WG");
+                        - (height == null && heightmap != null && heightmap.startsWith("OCEAN_FLOOR")
+                                ? y : SculkPopulation.height(world, x, z, "OCEAN_FLOOR_WG"));
                 if (depth > waterDepth) continue;
             }
             if (filter == null || predicate(world, position, filter.getAsJsonObject()))

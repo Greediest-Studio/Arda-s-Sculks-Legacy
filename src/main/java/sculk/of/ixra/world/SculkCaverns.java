@@ -34,8 +34,8 @@ final class SculkCaverns {
         for(int x=0;x<16;x++) for(int z=0;z<16;z++) {
             int globalX=terrain.chunkX*16+x,globalZ=terrain.chunkZ*16+z;
             int ceiling=provider.undergroundCeiling(globalX,globalZ);
-            for(int y=-59;y<ceiling;y++) {
-                if(terrain.get(x,y,z).getBlock()!=base.getBlock() || provider.undergroundBiome(globalX,y,globalZ)!=BIOME) continue;
+            for(int y=-59;y<ceiling && SculkHeight.caveSurfaceAllowed(y);y++) {
+                if(terrain.get(x,y,z).getBlock()!=base.getBlock() || provider.undergroundMaterialBiome(globalX,y,globalZ)!=BIOME) continue;
                 IBlockState above=terrain.get(x,y+1,z),below=terrain.get(x,y-1,z);
                 boolean floor=above.getBlock()==Blocks.AIR;
                 boolean exposed=floor || below.getBlock()==Blocks.AIR
@@ -47,7 +47,7 @@ final class SculkCaverns {
                 double choice=noise.surfaceRandom("sculks_of_arda:cavern_floor",globalX,y,globalZ);
                 terrain.set(x,y,z,floor?BIOME.topBlock:choice<.025?crystal:BIOME.fillerBlock);
                 // One plant on a solid floor; no scans based on a mutable heightmap.
-                if(floor && choice<.08 && y+2<ceiling && terrain.get(x,y+2,z).getBlock()==Blocks.AIR) {
+                if(floor && choice<.08 && SculkHeight.caveSurfaceAllowed(y+1) && y+2<ceiling && terrain.get(x,y+2,z).getBlock()==Blocks.AIR) {
                     // Deep mushrooms specifically require granulite, not mycelium.
                     terrain.set(x,y,z,BIOME.fillerBlock);
                     terrain.set(x,y+1,z,mushroom);

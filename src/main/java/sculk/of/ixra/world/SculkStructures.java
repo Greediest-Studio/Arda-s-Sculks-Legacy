@@ -135,6 +135,36 @@ final class SculkStructures extends MapGenStructure {
         }
         return true;
     }
+    static boolean hasGroundedFootprint(List<? extends StructureComponent> pieces,IntBinaryOperator height){
+        Map<Long,Integer> bases=new HashMap<>();
+        for(StructureComponent piece:pieces){StructureBoundingBox b=piece.getBoundingBox();
+            for(int x=b.minX;x<=b.maxX;x++)for(int z=b.minZ;z<=b.maxZ;z++)
+                bases.merge(((long)x<<32)^(z&0xffffffffL),b.minY,Math::min);
+        }
+        for(Map.Entry<Long,Integer> column:bases.entrySet()){
+            int x=(int)(column.getKey()>>32),z=(int)(long)column.getKey();
+            if(column.getValue()-1-height.applyAsInt(x,z)>8)return false;
+        }
+        return true;
+    }
+    void foundations(sculk.core.world.SculkTerrainBuffer terrain){
+        Map<Long,Integer> bases=new HashMap<>();
+        for(StructureStart start:structureMap.values())if(start instanceof Start&&start.isSizeableStructure())
+            for(StructureComponent piece:start.getComponents()){
+                StructureBoundingBox b=piece.getBoundingBox();
+                for(int x=Math.max(b.minX,terrain.chunkX*16);x<=Math.min(b.maxX,terrain.chunkX*16+15);x++)
+                    for(int z=Math.max(b.minZ,terrain.chunkZ*16);z<=Math.min(b.maxZ,terrain.chunkZ*16+15);z++)
+                        bases.merge(((long)x<<32)^(z&0xffffffffL),b.minY,Math::min);
+            }
+        net.minecraft.block.state.IBlockState stone=WorldData.state("minecraft:deepslate");
+        for(Map.Entry<Long,Integer> column:bases.entrySet()){
+            int x=(int)(column.getKey()>>32)&15,z=(int)(long)column.getKey()&15,y=SculkHeight.toSourceY(column.getValue())-1;
+            for(int depth=0;depth<8&&y-depth>-64;depth++){
+                if(terrain.get(x,y-depth,z).getMaterial().blocksMovement())break;
+                terrain.set(x,y-depth,z,stone);
+            }
+        }
+    }
     public static final class Start extends StructureStart {
         private final Map<Integer, String> adaptations = new HashMap<>();
         private final Map<Integer, String> structureIds = new HashMap<>();
@@ -168,6 +198,7 @@ final class SculkStructures extends MapGenStructure {
                 // it must not silently turn that building into a sunken one.
                 // The generator's probe also accounts for local aquifer water.
                 if (requiresDrySurface(definition) && !hasDryFootprint(pieces, terrain::isDrySurface)) return;
+                if(requiresDrySurface(definition)&&!hasGroundedFootprint(pieces,terrain::height))return;
                 String adjustment = WorldData.text(definition, "terrain_adaptation", "none");
                 for (int index = 0; index < pieces.size(); index++) {
                     adaptations.put(components.size() + index, adjustment);

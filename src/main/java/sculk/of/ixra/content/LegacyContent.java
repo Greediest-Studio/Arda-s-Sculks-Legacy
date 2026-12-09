@@ -17,7 +17,6 @@ import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import sculk.of.ixra.SculksOfArdaMod;
 import sculk.of.ixra.combat.LegacyCombat;
 import sculk.of.ixra.compat.FfdCompatibility;
-import sculk.of.ixra.world.SculkPortalBlock;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -66,6 +65,10 @@ public final class LegacyContent {
             JsonObject d = entry.getAsJsonObject();
             String name = d.get("id").getAsString();
             DEFINITIONS.put(name, d);
+            if (name.equals("sculk_world_portal")) {
+                BLOCKS.put(name, sculk.core.SculkCore.PORTAL);
+                continue;
+            }
             Block b = makeBlock(d);
             b.setRegistryName(id(name));
             b.setTranslationKey(SculksOfArdaMod.MODID + "." + name);
@@ -92,7 +95,6 @@ public final class LegacyContent {
     private static Block makeBlock(JsonObject d) {
         String name = text(d, "id", "");
         Material material = LegacyBlocks.material(d);
-        if (name.equals("sculk_world_portal")) return new SculkPortalBlock();
         if (name.equals("advanced_furnace") || name.equals("advanced_furnace_on") || name.equals("deepslate_dispenser"))
             return new LegacyMachines.MachineBlock(d);
         if (name.equals("sculk_chest")) return new LegacyMachines.Chest();
@@ -136,4 +138,8 @@ public final class LegacyContent {
         }
     }
     @SubscribeEvent public static void potions(RegistryEvent.Register<Potion> event) { LegacyCombat.registerPotions(event.getRegistry()); }
+    @SubscribeEvent public static void missingBlocks(RegistryEvent.MissingMappings<Block> event) {
+        for (RegistryEvent.MissingMappings.Mapping<Block> mapping : event.getMappings())
+            if (mapping.key.equals(id("sculk_world_portal"))) mapping.remap(sculk.core.SculkCore.PORTAL);
+    }
 }

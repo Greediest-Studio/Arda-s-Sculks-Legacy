@@ -22,8 +22,7 @@ final class SculkWorldContribution implements WorldgenContribution {
     SculkWorldContribution(World world,SculkChunkGenerator terrain) {
         this.world=world;this.terrain=terrain;structures=new SculkStructures(terrain);
         mountains=new LegacyMountainCeiling((SculkBiomeProvider)world.getBiomeProvider());
-        for (SculkNativeStructures.Kind kind:SculkNativeStructures.Kind.values())
-            if (kind != SculkNativeStructures.Kind.MONUMENT) nativeStructures.add(new SculkNativeStructures(kind,terrain));
+        // Source vanilla structure tags do not enable vanilla buildings in Core's dimension.
     }
     @Override public void prepare(int x,int z) {
         if (world.getWorldInfo().isMapFeaturesEnabled()) {
@@ -35,16 +34,17 @@ final class SculkWorldContribution implements WorldgenContribution {
     @Override public void surface(SculkTerrainBuffer terrain,Biome[] biomes,SculkModernNoise noise) { SculkSurfaceRules.apply(terrain,biomes,noise,this.terrain); }
     @Override public void underground(SculkTerrainBuffer buffer,SculkModernNoise noise) {
         SculkCaverns.generate(buffer,(SculkBiomeProvider)world.getBiomeProvider(),noise);
+        structures.foundations(buffer);
     }
     @Override public void generated(int x,int z) {
         if (!world.getWorldInfo().isMapFeaturesEnabled()) return;
-        mineshafts.generate(world,x,z,null);
+        if (!sculk.core.world.SculkUndergroundPolicy.suppressNativeStructures(world)) mineshafts.generate(world,x,z,null);
         for (SculkNativeStructures structure:nativeStructures) structure.generate(world,x,z,null);
     }
     @Override public void decorate(int chunkX, int chunkZ, Random random) {
         if (world.getWorldInfo().isMapFeaturesEnabled()) {
             structures.generateStructure(world, random, new ChunkPos(chunkX, chunkZ));
-            mineshafts.generateStructure(world, random, new ChunkPos(chunkX, chunkZ));
+            if (!sculk.core.world.SculkUndergroundPolicy.suppressNativeStructures(world)) mineshafts.generateStructure(world, random, new ChunkPos(chunkX, chunkZ));
             for (SculkNativeStructures nativeStructure : nativeStructures) nativeStructure.generateStructure(world, random, new ChunkPos(chunkX, chunkZ));
         }
         vanillaOres(random, chunkX, chunkZ);
@@ -70,20 +70,21 @@ final class SculkWorldContribution implements WorldgenContribution {
     }
     @Override @Nullable public BlockPos nearest(World world, String name, BlockPos position, boolean unexplored) {
         if (name.equals("Mineshaft") || name.equals("minecraft:mineshaft") || name.equals("minecraft:mineshaft_mesa"))
-            return mineshafts.getNearestStructurePos(world, position, unexplored);
+            return sculk.core.world.SculkUndergroundPolicy.suppressNativeStructures(world) ? null : mineshafts.getNearestStructurePos(world, position, unexplored);
         for (SculkNativeStructures structure : nativeStructures) if (structure.matchesName(name)) return structure.getNearestStructurePos(world, position, unexplored);
         return structures.getNearestStructurePos(world, position, unexplored, name);
     }
     @Override public void recreate(Chunk chunk, int x, int z) {
         if (!world.getWorldInfo().isMapFeaturesEnabled()) return;
-        structures.generate(world, x, z, null); mineshafts.generate(world, x, z, null);
+        structures.generate(world, x, z, null);
+        if (!sculk.core.world.SculkUndergroundPolicy.suppressNativeStructures(world)) mineshafts.generate(world, x, z, null);
         for (SculkNativeStructures structure : nativeStructures) structure.generate(world, x, z, null);
     }
     @Override public boolean inside(World world, String name, BlockPos position) {
         if (name == null) return false;
         for (SculkNativeStructures structure : nativeStructures) if (structure.matchesName(name)) return structure.isInsideStructure(position);
         if (name.equals("Mineshaft") || name.equals("minecraft:mineshaft") || name.equals("minecraft:mineshaft_mesa"))
-            return mineshafts.isInsideStructure(position);
+            return !sculk.core.world.SculkUndergroundPolicy.suppressNativeStructures(world) && mineshafts.isInsideStructure(position);
         // A positive reply identifies the requested structure, not merely any
         // AS building here. Other mods use that answer before invoking their
         // own structure-generator API (TA's EldritchSpire teleport hook does).

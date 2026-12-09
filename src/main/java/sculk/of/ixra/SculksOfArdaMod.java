@@ -40,6 +40,8 @@ public final class SculksOfArdaMod {
         PROXY.preInit();
     }
     @Mod.EventHandler public void init(FMLInitializationEvent event) {
+        sculk.core.api.SculkPortalActivators.register(new net.minecraft.util.ResourceLocation(MODID,"sculk_world"),
+                stack -> stack.getItem()==LegacyContent.item("sculk_world"), (player,stack) -> stack.damageItem(1,player));
         LegacyOreDictionary.init();
         FfdCompatibility.validateHandoffs();
         sculk.of.ixra.compat.FutureMcBlastingBridge.init();

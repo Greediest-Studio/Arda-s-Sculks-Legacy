@@ -47,7 +47,7 @@ final class SculkSurfaceRules {
             context.biome = biomes[localX + localZ * 16];
             if (!(context.biome instanceof SculkBiome)) continue;
             context.surfaceDepth = noise.surfaceDepth(context.x, context.z);
-            int undergroundCeiling = sculk.core.world.SculkHeight.SOURCE_SEA_LEVEL;
+            int undergroundCeiling = sculk.core.world.SculkHeight.SOURCE_CAVE_SURFACE_MAX_Y + 1;
             double fractionX = localX / 16.0F, fractionZ = localZ / 16.0F;
             double north = lerp(fractionX, northWest, northEast);
             double south = lerp(fractionX, southWest, southEast);
